@@ -33,6 +33,7 @@ class DraftSnapshotGateTest(unittest.TestCase):
         root = Path(self.temporary.name)
         self.context = root / "context"
         self.core = root / "core"
+        self.web = root / "web"
         self.shell = shutil.which("powershell.exe") or shutil.which("pwsh")
         self.assertIsNotNone(self.shell, "PowerShell is required for the contract gate")
         files = [
@@ -41,10 +42,11 @@ class DraftSnapshotGateTest(unittest.TestCase):
             "scripts/verify-trading-review-owner-query-draft.py",
             "scripts/verify-trading-review-member-authority-draft.py",
         ] + [path.relative_to(CONTEXT).as_posix() for path in (CONTEXT / "docs").glob("*.md")]
-        # ADR-087's owner verifier imports this helper from the same pinned checkout.
-        # Older Context checkouts without that import remain supported.
-        if (CONTEXT / "scripts/account_list_contract.py").exists():
-            files += ["scripts/account_list_contract.py"]
+        # Copy optional contract helpers from the same pinned Context checkout.
+        # Both pre-list Context and later ADR-087/088 snapshots remain supported.
+        for helper in ("scripts/account_list_contract.py", "scripts/book_list_contract.py"):
+            if (CONTEXT / helper).exists():
+                files.append(helper)
         if (CONTEXT / ACCOUNT_BOOK).exists():
             files += [ACCOUNT_BOOK, ACCOUNT_BOOK_CHECK]
         if (CONTEXT / IMPORT).exists():
@@ -53,6 +55,13 @@ class DraftSnapshotGateTest(unittest.TestCase):
             destination = self.context / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(CONTEXT / name, destination)
+        # Keep Web snapshots paired with this temporary Context, including
+        # candidate public schemas not propagated to the real Web checkout yet.
+        for source, target in (("openapi/core-api.yaml", "docs/api/open-api.yaml"),
+                               ("openapi/compute-api.yaml", "docs/api/compute-api.yaml")):
+            destination = self.web / target
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(self.context / source, destination)
         replicas = [("AI_AGENT.md", "docs/AI_AGENT.md")]
         replicas += [(name, name) for name in files if name.startswith(("docs/", "openapi/"))]
         replicas += [("fixtures/" + FIXTURE, "tradingreview/application/src/test/resources/" + FIXTURE)]
@@ -73,7 +82,7 @@ class DraftSnapshotGateTest(unittest.TestCase):
             self.shell, "-NoProfile", "-File", str(INTEGRATION / "scripts/verify-contract-sync.ps1"),
             "-ContextPath", str(self.context), "-CoreApiPath", str(self.core),
             "-ComputeApiPath", str(WORKSPACE / "compute-api/refinvest"),
-            "-WebPath", str(WORKSPACE / "web/web"), "-IncludeWeb",
+            "-WebPath", str(self.web), "-IncludeWeb",
         ], cwd=INTEGRATION, env=environment, text=True, capture_output=True,
             encoding="utf-8", errors="replace", timeout=60)
 
