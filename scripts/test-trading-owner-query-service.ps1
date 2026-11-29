@@ -9,7 +9,7 @@ param(
     [string]$PythonPath = 'python',
     [string]$JavaPath,
     [string]$GoBinary,
-    [ValidateSet('main', 'fixture', 'fleet', 'transport', 'account-list', 'account-list-snapshot', 'book-list')][string]$CoreMode = 'main',
+    [ValidateSet('main', 'fixture', 'fleet', 'transport', 'account-list', 'account-list-snapshot', 'book-list', 'book-list-wire')][string]$CoreMode = 'main',
     [string]$CoreJar,
     [switch]$SkipBuild
 )

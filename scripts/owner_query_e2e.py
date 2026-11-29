@@ -491,7 +491,8 @@ def main():
         parser.add_argument("--" + name + "-path", type=Path, default=root.parent / suffix)
     parser.add_argument("--output-root", type=Path, default=root / ".integration-data/owner-query-service")
     parser.add_argument("--go-binary", type=Path)
-    parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot", "book-list"), default="main")
+    parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot",
+                                               "book-list", "book-list-wire"), default="main")
     parser.add_argument("--core-jar", type=Path)
     parser.add_argument("--java", type=Path)
     parser.add_argument("--psql", type=Path)
@@ -502,7 +503,10 @@ def main():
     args = parser.parse_args()
     run = None
     try:
-        if args.core_mode == "book-list":
+        if args.core_mode == "book-list-wire":
+            from owner_query_book_list_wire_e2e import BookListWireAcceptance
+            run = BookListWireAcceptance(args)
+        elif args.core_mode == "book-list":
             from owner_query_book_list_e2e import BookListAcceptance
             run = BookListAcceptance(args)
         elif args.core_mode == "account-list-snapshot":
