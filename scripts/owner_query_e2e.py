@@ -489,7 +489,7 @@ def main():
         parser.add_argument("--" + name + "-path", type=Path, default=root.parent / suffix)
     parser.add_argument("--output-root", type=Path, default=root / ".integration-data/owner-query-service")
     parser.add_argument("--go-binary", type=Path)
-    parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list"), default="main")
+    parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot"), default="main")
     parser.add_argument("--core-jar", type=Path)
     parser.add_argument("--java", type=Path)
     parser.add_argument("--psql", type=Path)
@@ -500,7 +500,10 @@ def main():
     args = parser.parse_args()
     run = None
     try:
-        if args.core_mode == "account-list":
+        if args.core_mode == "account-list-snapshot":
+            from owner_query_account_list_snapshot_e2e import AccountListSnapshotAcceptance
+            run = AccountListSnapshotAcceptance(args)
+        elif args.core_mode == "account-list":
             from owner_query_account_list_e2e import AccountListServiceAcceptance
             run = AccountListServiceAcceptance(args)
         elif args.core_mode == "transport":

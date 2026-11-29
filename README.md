@@ -674,3 +674,6 @@ Go DB Guard를 연결한다. 기본 mode는 일반 Core bootJar/opt-in Runtime�
 
 [Account 목록 Main 검증](docs/account-list-service-e2e.md)은 `-CoreMode account-list`로 독립 선택·목록 위임/페이지/가시성·본문 cap/취소·drain을 검사한다.
 [고정 실행 증적](evidence/account-list-service/2026-11-29-main.json)에16개 PASS와 실패/재시도·정리 범위를 기록했다. 실제 Web UI·운영 수용과 구분한다.
+
+[목록 snapshot 경합 검증](docs/account-list-snapshot-e2e.md)은 `-CoreMode account-list-snapshot`으로 실행한다.
+실제 SELECT가 snapshot을 얻은 뒤 fixture write를 commit하는 경합과 resource snapshot 전 삭제를 구분한다.
