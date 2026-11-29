@@ -9,15 +9,24 @@ from urllib.parse import urlsplit
 
 AUTHORITY_PATH = "/internal/trading-review/v1/delegations/check"
 METADATA_PATH = re.compile(r"/internal/trading-review/v1/(accounts|books)/[1-9][0-9]{0,18}")
+PAGE_QUERY = r"\?page=(0|[1-9][0-9]{0,9})&size=([1-9][0-9]{0,2})"
 
 
-def read_path(path, account_list=False):
-    if METADATA_PATH.fullmatch(path):
-        return True
-    if not account_list:
-        return False
-    match = re.fullmatch(r"/internal/trading-review/v1/accounts\?page=(0|[1-9][0-9]{0,9})&size=([1-9][0-9]{0,2})", path)
-    return bool(match and int(match[1]) <= 2147483647 and int(match[2]) <= 100)
+def list_page_path(path, account_list=False, book_list=False):
+    prefix = "/internal/trading-review/v1/accounts"
+    if account_list:
+        match = re.fullmatch(prefix + PAGE_QUERY, path)
+        if match:
+            return int(match[1]) <= 2147483647 and int(match[2]) <= 100
+    if book_list:
+        match = re.fullmatch(prefix + r"/([1-9][0-9]{0,18})/books" + PAGE_QUERY, path)
+        if match:
+            return int(match[1]) <= 9223372036854775807 and int(match[2]) <= 2147483647 and int(match[3]) <= 100
+    return False
+
+
+def read_path(path, account_list=False, book_list=False):
+    return bool(METADATA_PATH.fullmatch(path)) or list_page_path(path, account_list, book_list)
 
 
 def relay_failure(error):
@@ -109,8 +118,8 @@ class TokenSlot:
 
 
 class FleetRelay:
-    def __init__(self, role, ca, certificate, private_key, *, body_fault=None, account_list=False):
-        if (body_fault is not None or account_list) and role != "metadata":
+    def __init__(self, role, ca, certificate, private_key, *, body_fault=None, account_list=False, book_list=False):
+        if (body_fault is not None or account_list or book_list) and role != "metadata":
             raise ValueError("Body faults are restricted to metadata")
         import requests
 
@@ -147,7 +156,7 @@ class FleetRelay:
                 self.forward()
 
             def forward(self):
-                metadata = role == "metadata" and self.command == "GET" and read_path(self.path, account_list)
+                metadata = role == "metadata" and self.command == "GET" and read_path(self.path, account_list, book_list)
                 authority = role == "authority" and self.command == "POST" and self.path == AUTHORITY_PATH
                 length = self.headers.get("Content-Length", "0")
                 names = ("Authorization", "X-RefInvest-User-Delegation", "Content-Type", "Accept", "Cache-Control",
@@ -166,7 +175,7 @@ class FleetRelay:
                     headers["Connection"] = "close"
                     with relay._session.request(self.command, origin + self.path, data=body or None, headers=headers,
                                                 timeout=(2, 8), allow_redirects=False, stream=True) as response:
-                        list_request = account_list and self.path.startswith("/internal/trading-review/v1/accounts?")
+                        list_request = list_page_path(self.path, account_list, book_list)
                         limit = 2 * 1024 * 1024 if list_request else 8192
                         payload = response.raw.read(limit + 1, decode_content=True)
                         if len(payload) > limit:
@@ -179,7 +188,7 @@ class FleetRelay:
                                 relay.response_statuses.append(response.status_code)
                         if metadata and response.status_code == 200:
                             relay.token.put(headers.get("X-RefInvest-User-Delegation"))
-                        fault_eligible = metadata and (not account_list or list_request)
+                        fault_eligible = metadata and (list_request or not (account_list or book_list))
                         fault = relay._body_fault.take() if fault_eligible and response.status_code == 200 and relay._body_fault else None
                         if fault:
                             self.protocol_version = fault.protocol
