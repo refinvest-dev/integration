@@ -1,6 +1,7 @@
 # Account 목록 Core→Go→Core Main 검증
 
 Context ADR-087의 Account 목록만 대상으로 한다. 제품 계약은 Context, 구현은 Core/Go, 이 저장소는 조립·fixture·실행 증적을 소유한다.
+[snapshot·삭제 commit 경합](account-list-snapshot-e2e.md)은 별도 `account-list-snapshot` 모드로 검증한다.
 일반 production Core bootJar와 실제 Go `cmd/api`를 실행하며 test initializer나 인증·authority·SQL mock을 사용하지 않는다.
 이 모드는 기존 metadata Main/fleet/transport 시나리오와 별도로 집계한다.
 

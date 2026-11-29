@@ -1,0 +1,194 @@
+{
+  "result": "PASS",
+  "scenarios": {
+    "ordinary_main_runtime_root_and_six_legacy_workers_absent": "PASS",
+    "actual_kotlin_list_delegation_go_authority_pg_max_page_big_id_and_visibility": "PASS",
+    "concurrent_insert_keeps_items_total_snapshot_then_next_read_advances": "PASS",
+    "deletion_state_generation_request_tombstone_commit_preserves_old_snapshot_only": "PASS",
+    "committed_tombstone_excludes_active_row_on_next_snapshot": "PASS",
+    "deletion_commit_before_resource_snapshot_excludes_account_in_same_inflight_request": "PASS",
+    "committed_member_denial_returns_403_while_resource_gate_remains_held": "PASS",
+    "snapshot_trace_no_durable_admission_and_no_remaining_owned_holder": "PASS"
+  },
+  "contractSync": "PASS",
+  "revisions": {
+    "context": "41d68dc735e3912932f56f098dd3dbad48034181",
+    "core": "674b82e66087719f57f45d76a264cfd7b3e9eb1c",
+    "go": "fc836c7ee9bbdb6e60f362a4597d03db5ed0f7e8",
+    "integration": "8262628ef447d85263b8be313d8672609f8bea10"
+  },
+  "contractCheckoutRevisions": {
+    "compute": "34dd189b458e379522014b68ef0a051e771b00d8",
+    "web": "9ff421396a1afad814e29c746457115897a679d7"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "go": false,
+    "integration": false
+  },
+  "goBinarySha256": "062c2cfdc47ff0d69c644440ed33b211513697a0b9f90819c3730e25156dd6d9",
+  "coreBootJarSha256": "cc8f5d76749fe47c7fcd850c3f766fd7f95b51166da014e46b1714b6ea8583b4",
+  "harnessSources": {
+    "owner_query_e2e.py": "408e3432a77ec5780f1be8064b6bea7b39328fe5ab9df3333193217959c939d5",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4"
+  },
+  "transportHarnessSources": {
+    "owner_query_e2e.py": "408e3432a77ec5780f1be8064b6bea7b39328fe5ab9df3333193217959c939d5",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4",
+    "owner_query_fleet_relay.py": "fe26f3c6431015845d866ed3f0bb80e049256926d9f3eaca366fc4ce90fe3346",
+    "owner_query_body_fault.py": "4f134d3e2759991256c012ceafbd7dd67ce6497a89f5b603071ed94145dec74f",
+    "owner_query_transport_e2e.py": "e245ee4bfa8178fb836f4d9212785bd3976bb7656040c36b071f9ee27dd4ba5d"
+  },
+  "accountListHarnessSources": {
+    "owner_query_account_list_e2e.py": "c2dcdbdec5b4ed2a4a4789785263e98fc1ef2855476607f55252f06087658ad4",
+    "owner_query_account_list_fault.py": "65f039e568c3e612afe3305988c59f4e799b5bd9e3f4b12b190f2256dfa203cc"
+  },
+  "snapshotHarnessSources": {
+    "owner_query_account_list_snapshot_e2e.py": "017be5fcf8d728cbab270a661be09d98d06d908bde3557f09be65e5b132495ac"
+  },
+  "startupAttempts": [
+    {
+      "service": "core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-snapshot-gated",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "fixtureBudgets": {
+    "coreRequestSeconds": 10,
+    "goRequestSeconds": 6,
+    "authoritySeconds": 4,
+    "coreListMaxInFlight": 1
+  },
+  "coreMode": "ordinary-main-account-list-snapshot",
+  "testInitializer": false,
+  "operationalActivation": false,
+  "browserUIExecuted": false,
+  "topology": "Core Main -> list transport TLS relay -> Go Main -> authority TLS observer -> Core Main",
+  "productionSQLModified": false,
+  "deletionUseCaseExecuted": false,
+  "fixtureOnlySnapshotGate": true,
+  "snapshotRaces": [
+    {
+      "kind": "concurrent_insert_keeps_items_total_snapshot_then_next_read_advances",
+      "blockedProductionSelectObserved": true,
+      "writerCommittedBeforeReadRelease": true,
+      "oldResponseTotal": 100,
+      "nextResponseTotal": 101
+    },
+    {
+      "kind": "deletion_state_generation_request_tombstone_commit_preserves_old_snapshot_only",
+      "blockedProductionSelectObserved": true,
+      "writerCommittedBeforeReadRelease": true,
+      "oldResponseTotal": 101,
+      "nextResponseTotal": 100
+    },
+    {
+      "kind": "committed_tombstone_excludes_active_row_on_next_snapshot",
+      "blockedProductionSelectObserved": true,
+      "writerCommittedBeforeReadRelease": true,
+      "oldResponseTotal": 101,
+      "nextResponseTotal": 100
+    }
+  ],
+  "readRelayDiagnostics": {
+    "upstreamStatuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      403,
+      200
+    ],
+    "failures": []
+  },
+  "denialObservedBeforeRecovery": true,
+  "contractSyncTimeoutSeconds": 1200,
+  "ownedProcessesStopped": true,
+  "ownedSchemaRemoved": true,
+  "observerStopped": true,
+  "metadataRelayStopped": true,
+  "termination": "owned process termination; Windows forced exit is not graceful-drain evidence",
+  "priorServiceFailure": {
+    "result": "FAIL",
+    "scenarios": 6,
+    "postMemberReadStatus": 502,
+    "originUnconfirmed": true,
+    "ownedProcessesStopped": true,
+    "ownedSchemaRemoved": true,
+    "startupAttempts": [
+      {
+        "service": "core",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go",
+        "attempt": 1,
+        "result": "WINDOWS_LISTEN_FAILED",
+        "lastProbe": "ConnectTimeout"
+      },
+      {
+        "service": "go",
+        "attempt": 2,
+        "result": "READY"
+      },
+      {
+        "service": "go-snapshot-gated",
+        "attempt": 1,
+        "result": "READY"
+      }
+    ]
+  },
+  "priorContractSyncTimeout": {
+    "result": "FAIL",
+    "phase": "CONTRACT_SYNC",
+    "seconds": 600,
+    "serviceScenarios": 0,
+    "ownedProcessesStopped": true,
+    "databaseSchemaCreated": false
+  },
+  "date": "2026-11-29",
+  "scope": "ADR-087 controlled resource snapshot races through ordinary Core/Go Main; fixture SQL writer",
+  "webConsumerInventory": {
+    "revision": "9ff421396a1afad814e29c746457115897a679d7",
+    "roots": [
+      "src",
+      "tests"
+    ],
+    "accountListConsumerPresent": false,
+    "currentAccountSlice": "authentication/subscription, not TradingRecord Account",
+    "genericJSONDecoder": "Response.json()",
+    "nodeProbe": {
+      "version": "v22.16.0",
+      "inputInteger": "9223372036854775807",
+      "numberIsSafe": false,
+      "recoveredBigInt": "9223372036854775808"
+    },
+    "browserUIExecuted": false
+  },
+  "remaining": [
+    "Production deletion Use Case and all writer lock graph",
+    "raw-only workflow",
+    "full ingress/authority fault matrix",
+    "Web lossless decoder/types/UI/browser acceptance",
+    "operational fleet/load/heap/keys/member/DB history/ID/writer handover/restore"
+  ]
+}
