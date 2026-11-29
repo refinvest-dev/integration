@@ -10,6 +10,9 @@ Context [AL-P03/AL-A07](https://github.com/refinvest-dev/context/blob/41d68dc735
 
 경로·도구·격리 DB·TLS·자원 정리는 [서비스 실행 안내](owner-query-service-e2e.md)를 따른다.
 계약 sync `-IncludeWeb`을 먼저 실행한다. Web snapshot 검사는 브라우저 UI 검증을 뜻하지 않는다.
+첫 고정 실행은 계약 검사600초 예산이 만료돼 서비스 시나리오0개 상태에서 중단됐다. DB schema·키·서비스는 아직 생성하지 않았고
+소유 검사 프로세스 정리를 확인했다. 정적 verifier의 지속 계산을 관측해 이 경합 모드만 검사 예산을1200초로 늘렸다.
+기존 모드의600초 기본값과 검사 조건은 유지하며 API/Compute deadline·운영 SLO와 혼동하지 않는다.
 
 ## 경합을 고정하는 위치
 

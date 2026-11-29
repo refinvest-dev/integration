@@ -24,6 +24,14 @@ def check_snapshot(page, expected):
 
 
 class AccountListSnapshotAcceptance(AccountListServiceAcceptance):
+    # A measured local static-check timeout occurred before any service startup.
+    # This harness phase budget is unrelated to API/Compute request deadlines.
+    contract_sync_timeout_seconds = 1200
+
+    def __init__(self, args):
+        super().__init__(args)
+        self.evidence["contractSyncTimeoutSeconds"] = self.contract_sync_timeout_seconds
+
     def configure(self):
         super().configure()
         snapshot_file = self.directory / "core-runtime.json"

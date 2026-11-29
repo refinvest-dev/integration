@@ -110,6 +110,8 @@ def identities(directory):
 
 
 class ServiceAcceptance:
+    contract_sync_timeout_seconds = 600
+
     def __init__(self, args):
         self.args = args
         self.values = environment(args.environment_file)
@@ -147,7 +149,7 @@ class ServiceAcceptance:
                    "-ComputeApiPath", str(self.args.compute_path), "-WebPath", str(self.args.web_path), "-IncludeWeb"]
         process, _ = self.spawn("contract-sync", command, dict(os.environ))
         try:
-            code = process.wait(timeout=600)
+            code = process.wait(timeout=self.contract_sync_timeout_seconds)
         except subprocess.TimeoutExpired:
             self.stop(process)
             raise AcceptanceFailure("CONTRACT_SYNC_TIMEOUT") from None
