@@ -32,6 +32,13 @@ class AccountListSnapshotAcceptance(AccountListServiceAcceptance):
         super().__init__(args)
         self.evidence["contractSyncTimeoutSeconds"] = self.contract_sync_timeout_seconds
 
+    def execute(self):
+        try:
+            super().execute()
+        finally:
+            if self.metadata_relay:
+                self.evidence["readRelayDiagnostics"] = self.metadata_relay.failure_observations()
+
     def configure(self):
         super().configure()
         snapshot_file = self.directory / "core-runtime.json"
@@ -158,6 +165,7 @@ VALUES(6100,{MEMBER},'BINANCE','concurrent insert','ACTIVE','2026-02-01T00:00:00
                     self.observer.release.set()
                     pending.result(timeout=6)
                     require(self.sql(self.blocked_readers(holder)) == "0", "DENIED_REQUEST_ENTERED_RESOURCE_SELECT")
+                    self.evidence["denialObservedBeforeRecovery"] = True
                 finally:
                     self.observer.release.set()
                     self.sql(f"UPDATE auth_member_access SET allowed=TRUE,revision=revision+1 WHERE member_id={MEMBER};")

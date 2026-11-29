@@ -20,6 +20,21 @@ def read_path(path, account_list=False):
     return bool(match and int(match[1]) <= 2147483647 and int(match[2]) <= 100)
 
 
+def relay_failure(error):
+    """Never retain exception messages, URLs, headers, or response bodies."""
+    summary, seen = [], set()
+    while error is not None and id(error) not in seen and len(seen) < 16:
+        seen.add(id(error))
+        item = {"type": type(error).__name__}
+        for name in ("errno", "winerror"):
+            value = getattr(error, name, None)
+            if type(value) is int:
+                item[name] = value
+        summary.append(item)
+        error = error.__cause__ or error.__context__
+    return summary
+
+
 def loopback_origin(value):
     parsed = urlsplit(value)
     if (parsed.scheme != "https" or parsed.hostname != "127.0.0.1" or not parsed.port or parsed.path or
@@ -106,6 +121,8 @@ class FleetRelay:
         self.targets = ServingTargets()
         self.token = TokenSlot()
         self.counts = {"forwarded": 0, "diagnostic": 0}
+        self.failures = []
+        self.response_statuses = []
         self._lock = threading.Lock()
         self._session = requests.Session()
         self._session.trust_env = False
@@ -158,6 +175,8 @@ class FleetRelay:
                         with relay._lock:
                             relay.counts["forwarded"] += 1
                             relay.counts["diagnostic"] += int(diagnostic)
+                            if len(relay.response_statuses) < 128:
+                                relay.response_statuses.append(response.status_code)
                         if metadata and response.status_code == 200:
                             relay.token.put(headers.get("X-RefInvest-User-Delegation"))
                         fault_eligible = metadata and (not account_list or list_request)
@@ -176,7 +195,10 @@ class FleetRelay:
                             fault.write(self, payload)
                         else:
                             self.wfile.write(payload)
-                except (requests.RequestException, OSError, ValueError):
+                except (requests.RequestException, OSError, ValueError) as error:
+                    with relay._lock:
+                        if len(relay.failures) < 16:
+                            relay.failures.append(relay_failure(error))
                     try:
                         self.send_error(502)
                     except OSError:
@@ -192,6 +214,11 @@ class FleetRelay:
         self.origin = "https://127.0.0.1:" + str(self._server.server_port)
         self._thread = threading.Thread(target=self._server.serve_forever, name="fleet-" + role)
         self._thread.start()
+
+    def failure_observations(self):
+        with self._lock:
+            return {"upstreamStatuses": list(self.response_statuses),
+                    "failures": [[dict(item) for item in chain] for chain in self.failures]}
 
     def close(self):
         self._server.shutdown()

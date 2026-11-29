@@ -1,11 +1,21 @@
 """Guards for race assertions; no DB, network, or service startup."""
 import unittest
+import json
 
 from owner_query_account_list_snapshot_e2e import check_snapshot
 from owner_query_e2e import AcceptanceFailure
+from owner_query_fleet_relay import relay_failure
 
 
 class SnapshotAssertionTest(unittest.TestCase):
+    def test_relay_diagnostics_exclude_private_error_text_and_bound_cause_cycles(self):
+        error = OSError(10014, "private URL token or body")
+        outer = RuntimeError("private outer")
+        outer.__cause__, error.__cause__ = error, outer
+        recorded = relay_failure(outer)
+        self.assertEqual([{"type": "RuntimeError"}, {"type": "OSError", "errno": 10014}], recorded)
+        self.assertNotIn("private", json.dumps(recorded))
+
     def page(self, identities, total):
         return {"items": [{"id": identity} for identity in identities], "page": 0, "size": 100, "total": total}
 
