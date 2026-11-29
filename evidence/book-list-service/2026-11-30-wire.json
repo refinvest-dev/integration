@@ -1,0 +1,119 @@
+{
+  "result": "PASS",
+  "scenarios": {
+    "ordinary_main_runtime_root_and_six_legacy_workers_absent": "PASS",
+    "postgres_101_books_return_maximum_page_stable_ties_and_exact_offset": "PASS",
+    "three_real_kotlin_profiles_and_all_six_cross_scope_rejections_before_authority": "PASS",
+    "malformed_input_never_reaches_authority_foreign_and_absent_parent_are_404_owned_empty_is_200": "PASS",
+    "core_preserves_synthetic_int64_total_fetch_number_rounds_and_string_ids_remain_exact": "PASS",
+    "book_current_authority_default_deny_grant_and_revoke_keeps_other_reads": "PASS",
+    "web_source_inventory_recorded": "PASS"
+  },
+  "contractSync": "PASS",
+  "contractSyncTimeoutSeconds": 1500,
+  "revisions": {
+    "context": "02752398ec14de3b57daacf973c03dd392335d90",
+    "core": "72bbc787e4f766cfc6eba2a76f69f1c456e2cfda",
+    "go": "750b302950888fdf74a7f278ab1bc114d150960d",
+    "integration": "681465ed39ba13fe6b3f40b5f739781a71b06a17"
+  },
+  "contractConsumerRevisions": {
+    "compute": "34dd189b458e379522014b68ef0a051e771b00d8",
+    "web": "643aaf4a195e488bde3737552550408b101ebdf9"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "go": false,
+    "integration": false
+  },
+  "goBinarySha256": "27fbba98fa526a4a0088f3a79b8c3befa674ea33fb795605366d8a3d81d5ffab",
+  "coreBootJarSha256": "3661651484e5fbfec576464e967845949781b0fa4c416fc78c27d42e7cc5b661",
+  "transportHarnessSources": {
+    "owner_query_e2e.py": "d3eca033cff068cb91f2fc1b93ad83d98e4cacbf6b15a54074021a8f5d4d9c22",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4",
+    "owner_query_fleet_relay.py": "996dc5815c24a84832d975904a05022f853ac35a00b29ec884c954e129f00ce9",
+    "owner_query_body_fault.py": "4f134d3e2759991256c012ceafbd7dd67ce6497a89f5b603071ed94145dec74f",
+    "owner_query_transport_e2e.py": "e245ee4bfa8178fb836f4d9212785bd3976bb7656040c36b071f9ee27dd4ba5d",
+    "owner_query_book_list_wire_e2e.py": "31f34bfc2a28596dfe702659d544c86cc3c93a1fa857cdc0c935bea31d4fe98a",
+    "owner_query_account_list_fault.py": "65f039e568c3e612afe3305988c59f4e799b5bd9e3f4b12b190f2256dfa203cc",
+    "owner_query_book_list_e2e.py": "2f310e1a666dc1be0bf599aee5db79e0c571f6f57e8e945bc27fe8149fd089d0"
+  },
+  "startupAttempts": [
+    {
+      "service": "core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go",
+      "attempt": 1,
+      "result": "WINDOWS_LISTEN_FAILED",
+      "lastProbe": "ConnectTimeout"
+    },
+    {
+      "service": "go",
+      "attempt": 2,
+      "result": "READY"
+    }
+  ],
+  "actualBookPage": {
+    "items": 100,
+    "total": 101,
+    "coreResponseBytes": 24160
+  },
+  "crossScope": [
+    {
+      "issuedScope": "trading-review:owner:read",
+      "routeScope": "trading-review:owner:accounts:list",
+      "status": 401
+    },
+    {
+      "issuedScope": "trading-review:owner:read",
+      "routeScope": "trading-review:owner:books:list",
+      "status": 401
+    },
+    {
+      "issuedScope": "trading-review:owner:accounts:list",
+      "routeScope": "trading-review:owner:read",
+      "status": 401
+    },
+    {
+      "issuedScope": "trading-review:owner:accounts:list",
+      "routeScope": "trading-review:owner:books:list",
+      "status": 401
+    },
+    {
+      "issuedScope": "trading-review:owner:books:list",
+      "routeScope": "trading-review:owner:read",
+      "status": 401
+    },
+    {
+      "issuedScope": "trading-review:owner:books:list",
+      "routeScope": "trading-review:owner:accounts:list",
+      "status": 401
+    }
+  ],
+  "nodeFetchProbe": {
+    "integerTokenExact": true,
+    "nativeFetchRounded": true,
+    "itemIdPreserved": true,
+    "parentIdPreserved": true
+  },
+  "webSourceInventory": {
+    "scope": "tracked Web src at HEAD (operation id or route literals)",
+    "matchingFiles": []
+  },
+  "coreMode": "ordinary-main-book-list-wire",
+  "longTotalIsSynthetic": true,
+  "testInitializer": false,
+  "browserUIExecuted": false,
+  "operationalActivation": false,
+  "ownedSchemaRemoved": true,
+  "ownedProcessesStopped": true,
+  "observerStopped": true,
+  "metadataRelayStopped": true,
+  "termination": "owned process termination; Windows forced exit is not graceful-drain evidence",
+  "failedAttempts": []
+}
