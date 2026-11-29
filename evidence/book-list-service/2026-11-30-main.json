@@ -1,0 +1,178 @@
+{
+  "result": "PASS",
+  "scenarios": {
+    "ordinary_main_runtime_root_and_six_legacy_workers_absent": "PASS",
+    "insert_advances_next_page_and_total": "PASS",
+    "book_deletion_preserves_old_page_and_total_until_next_statement": "PASS",
+    "parent_deletion_turns_next_page_into_410": "PASS",
+    "go_tls_client_disconnect_releases_blocked_reader_before_deadline": "PASS",
+    "partial_body_uses_whole_core_deadline_cancels_wire_and_releases_single_slot": "PASS",
+    "browser_disconnect_bounds_body_wait_and_returns_slot_without_job_cancellation": "PASS",
+    "completed_body_drains_before_core_connector_and_primary_pool_close": "PASS",
+    "forced_body_drain_cancels_physical_transport_and_reports_incomplete_even_with_exit_zero": "PASS",
+    "book_reads_and_cancellation_do_not_create_durable_jobs": "PASS"
+  },
+  "contractSync": "PASS",
+  "contractSyncTimeoutSeconds": 1500,
+  "revisions": {
+    "context": "02752398ec14de3b57daacf973c03dd392335d90",
+    "core": "72bbc787e4f766cfc6eba2a76f69f1c456e2cfda",
+    "go": "750b302950888fdf74a7f278ab1bc114d150960d",
+    "integration": "da80072f2984de9c043be52d313ec6e3e7bc1495"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "go": false,
+    "integration": false
+  },
+  "goBinarySha256": "27fbba98fa526a4a0088f3a79b8c3befa674ea33fb795605366d8a3d81d5ffab",
+  "coreBootJarSha256": "3661651484e5fbfec576464e967845949781b0fa4c416fc78c27d42e7cc5b661",
+  "transportHarnessSources": {
+    "owner_query_e2e.py": "e764c3dd0bfbc8376340ed7016ba92041b98e3e26730b2a876f2d4292b3ea765",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4",
+    "owner_query_fleet_relay.py": "996dc5815c24a84832d975904a05022f853ac35a00b29ec884c954e129f00ce9",
+    "owner_query_body_fault.py": "4f134d3e2759991256c012ceafbd7dd67ce6497a89f5b603071ed94145dec74f",
+    "owner_query_transport_e2e.py": "e245ee4bfa8178fb836f4d9212785bd3976bb7656040c36b071f9ee27dd4ba5d",
+    "owner_query_book_list_e2e.py": "f60d919afdd2ded828fe68b293cc38a1d5150b99ae6286568f972f898db92b48"
+  },
+  "startupAttempts": [
+    {
+      "service": "core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "core-book-transport",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "core-book-short-drain",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "fixtureBudgets": {
+    "snapshotCoreSeconds": 8,
+    "transportCoreSeconds": 4,
+    "goSeconds": 6,
+    "authoritySeconds": 3,
+    "forcedDrainSeconds": 0.1
+  },
+  "coreMode": "ordinary-main-book-list",
+  "testInitializer": false,
+  "fixtureOnlySnapshotGate": true,
+  "deletionUseCaseExecuted": false,
+  "operationalActivation": false,
+  "topology": "Core Main -> Book TLS relay -> Go Main -> TLS authority observer -> Core Main",
+  "snapshotRaces": [
+    {
+      "kind": "insert_advances_next_page_and_total",
+      "blockedProductionSelectAfterCommit": true,
+      "oldTotal": 1,
+      "nextTotal": 2,
+      "nextStatus": 200
+    },
+    {
+      "kind": "book_deletion_preserves_old_page_and_total_until_next_statement",
+      "blockedProductionSelectAfterCommit": true,
+      "oldTotal": 2,
+      "nextTotal": 1,
+      "nextStatus": 200
+    },
+    {
+      "kind": "parent_deletion_turns_next_page_into_410",
+      "blockedProductionSelectAfterCommit": true,
+      "oldTotal": 1,
+      "nextTotal": null,
+      "nextStatus": 410
+    }
+  ],
+  "goDisconnectBeforeDeadlineSeconds": 0.61,
+  "readRelayDiagnostics": {
+    "upstreamStatuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      410,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "failures": []
+  },
+  "transportFaults": [
+    {
+      "kind": "partial",
+      "started": true,
+      "prefixSent": true,
+      "peerClosed": true,
+      "peerCloseSource": "eof",
+      "peerClosedBeforeRelease": true,
+      "releaseRequested": true,
+      "guardExpired": false,
+      "ioFailure": false,
+      "finished": true
+    },
+    {
+      "kind": "partial",
+      "started": true,
+      "prefixSent": true,
+      "peerClosed": true,
+      "peerCloseSource": "eof",
+      "peerClosedBeforeRelease": true,
+      "releaseRequested": true,
+      "guardExpired": false,
+      "ioFailure": false,
+      "finished": true
+    },
+    {
+      "kind": "partial",
+      "started": true,
+      "prefixSent": true,
+      "peerClosed": false,
+      "peerCloseSource": null,
+      "peerClosedBeforeRelease": false,
+      "releaseRequested": true,
+      "guardExpired": false,
+      "ioFailure": false,
+      "finished": true
+    },
+    {
+      "kind": "partial",
+      "started": true,
+      "prefixSent": true,
+      "peerClosed": true,
+      "peerCloseSource": "eof",
+      "peerClosedBeforeRelease": true,
+      "releaseRequested": true,
+      "guardExpired": false,
+      "ioFailure": false,
+      "finished": true
+    }
+  ],
+  "partialBodyDeadlineElapsedSeconds": 4.11,
+  "healthyBodyPendingDuringDrain": true,
+  "ownedSchemaRemoved": true,
+  "ownedProcessesStopped": true,
+  "observerStopped": true,
+  "metadataRelayStopped": true,
+  "termination": "owned process termination; Windows forced exit is not graceful-drain evidence",
+  "priorAttempts": []
+}
