@@ -70,3 +70,22 @@ items 수만 맞거나 total만 맞는 혼합 snapshot을 거절하며, size100/
 
 실제 삭제 접수/전체 writer lock graph·raw-only workflow·모든 ingress/authority fault·운영 fleet/DB history/ID/키/회원·
 backup restore·부하/heap 및 Web lossless consumer는 남아 있다. AL-A07 전체·AL-A 전체·운영 인계를 완료 처리하지 않는다.
+
+## 고정 실행 결과
+
+[2026-11-29 snapshot 증적](../evidence/account-list-service/2026-11-29-snapshot.json)에8개 PASS를 기록했다.
+Core `674b82e66087719f57f45d76a264cfd7b3e9eb1c`·Go `fc836c7ee9bbdb6e60f362a4597d03db5ed0f7e8`·
+Context `41d68dc735e3912932f56f098dd3dbad48034181`와 harness `8262628ef447d85263b8be313d8672609f8bea10`에서
+tracked source가 clean인 상태로 빌드·실행했다. source/binary SHA와 계약 checkout ref를 증적에 함께 보관했다.
+
+실제 Go SELECT가 막힌 것을 관측한 뒤 writer가 commit한3종 경합은 이전/다음 total100→101·101→100·101→100을 확인했다.
+각 경우 items·정렬·size100도 동일한 snapshot 기대값과 비교했다. authority 보류 중 삭제는 같은 진행 요청에서 제외됐고,
+Member 차단은 resource gate를 잡은 채403으로 끝났다. 재허용 뒤에는 실제 upstream200과 정상 목록을 확인했다.
+
+최종 실행은 Core·Go·gate 설치 뒤 Go 재시작이 모두 첫 startup에서 READY였다. read relay의 연결 오류 기록은 없었다.
+trace/baggage·durable admission 미생성·남은 holder0을 확인했고 process·두 중계기·소유 schema를 정리했다.
+기존 사용자·환경 파일20개와 다른 저장소 상태를 보존했다. 이번 종료 정리는 graceful drain 검증이 아니다.
+
+harness 안전성24개도 통과했다. 선행600초 계약 timeout과6개 통과 뒤의502 실패는 별도로 기록했으며,
+후자의 출처는 미확정으로 남긴다. 재실행 성공을 Windows 네트워크 문제 해결로 해석하지 않는다.
+기존 Main16개와 합산하거나 실제 삭제 Use Case·Web 소비자·운영 수용 완료로 판정하지 않는다.

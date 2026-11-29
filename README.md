@@ -677,3 +677,4 @@ Go DB Guard를 연결한다. 기본 mode는 일반 Core bootJar/opt-in Runtime�
 
 [목록 snapshot 경합 검증](docs/account-list-snapshot-e2e.md)은 `-CoreMode account-list-snapshot`으로 실행한다.
 실제 SELECT가 snapshot을 얻은 뒤 fixture write를 commit하는 경합과 resource snapshot 전 삭제를 구분한다.
+[고정 snapshot 증적](evidence/account-list-service/2026-11-29-snapshot.json)에8개 PASS와 선행 실패·정리·Web 소비자 조사 범위를 기록했다.
