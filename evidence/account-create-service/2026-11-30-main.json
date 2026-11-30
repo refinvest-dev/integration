@@ -1,0 +1,66 @@
+{
+  "result": "PASS",
+  "scenarios": {
+    "ordinary_main_runtime_root_and_six_legacy_workers_absent": "PASS",
+    "browser_login_csrf_and_no_store": "PASS",
+    "ordinary_mains_created_with_member_revision_and_durable_snowflake": "PASS",
+    "replay_current_metadata_and_key_conflict": "PASS",
+    "deny_write_operation_and_member_revocation_without_legacy_fallback": "PASS",
+    "missing_allocator_preserves_replay_and_rejects_new_write": "PASS",
+    "current_deletion_precedes_fingerprint_conflict": "PASS",
+    "authority_checked_once_per_request_with_child_trace": "PASS",
+    "ordinary_core_graceful_shutdown_released_primary_connections": "PASS"
+  },
+  "contractSync": "PASS",
+  "revisions": {
+    "context": "fee50fd2c7f653aae4dae7041bac3fd754a8931c",
+    "core": "34e64b7072a697c1afbfd04e2b83e4d64fbe541f",
+    "go": "36ddf76b15259bed7fd1f20c2f53747000b85336",
+    "integration": "c70b67da93f3bc4b6ae20cf69d3061088773c980"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "go": false,
+    "integration": false
+  },
+  "goBinarySha256": "c1a014c15a82bae5fed7c3f4d28c35c8576607274bf6c7dae4fe9c3c6cc2c9a7",
+  "coreBootJarSha256": "6e86e554804233f9a91c9ab1296b50a2c893a2d117f85f178a1ec9efeebf671c",
+  "harnessSources": {
+    "owner_query_e2e.py": "bc72af1f9bf3a86946d1f6eeae234f68de5463f074b9a704599229604e05ae0d",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4"
+  },
+  "memberFenceSourceSha256": "d17c0240fe5cd7509ae897092208e0d2f6f9ed45099e82ef93624a19acac098c",
+  "accountCreateHarnessSha256": "c424ae76b2f8041152844bb271fa08fa3b61c87c5f8abd2335b0bc94cb187a02",
+  "startupAttempts": [
+    {
+      "service": "core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "coreMode": "ordinary-main-account-create",
+  "testInitializer": false,
+  "fixtureWriterOnly": true,
+  "operationalActivation": false,
+  "topology": "Core Main -> Go Main -> TLS observer -> Core Main",
+  "ownedSchemaRemoved": true,
+  "ownedProcessesStopped": true,
+  "observerStopped": true,
+  "termination": "owned process termination; Windows forced exit is not graceful-drain evidence",
+  "snapshotInputs": {
+    "coreRuntimeHead": "7a21096359cb87dbe966a9bb64bcae41bf131242",
+    "coreSnapshotHead": "c7dbe2cb7ffa0dc51fa0deb74a505fc1359af548",
+    "webSnapshotHead": "717a13e1c2a3cfa9e9d57666b1c5ac2df7386d23",
+    "coreCombinedHeadIsLocal": true,
+    "webIncludedInContractSync": true,
+    "webProcessStarted": false
+  },
+  "commitResponseLossInjected": false
+}
