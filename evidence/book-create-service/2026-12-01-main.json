@@ -1,0 +1,62 @@
+{
+  "result": "PASS",
+  "scenarios": {
+    "ordinary_main_runtime_root_and_six_legacy_workers_absent": "PASS",
+    "browser_login_csrf_and_no_store": "PASS",
+    "ordinary_mains_created_with_member_revision_and_durable_snowflake": "PASS",
+    "replay_key_conflict_foreign_parent_and_timezone": "PASS",
+    "deny_book_operation_and_revalidate_member_for_replay": "PASS",
+    "book_replay_works_without_allocator": "PASS",
+    "deleted_parent_precedes_key_conflict": "PASS",
+    "authority_checked_once_per_request_with_child_trace": "PASS",
+    "ordinary_core_graceful_shutdown_released_primary_connections": "PASS"
+  },
+  "contractSync": "PASS",
+  "revisions": {
+    "context": "d0a91535e630033ca3559d411625ca9f2836b2d2",
+    "core": "7a976533fa5dc71a6d1c76f66df94b8ecd9ce972",
+    "go": "d7a2fdd1136000801360444bb3d1478931dba41f",
+    "integration": "6a165076192a446097b4e058d663704eea7bb6a9"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "go": false,
+    "integration": false
+  },
+  "goBinarySha256": "f37aa60a1524570685d1b8ea511b702bea53dc300100a21a413d3df07555ef87",
+  "coreBootJarSha256": "8195121f50f5a31b20cc0a27197b20158a43ccde9e6caca406350c8645049894",
+  "harnessSources": {
+    "owner_query_e2e.py": "61b160a5aa57d372f5b7c03a973a463b38cb17292188a0006d61caebd371fc29",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4"
+  },
+  "memberFenceSourceSha256": "64d9345b212ab9dadfdc1e1c2b7937bcf860a09f1f2afa26323a78cc8c8bfde7",
+  "bookCreateHarnessSha256": "e7291b6b6e146a25829d6fc7b59a67ec89afc9241511af13b5f8f82976c047c9",
+  "startupAttempts": [
+    {
+      "service": "core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "coreMode": "ordinary-main-book-create",
+  "testInitializer": false,
+  "fixtureWriterOnly": true,
+  "snowflakeNode": 24,
+  "ownedProcessesStopped": true,
+  "ownedSchemaRemoved": true,
+  "observerStopped": true,
+  "operationalActivation": false,
+  "contractSnapshotRevisions": {
+    "web": "0af2df66353e8e3fb16c665cc6b6abde308b0e19",
+    "webMergedAtCheckout": false,
+    "compute": "34dd189b458e379522014b68ef0a051e771b00d8"
+  },
+  "scope": "Synthetic schema only. Existing actual Book COMMIT response-loss coverage is in Go integration tests."
+}
