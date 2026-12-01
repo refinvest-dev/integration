@@ -4,11 +4,22 @@ from http.client import HTTPMessage
 import json
 import unittest
 
-from owner_query_fleet_relay import ImportReplyProbe, ServingTargets, TokenSlot, import_create_path, loopback_origin
+from owner_query_fleet_relay import ImportReplyProbe, ServingTargets, TokenSlot, IMPORT_SESSION_GET_PATH, import_create_path, import_path, loopback_origin
 from owner_query_fleet_scenarios import renewed_probe_claims
 
 
 class FleetSafetyTest(unittest.TestCase):
+    def test_import_session_get_uses_a_bounded_path_and_no_command_key(self):
+        prefix = "/internal/trading-review/v1/import-sessions/"
+        self.assertTrue(import_path(prefix + "9223372036854775807", IMPORT_SESSION_GET_PATH))
+        for segment in ("0", "01", "9223372036854775808", "1/quality-report", "1?owner=1"):
+            self.assertFalse(import_path(prefix + segment, IMPORT_SESSION_GET_PATH))
+        probe = ImportReplyProbe()
+        at = probe.observe_request("", b"", {}, method="GET")
+        self.assertFalse(probe.observe_response(at, 200, b"{}"))
+        self.assertEqual(probe.snapshot()[0]["method"], "GET")
+        self.assertIsNone(probe.snapshot()[0]["keySha256"])
+
     def test_import_route_requires_an_exact_canonical_book_id(self):
         for book in ("1", "9223372036854775807"):
             self.assertTrue(import_create_path(f"/internal/trading-review/v1/books/{book}/imports"))

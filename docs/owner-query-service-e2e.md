@@ -128,3 +128,16 @@ Web을 포함한 계약 동기화를 선행한 뒤 격리 PostgreSQL에서 다�
 3. 새 유효 인증으로 같은 키와 입력을 반복한다. 중계 기록의 키와 입력이 일치하고 공개 `201` 본문의 SHA-256이 Go 응답과 같은지, 원 Session ID와 현재 상태를 돌려받는지 확인한다.
 
 스키마에는 파생 pin 메타데이터와 Snowflake 노드의 합성 fixture를 추가한다. 승인된 배포 pin, 운영 데이터 이력과 기존 키의 재호출은 각 대상에서 별도로 수용한다.
+
+## ImportSession 단건 GET
+
+Context ADR-092의 Core 공개 경로를 일반 Core·Go Main으로 검증한다. 격리 PostgreSQL에서 생성용 권한과 단건 GET 권한을 각각 설정한다.
+[Core 중계 PR](https://github.com/refinvest-dev/core-api/pull/178)과 [Go 내부 GET](https://github.com/refinvest-dev/trading-review-api/pull/152)이 반영된 체크아웃을 사용한다.
+
+```powershell
+.\scripts\test-trading-owner-query-service.ps1 -CoreMode import-session-get
+```
+
+브라우저 인증과 입력 거절, 201 생성 응답과 200 조회의 동일한 DTO, 응답 원문 바이트, 현재 상태,
+타인·부재 404, 삭제 410, 분리된 caller 권한과 현재 Member 거절을 확인한다. Go 대상이 없으면 Core는 502를 반환한다.
+중계 기록에는 요청·응답 해시, 안전한 trace 및 상태만 저장한다. GET은 원문이나 인증 값, 명령 키를 기록하지 않는다.

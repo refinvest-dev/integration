@@ -11,14 +11,19 @@ from urllib.parse import urlsplit
 AUTHORITY_PATH = "/internal/trading-review/v1/delegations/check"
 METADATA_PATH = re.compile(r"/internal/trading-review/v1/(accounts|books)/[1-9][0-9]{0,18}")
 IMPORT_CREATE_PATH = re.compile(r"/internal/trading-review/v1/books/([1-9][0-9]{0,18})/imports")
+IMPORT_SESSION_GET_PATH = re.compile(r"/internal/trading-review/v1/import-sessions/([1-9][0-9]{0,18})")
 IMPORT_FIXTURE_RESPONSE_LIMIT = 2 * 1024 * 1024
 TRACE_PARENT = re.compile(r"00-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}")
 PAGE_QUERY = r"\?page=(0|[1-9][0-9]{0,9})&size=([1-9][0-9]{0,2})"
 
 
-def import_create_path(path):
-    match = IMPORT_CREATE_PATH.fullmatch(path)
+def import_path(path, pattern):
+    match = pattern.fullmatch(path)
     return match is not None and int(match[1]) <= (1 << 63) - 1
+
+
+def import_create_path(path):
+    return import_path(path, IMPORT_CREATE_PATH)
 
 
 def list_page_path(path, account_list=False, book_list=False):
@@ -127,7 +132,7 @@ class TokenSlot:
 
 
 class ImportReplyProbe:
-    """Observe synthetic POSTs and optionally lose one complete upstream 201."""
+    """Observe synthetic Import calls and optionally lose one complete upstream 201."""
     def __init__(self):
         self._lock = threading.Lock()
         self._requests = []
@@ -149,10 +154,11 @@ class ImportReplyProbe:
         with self._lock:
             return self._started
 
-    def observe_request(self, key, body, headers):
+    def observe_request(self, key, body, headers, *, method="POST"):
         parent = headers.get("traceparent", "")
         record = {
-            "keySha256": hashlib.sha256(key.encode("ascii")).hexdigest(),
+            "method": method,
+            "keySha256": hashlib.sha256(key.encode("ascii")).hexdigest() if key else None,
             "requestSha256": hashlib.sha256(body).hexdigest(),
             "traceparent": parent if TRACE_PARENT.fullmatch(parent) else "",
             "baggagePresent": "baggage" in headers,
@@ -187,13 +193,13 @@ class FleetRelay:
             raise ValueError("Body faults are restricted to metadata")
         import requests
 
-        if role not in ("metadata", "authority", "import-create"):
+        if role not in ("metadata", "authority", "import-create", "import-session-get"):
             raise ValueError("Unknown relay role")
         self.role = role
         self._body_fault = body_fault
         self.targets = ServingTargets()
         self.token = TokenSlot()
-        self.import_probe = ImportReplyProbe() if role == "import-create" else None
+        self.import_probe = ImportReplyProbe() if role in {"import-create", "import-session-get"} else None
         self.counts = {"forwarded": 0, "diagnostic": 0}
         self.failures = []
         self.response_statuses = []
@@ -221,7 +227,7 @@ class FleetRelay:
                 self.forward()
 
             def reject(self, status):
-                if role != "import-create":
+                if relay.import_probe is None:
                     self.send_error(status)
                     return
                 self.send_response(status)
@@ -233,45 +239,50 @@ class FleetRelay:
             def forward(self):
                 metadata = role == "metadata" and self.command == "GET" and read_path(self.path, account_list, book_list)
                 authority = role == "authority" and self.command == "POST" and self.path == AUTHORITY_PATH
-                create_import = role == "import-create" and self.command == "POST" and import_create_path(self.path)
+                create_import = relay.import_probe is not None and self.command == "POST" and import_create_path(self.path)
+                get_import = role == "import-session-get" and self.command == "GET" and import_path(self.path, IMPORT_SESSION_GET_PATH)
+                import_request = create_import or get_import
                 length = self.headers.get("Content-Length", "0")
                 names = ("Authorization", "X-RefInvest-User-Delegation", "Content-Type", "Accept", "Cache-Control",
                          "traceparent", "tracestate", "baggage")
                 if create_import:
                     names += ("Idempotency-Key", "Content-Length")
-                if (not (metadata or authority or create_import) or len(length) > 10 or
+                if (not (metadata or authority or import_request) or len(length) > 10 or
                         not length.isascii() or not length.isdecimal() or int(length) > 8192 or
-                        (metadata and int(length) != 0) or "Transfer-Encoding" in self.headers or
+                        ((metadata or get_import) and int(length) != 0) or "Transfer-Encoding" in self.headers or
                         any(len(self.headers.get_all(name, [])) > 1 for name in names)):
                     self.reject(400)
                     return
+                key = self.headers.get("Idempotency-Key", "")
+                if get_import and "Idempotency-Key" in self.headers:
+                    self.reject(400)
+                    return
                 if create_import:
-                    key = self.headers.get("Idempotency-Key", "")
                     if not key or not key.isascii() or len(key) > 128 or int(length) == 0:
                         self.reject(400)
                         return
-                    if not relay.import_probe.begin_request():
-                        self.reject(503)
-                        return
+                if import_request and not relay.import_probe.begin_request():
+                    self.reject(503)
+                    return
                 body = self.rfile.read(int(length))
                 if len(body) != int(length):
                     return
                 try:
-                    if create_import:
-                        index = relay.import_probe.observe_request(key, body, self.headers)
+                    if import_request:
+                        index = relay.import_probe.observe_request(key, body, self.headers, method=self.command)
                     label, origin, diagnostic = relay.targets.target()
                     headers = {name: self.headers[name] for name in names if name in self.headers}
                     headers["Connection"] = "close"
-                    if create_import:
+                    if import_request:
                         headers["Accept-Encoding"] = "identity"
                     with relay._session.request(self.command, origin + self.path, data=body or None, headers=headers,
                                                 timeout=(2, 8), allow_redirects=False, stream=True) as response:
                         list_request = list_page_path(self.path, account_list, book_list)
-                        limit = IMPORT_FIXTURE_RESPONSE_LIMIT if create_import or list_request else 8192
-                        if create_import and response.headers.get("Content-Encoding", "identity").lower() != "identity":
+                        limit = IMPORT_FIXTURE_RESPONSE_LIMIT if import_request or list_request else 8192
+                        if import_request and response.headers.get("Content-Encoding", "identity").lower() != "identity":
                             self.reject(502)
                             return
-                        payload = response.raw.read(limit + 1, decode_content=not create_import)
+                        payload = response.raw.read(limit + 1, decode_content=not import_request)
                         if len(payload) > limit:
                             self.reject(502)
                             return
@@ -280,7 +291,7 @@ class FleetRelay:
                             relay.counts["diagnostic"] += int(diagnostic)
                             if len(relay.response_statuses) < 128:
                                 relay.response_statuses.append(response.status_code)
-                        if create_import and relay.import_probe.observe_response(index, response.status_code, payload):
+                        if import_request and relay.import_probe.observe_response(index, response.status_code, payload):
                             self.close_connection = True
                             return
                         if metadata and response.status_code == 200:

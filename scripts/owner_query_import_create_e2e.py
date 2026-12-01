@@ -14,6 +14,7 @@ BODY = {"sourceTimezone": "Asia/Seoul", "reviewTimezone": "UTC", "declaredPositi
 
 class ImportCreateAcceptance(MainServiceAcceptance):
     relay = None
+    import_relay_role = "import-create"
     contract_sync_timeout_seconds = 1500
 
     def initialize(self):
@@ -31,7 +32,7 @@ COMMIT;
 
     def configure(self):
         super().configure()
-        self.relay = FleetRelay("import-create", self.directory / "root-ca.pem", self.directory / "observer-cert.pem",
+        self.relay = FleetRelay(self.import_relay_role, self.directory / "root-ca.pem", self.directory / "observer-cert.pem",
                                 self.directory / "observer-key.pem")
         self.relay.targets.register("go-a", self.go_origin)
         self.settings.update({"trading-review.owner-query-proxy.enabled": False, "trading-review.import-create-proxy.enabled": True})

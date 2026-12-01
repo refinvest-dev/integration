@@ -306,10 +306,10 @@ INSERT INTO trading_books(id,account_id,owner_member_id,venue,display_name,produ
             require(known and attempt < 3, "SERVICE_STARTUP_FAILED")
         raise AcceptanceFailure("SERVICE_STARTUP_FAILED")
 
-    def browser_token(self, role="MEMBER"):
+    def browser_token(self, role="MEMBER", *, member=MEMBER):
         encode = lambda value: base64.urlsafe_b64encode(json.dumps(value, separators=(",", ":")).encode()).decode().rstrip("=")
         now = int(time.time())
-        claims = {"sub": MEMBER, "role": role, "typ": "access", "iss": "https://browser.integration.invalid",
+        claims = {"sub": member, "role": role, "typ": "access", "iss": "https://browser.integration.invalid",
                   "aud": ["integration-browser"], "iat": now, "exp": now + 300, "jti": secrets.token_hex(16)}
         signing = encode({"alg": "HS256", "typ": "JWT"}) + "." + encode(claims)
         signature = base64.urlsafe_b64encode(hmac.new(self.browser_secret.encode(), signing.encode(), hashlib.sha256).digest()).decode().rstrip("=")
@@ -492,7 +492,7 @@ def main():
     parser.add_argument("--output-root", type=Path, default=root / ".integration-data/owner-query-service")
     parser.add_argument("--go-binary", type=Path)
     parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot",
-                                               "book-list", "book-list-wire", "account-create", "book-create", "import-create"), default="main")
+                                               "book-list", "book-list-wire", "account-create", "book-create", "import-create", "import-session-get"), default="main")
     parser.add_argument("--core-jar", type=Path)
     parser.add_argument("--java", type=Path)
     parser.add_argument("--psql", type=Path)
@@ -503,7 +503,10 @@ def main():
     args = parser.parse_args()
     run = None
     try:
-        if args.core_mode == "import-create":
+        if args.core_mode == "import-session-get":
+            from owner_query_import_session_get_e2e import ImportSessionGetAcceptance
+            run = ImportSessionGetAcceptance(args)
+        elif args.core_mode == "import-create":
             from owner_query_import_create_e2e import ImportCreateAcceptance
             run = ImportCreateAcceptance(args)
         elif args.core_mode == "book-create":
