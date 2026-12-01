@@ -1,6 +1,7 @@
 """Owned loopback TLS hops for a synthetic fleet; no identity or authority decisions."""
 from __future__ import annotations
 
+import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import re
 import ssl
@@ -9,7 +10,15 @@ from urllib.parse import urlsplit
 
 AUTHORITY_PATH = "/internal/trading-review/v1/delegations/check"
 METADATA_PATH = re.compile(r"/internal/trading-review/v1/(accounts|books)/[1-9][0-9]{0,18}")
+IMPORT_CREATE_PATH = re.compile(r"/internal/trading-review/v1/books/([1-9][0-9]{0,18})/imports")
+IMPORT_FIXTURE_RESPONSE_LIMIT = 2 * 1024 * 1024
+TRACE_PARENT = re.compile(r"00-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}")
 PAGE_QUERY = r"\?page=(0|[1-9][0-9]{0,9})&size=([1-9][0-9]{0,2})"
+
+
+def import_create_path(path):
+    match = IMPORT_CREATE_PATH.fullmatch(path)
+    return match is not None and int(match[1]) <= (1 << 63) - 1
 
 
 def list_page_path(path, account_list=False, book_list=False):
@@ -117,18 +126,64 @@ class TokenSlot:
         return "TokenSlot(redacted)"
 
 
+class ImportReplyProbe:
+    """Observe synthetic POSTs and optionally lose one complete upstream 201."""
+    def __init__(self):
+        self._lock = threading.Lock()
+        self._requests = []
+        self._drop_pending = False
+
+    def arm_drop(self):
+        with self._lock:
+            if self._drop_pending:
+                raise ValueError("Import response loss already pending")
+            self._drop_pending = True
+
+    def observe_request(self, key, body, headers):
+        parent = headers.get("traceparent", "")
+        record = {
+            "keySha256": hashlib.sha256(key.encode("ascii")).hexdigest(),
+            "requestSha256": hashlib.sha256(body).hexdigest(),
+            "traceparent": parent if TRACE_PARENT.fullmatch(parent) else "",
+            "baggagePresent": "baggage" in headers,
+            "ownerHeaderPresent": "X-Owner-ID" in headers,
+            "upstreamStatus": None,
+            "responseSha256": None,
+            "replyDropped": False,
+        }
+        with self._lock:
+            if len(self._requests) >= 64:
+                raise ValueError("Import fixture observation budget exhausted")
+            self._requests.append(record)
+            return len(self._requests) - 1
+
+    def observe_response(self, index, status, body):
+        with self._lock:
+            drop = self._drop_pending and status == 201
+            if drop:
+                self._drop_pending = False
+            self._requests[index].update(upstreamStatus=status, responseSha256=hashlib.sha256(body).hexdigest(),
+                                         replyDropped=drop)
+            return drop
+
+    def snapshot(self):
+        with self._lock:
+            return [dict(record) for record in self._requests]
+
+
 class FleetRelay:
     def __init__(self, role, ca, certificate, private_key, *, body_fault=None, account_list=False, book_list=False):
         if (body_fault is not None or account_list or book_list) and role != "metadata":
             raise ValueError("Body faults are restricted to metadata")
         import requests
 
-        if role not in ("metadata", "authority"):
+        if role not in ("metadata", "authority", "import-create"):
             raise ValueError("Unknown relay role")
         self.role = role
         self._body_fault = body_fault
         self.targets = ServingTargets()
         self.token = TokenSlot()
+        self.import_probe = ImportReplyProbe() if role == "import-create" else None
         self.counts = {"forwarded": 0, "diagnostic": 0}
         self.failures = []
         self.response_statuses = []
@@ -158,26 +213,42 @@ class FleetRelay:
             def forward(self):
                 metadata = role == "metadata" and self.command == "GET" and read_path(self.path, account_list, book_list)
                 authority = role == "authority" and self.command == "POST" and self.path == AUTHORITY_PATH
+                create_import = role == "import-create" and self.command == "POST" and import_create_path(self.path)
                 length = self.headers.get("Content-Length", "0")
                 names = ("Authorization", "X-RefInvest-User-Delegation", "Content-Type", "Accept", "Cache-Control",
                          "traceparent", "tracestate", "baggage")
-                if (not (metadata or authority) or not length.isdecimal() or int(length) > 8192 or
+                if create_import:
+                    names += ("Idempotency-Key", "Content-Length")
+                if (not (metadata or authority or create_import) or len(length) > 10 or
+                        not length.isascii() or not length.isdecimal() or int(length) > 8192 or
                         (metadata and int(length) != 0) or "Transfer-Encoding" in self.headers or
                         any(len(self.headers.get_all(name, [])) > 1 for name in names)):
                     self.send_error(400)
                     return
+                if create_import:
+                    key = self.headers.get("Idempotency-Key", "")
+                    if not key or not key.isascii() or len(key) > 128 or int(length) == 0:
+                        self.send_error(400)
+                        return
                 body = self.rfile.read(int(length))
                 if len(body) != int(length):
                     return
                 try:
+                    if create_import:
+                        index = relay.import_probe.observe_request(key, body, self.headers)
                     label, origin, diagnostic = relay.targets.target()
                     headers = {name: self.headers[name] for name in names if name in self.headers}
                     headers["Connection"] = "close"
+                    if create_import:
+                        headers["Accept-Encoding"] = "identity"
                     with relay._session.request(self.command, origin + self.path, data=body or None, headers=headers,
                                                 timeout=(2, 8), allow_redirects=False, stream=True) as response:
                         list_request = list_page_path(self.path, account_list, book_list)
-                        limit = 2 * 1024 * 1024 if list_request else 8192
-                        payload = response.raw.read(limit + 1, decode_content=True)
+                        limit = IMPORT_FIXTURE_RESPONSE_LIMIT if create_import or list_request else 8192
+                        if create_import and response.headers.get("Content-Encoding", "identity").lower() != "identity":
+                            self.send_error(502)
+                            return
+                        payload = response.raw.read(limit + 1, decode_content=not create_import)
                         if len(payload) > limit:
                             self.send_error(502)
                             return
@@ -186,6 +257,9 @@ class FleetRelay:
                             relay.counts["diagnostic"] += int(diagnostic)
                             if len(relay.response_statuses) < 128:
                                 relay.response_statuses.append(response.status_code)
+                        if create_import and relay.import_probe.observe_response(index, response.status_code, payload):
+                            self.close_connection = True
+                            return
                         if metadata and response.status_code == 200:
                             relay.token.put(headers.get("X-RefInvest-User-Delegation"))
                         fault_eligible = metadata and (list_request or not (account_list or book_list))
