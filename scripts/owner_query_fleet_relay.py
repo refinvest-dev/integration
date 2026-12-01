@@ -131,6 +131,7 @@ class ImportReplyProbe:
     def __init__(self):
         self._lock = threading.Lock()
         self._requests = []
+        self._started = 0
         self._drop_pending = False
 
     def arm_drop(self):
@@ -138,6 +139,15 @@ class ImportReplyProbe:
             if self._drop_pending:
                 raise ValueError("Import response loss already pending")
             self._drop_pending = True
+
+    def begin_request(self):
+        with self._lock:
+            self._started += 1
+            return self._started <= 64
+
+    def started_requests(self):
+        with self._lock:
+            return self._started
 
     def observe_request(self, key, body, headers):
         parent = headers.get("traceparent", "")
@@ -210,6 +220,16 @@ class FleetRelay:
             def do_POST(self):
                 self.forward()
 
+            def reject(self, status):
+                if role != "import-create":
+                    self.send_error(status)
+                    return
+                self.send_response(status)
+                self.send_header("Content-Length", "0")
+                self.send_header("Connection", "close")
+                self.end_headers()
+                self.close_connection = True
+
             def forward(self):
                 metadata = role == "metadata" and self.command == "GET" and read_path(self.path, account_list, book_list)
                 authority = role == "authority" and self.command == "POST" and self.path == AUTHORITY_PATH
@@ -223,12 +243,15 @@ class FleetRelay:
                         not length.isascii() or not length.isdecimal() or int(length) > 8192 or
                         (metadata and int(length) != 0) or "Transfer-Encoding" in self.headers or
                         any(len(self.headers.get_all(name, [])) > 1 for name in names)):
-                    self.send_error(400)
+                    self.reject(400)
                     return
                 if create_import:
                     key = self.headers.get("Idempotency-Key", "")
                     if not key or not key.isascii() or len(key) > 128 or int(length) == 0:
-                        self.send_error(400)
+                        self.reject(400)
+                        return
+                    if not relay.import_probe.begin_request():
+                        self.reject(503)
                         return
                 body = self.rfile.read(int(length))
                 if len(body) != int(length):
@@ -246,11 +269,11 @@ class FleetRelay:
                         list_request = list_page_path(self.path, account_list, book_list)
                         limit = IMPORT_FIXTURE_RESPONSE_LIMIT if create_import or list_request else 8192
                         if create_import and response.headers.get("Content-Encoding", "identity").lower() != "identity":
-                            self.send_error(502)
+                            self.reject(502)
                             return
                         payload = response.raw.read(limit + 1, decode_content=not create_import)
                         if len(payload) > limit:
-                            self.send_error(502)
+                            self.reject(502)
                             return
                         with relay._lock:
                             relay.counts["forwarded"] += 1
@@ -283,7 +306,7 @@ class FleetRelay:
                         if len(relay.failures) < 16:
                             relay.failures.append(relay_failure(error))
                     try:
-                        self.send_error(502)
+                        self.reject(502)
                     except OSError:
                         pass
 

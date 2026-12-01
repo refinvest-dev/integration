@@ -93,14 +93,14 @@ COMMIT;
         self.post("fixture.auth", authenticate=False, status=401, code="AUTHENTICATION_REQUIRED")
         self.post("fixture.strict", body=json.dumps(dict(BODY, clientRequestReference="😀" * 101), ensure_ascii=False).encode(),
                   status=400, code="REQUEST_INVALID")
-        require(not probe.snapshot(), "REJECTED_IMPORT_REACHED_GO")
+        require(probe.started_requests() == 0, "REJECTED_IMPORT_REACHED_GO")
         self.mark("browser_auth_csrf_and_input_rejected_before_go")
 
         key = "fixture.import-create"
         probe.arm_drop()
         self.post(key, status=502, code="UPSTREAM_SERVICE_ERROR")
         first = probe.snapshot()
-        require(len(first) == 1 and first[0]["replyDropped"] and first[0]["upstreamStatus"] == 201,
+        require(probe.started_requests() == 1 and len(first) == 1 and first[0]["replyDropped"] and first[0]["upstreamStatus"] == 201,
                 "CORE_IMPORT_RETRIED_OR_DID_NOT_COMMIT")
         identity = self.sql("SELECT resource_id FROM trading_idempotency WHERE operation_id='createTradingImportSession';")
         require(identity.isascii() and identity.isdecimal() and 0 < int(identity) < (1 << 63) and (int(identity) >> 12) & 1023 == NODE,
@@ -113,7 +113,8 @@ COMMIT;
         response = self.post(key)
         data = response.json()
         records = probe.snapshot()
-        require(len(records) == 2 and records[0]["keySha256"] == records[1]["keySha256"] == hashlib.sha256(key.encode()).hexdigest() and
+        require(probe.started_requests() == 2 and len(records) == 2 and
+                records[0]["keySha256"] == records[1]["keySha256"] == hashlib.sha256(key.encode()).hexdigest() and
                 records[0]["requestSha256"] == records[1]["requestSha256"] and not records[1]["replyDropped"] and
                 records[1]["responseSha256"] == hashlib.sha256(response.content).hexdigest(), "IMPORT_RELAY_CHANGED_WIRE_OR_RETRIED")
         require(all(record["traceparent"].startswith("00-" + TRACE_ID + "-") and record["traceparent"] != TRACE_PARENT and
