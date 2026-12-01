@@ -143,6 +143,13 @@ COMMIT;
     def cleanup(self):
         try:
             if self.relay is not None:
+                probe = self.relay.import_probe
+                self.evidence["importRelay"] = {
+                    "started": probe.started_requests(),
+                    "statuses": [record["upstreamStatus"] for record in probe.snapshot()],
+                    "dropped": sum(record["replyDropped"] for record in probe.snapshot()),
+                    "transport": self.relay.failure_observations(),
+                }
                 self.relay.close()
                 self.evidence["importRelayStopped"] = True
         finally:
