@@ -109,3 +109,22 @@ tracked source가 clean인 상태로 실행했다. 일반 bootJar/Go binary와 �
 Core 정상 drain과 짧은 예산의 명시 incomplete를 구분해 확인했고, 두 Core 종료 후 이름으로 식별한 primary DB session이
 0개임을 확인했다. 중계기·소유 process를 정리한 다음 생성한 schema를 제거했다. full production key/회원 준비,
 rotation/fleet·실제 DB history·Core TR writer 인계·backup restore·운영 부하는 미실행이다.
+
+## Import 생성 중계의 응답 유실 검증
+
+[TLS 중계기](../scripts/owner_query_fleet_relay.py)의 `import-create` 역할은 Core와 Go 사이에 둔다.
+확인된 고정 loopback Go 노드로 내부 Import POST를 보내고, `import_probe.arm_drop()` 이후 Go의 첫 완전한 `201` 응답을 읽은 뒤 Core 연결을 닫는다. `import_probe.snapshot()`에서 포워딩 요청과 상태, 원 키·요청·응답의 SHA-256을 확인한다. 응답 읽기 상한 2 MiB는 격리 fixture의 메모리 제한이다.
+
+Core와 Go의 Import 생성 Main이 포함된 checkout에서 실행한다.
+
+```powershell
+.\scripts\test-trading-owner-query-service.ps1 -CoreMode import-create
+```
+
+Web을 포함한 계약 동기화를 선행한 뒤 격리 PostgreSQL에서 다음 순서로 확인한다.
+
+1. JWT 또는 CSRF 검증에서 거절된 요청이 중계기에 도달하지 않는지 확인한다.
+2. 응답 유실을 한 번 주입한다. 공개 오류를 받은 시점에 중계기 POST가 한 번뿐이고 PostgreSQL에 Session과 매핑이 한 건씩 있는지 확인한다.
+3. 새 유효 인증으로 같은 키와 입력을 반복한다. 중계 기록의 키와 입력이 일치하고 공개 `201` 본문의 SHA-256이 Go 응답과 같은지, 원 Session ID와 현재 상태를 돌려받는지 확인한다.
+
+스키마에는 파생 pin 메타데이터와 Snowflake 노드의 합성 fixture를 추가한다. 승인된 배포 pin, 운영 데이터 이력과 기존 키의 재호출은 각 대상에서 별도로 수용한다.

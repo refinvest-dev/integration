@@ -1,11 +1,53 @@
 """Fleet guards: stdlib-only, no service or listener is started."""
+import hashlib
+from http.client import HTTPMessage
+import json
 import unittest
 
-from owner_query_fleet_relay import ServingTargets, TokenSlot, loopback_origin
+from owner_query_fleet_relay import ImportReplyProbe, ServingTargets, TokenSlot, import_create_path, loopback_origin
 from owner_query_fleet_scenarios import renewed_probe_claims
 
 
 class FleetSafetyTest(unittest.TestCase):
+    def test_import_route_requires_an_exact_canonical_book_id(self):
+        for book in ("1", "9223372036854775807"):
+            self.assertTrue(import_create_path(f"/internal/trading-review/v1/books/{book}/imports"))
+        for book in ("0", "01", "%31", "-1", "9223372036854775808", "1/2"):
+            self.assertFalse(import_create_path(f"/internal/trading-review/v1/books/{book}/imports"))
+        self.assertFalse(import_create_path("/internal/trading-review/v1/books/1/imports?new=1"))
+
+    def test_import_probe_loses_one_success_and_keeps_only_byte_evidence(self):
+        probe = ImportReplyProbe()
+        probe.arm_drop()
+        with self.assertRaises(ValueError):
+            probe.arm_drop()
+        headers = HTTPMessage()
+        headers["Authorization"] = "Bearer secret-fixture-credential"
+        headers["traceparent"] = "invalid trace with private bytes"
+        headers["baggage"] = "private=fixture"
+        headers["X-Owner-ID"] = "synthetic-owner"
+        key = "private-fixture-key"
+        body = b'{"clientRequestReference":"private fixture content"}'
+
+        failed = probe.observe_request(key, body, headers)
+        self.assertFalse(probe.observe_response(failed, 503, b'{"code":"AUTHORITY_UNAVAILABLE"}'))
+        lost = probe.observe_request(key, body, headers)
+        self.assertTrue(probe.observe_response(lost, 201, b'{ "id":"9", "status":"RECEIVED" }'))
+        retry = probe.observe_request(key, body, headers)
+        current = b'{ "id":"9", "status":"VALIDATING" }'
+        self.assertFalse(probe.observe_response(retry, 201, current))
+
+        records = probe.snapshot()
+        self.assertEqual([503, 201, 201], [r["upstreamStatus"] for r in records])
+        self.assertEqual([False, True, False], [r["replyDropped"] for r in records])
+        self.assertEqual(records[lost]["keySha256"], records[retry]["keySha256"])
+        self.assertEqual(records[lost]["requestSha256"], records[retry]["requestSha256"])
+        self.assertEqual(hashlib.sha256(current).hexdigest(), records[retry]["responseSha256"])
+        self.assertTrue(records[retry]["baggagePresent"] and records[retry]["ownerHeaderPresent"])
+        self.assertEqual("", records[retry]["traceparent"])
+        for private in (key, "private fixture content", "secret-fixture-credential", "private bytes", "synthetic-owner"):
+            self.assertNotIn(private, json.dumps(records))
+
     def test_retired_key_probe_renews_the_entire_time_profile_without_changing_identity(self):
         source = {"iat": 100, "nbf": 100, "exp": 160, "jti": "previous", "sub": "synthetic", "scope": "fixed"}
         probe = renewed_probe_claims(source, 500, "fresh")
