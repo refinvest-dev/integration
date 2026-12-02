@@ -160,3 +160,8 @@ ADR-093의 공개 목록에는 [Core 공개 중계](https://github.com/refinvest
 짧은 Core 예산으로 재기동한 뒤 작은 페이지에서 부분 본문과 연결 종료를 시험하고, 전송 슬롯과 임시 파일의 해제를 확인한다.
 보류된 응답을 Core drain 중 완료한 뒤 connector, DB pool과 process의 종료 순서를 확인한다.
 Core와 Go의 시간·바이트·슬롯 값은 격리 fixture 입력이다.
+
+[고정 source에서 실행한 증적](../evidence/owner-query-service/2026-12-03-import-session-list.json)에 8개 통과 시나리오와
+계약 동기화, process·schema 정리를 기록했다. 100건 페이지는 98,075,143 bytes였고 Go와 공개 응답의 SHA-256이
+일치했다. Core 정상 drain과 primary 연결 반환이 확인됐다. Windows에서 마지막 Go process를 정리한 결과는
+Go graceful 종료 증거로 사용하지 않는다. 헤더 전 disconnect는 제한 시간 안의 정리를 확인했다.
