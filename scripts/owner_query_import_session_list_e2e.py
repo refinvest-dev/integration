@@ -18,6 +18,7 @@ from owner_query_transport_e2e import TransportServiceAcceptance
 
 FIXTURES = Path(__file__).with_name("fixtures")
 FOREIGN_MEMBER = "9007199254740994"
+ARCHIVED_BOOK = "303"
 PUBLIC = "/trading-books/" + BOOK + "/imports"
 INTERNAL = "/internal/trading-review/v1/books/" + BOOK + "/imports"
 
@@ -55,6 +56,13 @@ class ImportSessionListAcceptance(TransportServiceAcceptance):
         }.items()}
         self.seed_sessions(1, 3)
         self.sql("UPDATE trading_import_sessions SET deletion_pending=TRUE WHERE id=2;")
+        self.sql(f"""INSERT INTO trading_books (
+            id, account_id, owner_member_id, venue, display_name, product_family, position_mode,
+            settlement_asset, review_timezone, status, created_at, updated_at
+        )
+        SELECT {ARCHIVED_BOOK}, account_id, owner_member_id, venue, 'archived fixture', product_family,
+               position_mode, settlement_asset, review_timezone, 'ARCHIVED', now(), now()
+        FROM trading_books WHERE id={BOOK};""")
         self.set_grant(True)
 
     def seed_sessions(self, first, last):
@@ -161,9 +169,7 @@ class ImportSessionListAcceptance(TransportServiceAcceptance):
         self.sql(f"UPDATE auth_member_access SET allowed=FALSE,revision=revision+1 WHERE member_id={MEMBER};")
         self.request(PUBLIC, 403, "MEMBER_ACCESS_DENIED")
         self.sql(f"UPDATE auth_member_access SET allowed=TRUE,revision=revision+1 WHERE member_id={MEMBER};")
-        self.sql(f"UPDATE trading_books SET status='ARCHIVED' WHERE id={BOOK};")
-        self.request(PUBLIC, 410, "RESOURCE_DELETED")
-        self.sql(f"UPDATE trading_books SET status='ACTIVE' WHERE id={BOOK};")
+        self.request(f"/trading-books/{ARCHIVED_BOOK}/imports", 410, "RESOURCE_DELETED")
         self.metadata_relay.targets.exclude("go-a")
         self.request(PUBLIC, 502, "UPSTREAM_SERVICE_ERROR")
         self.metadata_relay.targets.confirm("go-a")
