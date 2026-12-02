@@ -22,6 +22,7 @@ class TransportServiceAcceptance(MainServiceAcceptance):
     metadata_relay = None
     primary_path = "/trading-accounts/" + ACCOUNT
     secondary_path = "/trading-books/" + BOOK
+    unavailable_code = "OWNER_QUERY_UNAVAILABLE"
 
     def execute(self):
         try:
@@ -112,7 +113,7 @@ class TransportServiceAcceptance(MainServiceAcceptance):
                 self.entered(fault)
                 require(fault.prefix_sent, "PARTIAL_BODY_NOT_SENT")
                 before = self.metadata_relay.counts["forwarded"]
-                self.request(self.secondary_path, 503, "OWNER_QUERY_UNAVAILABLE")
+                self.request(self.secondary_path, 503, self.unavailable_code)
                 require(self.metadata_relay.counts["forwarded"] == before, "EXHAUSTED_CORE_SLOT_REACHED_GO")
                 pending.result(timeout=8)
                 self.peer_cancelled(fault)
@@ -170,7 +171,7 @@ class TransportServiceAcceptance(MainServiceAcceptance):
             try:
                 self.entered(fault)
                 self.checkpoint("HEALTHY_BODY_DRAIN_HELD")
-                self.request(self.secondary_path, 503, "OWNER_QUERY_UNAVAILABLE")
+                self.request(self.secondary_path, 503, self.unavailable_code)
                 self.checkpoint("HEALTHY_BODY_DRAIN_SHUTDOWN")
                 self.trigger_shutdown()
                 self.checkpoint("HEALTHY_BODY_DRAIN_SIGNALLED")
@@ -196,7 +197,7 @@ class TransportServiceAcceptance(MainServiceAcceptance):
         fault = self.body_faults.arm("partial")
         log = self.core_log()
         with ThreadPoolExecutor(max_workers=1) as workers:
-            pending = workers.submit(self.request, self.primary_path, 503, "OWNER_QUERY_UNAVAILABLE")
+            pending = workers.submit(self.request, self.primary_path, 503, self.unavailable_code)
             try:
                 self.entered(fault)
                 self.trigger_shutdown()
