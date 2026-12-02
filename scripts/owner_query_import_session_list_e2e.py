@@ -32,9 +32,9 @@ def prepare_staging(path):
                             encoding="utf-8", errors="replace", timeout=10, check=True)
     _, sid = next(csv.reader(result.stdout.splitlines()))
     require(re.fullmatch(r"S-1-[0-9]+(?:-[0-9]+)+", sid) is not None, "STAGING_OWNER_ID_UNAVAILABLE")
-    for args in (["/setowner", "*" + sid], ["/grant:r", "*" + sid + ":(OI)(CI)F", "/inheritance:r"]):
-        result = subprocess.run(["icacls.exe", str(path), *args], capture_output=True, timeout=10)
-        require(result.returncode == 0, "STAGING_OWNER_ACL_FAILED")
+    result = subprocess.run(["icacls.exe", str(path), "/grant:r", "*" + sid + ":(OI)(CI)F", "/inheritance:r"],
+                            capture_output=True, timeout=10)
+    require(result.returncode == 0, "STAGING_OWNER_ACL_FAILED")
 
 
 class ImportSessionListAcceptance(TransportServiceAcceptance):
