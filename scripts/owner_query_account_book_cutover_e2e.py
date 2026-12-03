@@ -200,8 +200,9 @@ COMMIT;
         start_count, start_id = self.counts(), self.allocator_id()
         replay_account = self.public("GO_LEGACY_ACCOUNT_REPLAY", ACCOUNTS, 201, key=LEGACY_ACCOUNT_KEY, body=ACCOUNT_BODY)
         replay_book = self.public("GO_LEGACY_BOOK_REPLAY", legacy_books, 201, key=LEGACY_BOOK_KEY, body=BOOK_BODY)
-        require(comparable(replay_account) == comparable(legacy_account), "LEGACY_ACCOUNT_REPLAY_DRIFT")
-        require(comparable(replay_book) == comparable(legacy_book), "LEGACY_BOOK_REPLAY_DRIFT")
+        # Replay returns persisted metadata. The original Kotlin POST can include pre-insert nanoseconds.
+        require(comparable(replay_account) == comparable(legacy_reads["ACCOUNT_GET"]), "LEGACY_ACCOUNT_REPLAY_DRIFT")
+        require(comparable(replay_book) == comparable(legacy_reads["BOOK_GET"]), "LEGACY_BOOK_REPLAY_DRIFT")
         relayed_reads = self.read_all(routes, relay=True)
         for label, baseline in legacy_reads.items():
             require(comparable(relayed_reads[label]) == comparable(baseline), label + "_LEGACY_RESPONSE_DRIFT")
