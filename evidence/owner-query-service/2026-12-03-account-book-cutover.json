@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-03",
+  "result": "PASS",
+  "coreMode": "ordinary-main-account-book-cutover",
+  "authorityHop": "Core Main -> Go Main -> local TLS observer -> Core Main",
+  "contractSync": "PASS",
+  "revisions": {
+    "context": "f4481b38ed50ec0ce92a73753ece2a701fa24c7c",
+    "core": "d96a523e1dedaa213aa2ab0356645ce9e4f5a520",
+    "go": "05228b0c40f285d3d288f69d985321631681521b",
+    "integration": "9cd660abdeb0a20bfae325d46fce8e1d8388f41e"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "go": false,
+    "integration": false
+  },
+  "coreBootJarSha256": "2c5919dbbfcfc74b0fa17aae2178ace999c6bb6dc9d09e303684d0cb79b9c0b6",
+  "goBinarySha256": "ce97efff8040201a385f9e39b3d1644361187060c639b5b01acf3f6d0a5634c8",
+  "harnessSources": {
+    "owner_query_e2e.py": "a0418830d594cfdcc41eb44c0ca86b4c7172bbcd384408a9facfb360d3763c08",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4"
+  },
+  "cutoverSources": {
+    "owner_query_account_book_cutover_e2e.py": "a05f17e92be84d9316cddd74bc3a915eeddcb092626059bca8d57c37d8c8c4fe",
+    "account-book-cutover.sql": "903fb647c353aae40b28a3886e2b4b0f55d3402fe96775bbfddfac70a5e0ff6c",
+    "owner_query_account_create_e2e.py": "1a81707dee7c299a3448ec045589297a49683c4de142ff5541a5a97f79f206aa",
+    "owner_query_book_create_e2e.py": "21d9507b1b41e10a03447ce06f0d28f2da061b0022ff29697f07c49be8c663c5",
+    "member-authority-account-create-candidate.sql": "d17c0240fe5cd7509ae897092208e0d2f6f9ed45099e82ef93624a19acac098c",
+    "member-authority-book-create-candidate.sql": "64d9345b212ab9dadfdc1e1c2b7937bcf860a09f1f2afa26323a78cc8c8bfde7"
+  },
+  "fixtureWriterOnly": true,
+  "operationalActivation": false,
+  "migrationFiles": [
+    "V1__trading_account_book.sql",
+    "V2__trading_import_artifacts.sql",
+    "V3__trading_normalization_dispatch.sql",
+    "V4__trading_normalization_input_identity.sql",
+    "V5__trading_normalization_publication.sql",
+    "V6__trading_result_delivery_policy.sql",
+    "V7__trading_result_stage_order.sql",
+    "V8__trading_analytics_input_supplement.sql",
+    "V9__trading_normalization_result_pin.sql",
+    "V10__trading_normalization_transition.sql",
+    "V11__backtest_capacity_reservations.sql",
+    "V12__refresh_session_family_fence.sql",
+    "V13__trading_deletion_checkpoints.sql",
+    "V14__trading_deletion_execution_leases.sql",
+    "V15__trading_raw_retention_retry.sql",
+    "V16__trading_raw_policy_clocks.sql",
+    "V17__trading_deletion_count_snapshot.sql",
+    "V18__subscription_schema.sql",
+    "V19__authentication_schema.sql",
+    "V20__strategy_schema.sql",
+    "V21__backtest_schema.sql"
+  ],
+  "legacyMigrationCount": 21,
+  "selectedRoutes": 6,
+  "snowflakeNode": 41,
+  "committedWriters": {
+    "before": [
+      "Core"
+    ],
+    "after": [
+      "Go"
+    ]
+  },
+  "startupAttempts": [
+    {
+      "service": "legacy-core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "cutover-go",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "relay-core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "cutover-go-restart",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "scenarios": {
+    "core_flyway_applied_migrations_with_checksums": "PASS",
+    "legacy_core_created_both_resources_and_real_receipts": "PASS",
+    "ordinary_main_runtime_root_and_six_legacy_workers_absent": "PASS",
+    "legacy_core_exited_and_released_db_connections_before_go_started": "PASS",
+    "same_legacy_keys_and_four_reads_preserve_ids_responses_and_receipts": "PASS",
+    "six_selected_routes_fail_closed_with_go_down": "PASS",
+    "go_owns_committed_writes_and_preserves_flyway_history_across_restart": "PASS"
+  },
+  "ownedProcessesStopped": true,
+  "ownedSchemaRemoved": true,
+  "termination": "owned process termination; Windows forced exit is not graceful-drain evidence"
+}

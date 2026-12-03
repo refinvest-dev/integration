@@ -184,5 +184,9 @@ Book을 생성한다. 두 생성에서 Core가 만든 실제 멱등 매핑, 네 
    반환하고 Core가 새 DB 쓰기를 수행하지 않는지 확인한다. Go를 다시 시작해 같은 노드의 영속 allocator로 Book을
    생성할 수 있고 두 신규 리소스를 조회할 수 있는지 확인한다.
 
+[2026-12-03 실행 증적](../evidence/owner-query-service/2026-12-03-account-book-cutover.json)에 Flyway 이력 21건,
+7개 통과 시나리오와 소유 process·스키마 정리를 기록했다. 전환 전에는 Core, 전환 후에는 Go의 쓰기만
+관찰됐다. Go 중단 후 재기동은 장애 복구와 allocator 검증에 사용했다.
+
 리허설 대상은 합성 데이터와 일회성 스키마다. 운영 데이터 인계, production 노드 등록·복구, Account·Book 삭제와
 전체 Trading Review writer 인계의 수용 기준은 별도다.
