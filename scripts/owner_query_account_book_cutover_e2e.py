@@ -17,6 +17,7 @@ PAGE = "?page=0&size=20"
 LEGACY_ACCOUNT_KEY = "fixture.cutover.legacy-account"
 LEGACY_BOOK_KEY = "fixture.cutover.legacy-book"
 NODE = 41
+GO_WRITER = "trading-review-api"
 FIXTURE = Path(__file__).parent / "fixtures/account-book-cutover.sql"
 
 
@@ -48,8 +49,6 @@ class AccountBookCutoverAcceptance(MainServiceAcceptance):
         self.go_config["callers"][0].update(listAccountsAllowed=True, listBooksAllowed=True,
                                              createAccountAllowed=True, createBookAllowed=True)
         private_write(self.directory / "go-runtime.json", self.go_config)
-        self.go_env["TRADING_REVIEW_DATABASE_URL"] += "&application_name=" + self.schema + "-go"
-        self.secrets.add(self.go_env["TRADING_REVIEW_DATABASE_URL"])
         self.relay_settings = dict(self.settings)
         for capability in ("account-list", "book-list", "account-create", "book-create"):
             self.relay_settings[f"trading-review.{capability}-proxy.enabled"] = True
@@ -152,15 +151,10 @@ COMMIT;
     def writes(self):
         return self.sql("SELECT writer,relation_name,operation FROM cutover_writes ORDER BY 1,2,3;").splitlines()
 
-    def require_writer(self, writes, suffix):
-        writer = self.schema + suffix
+    def require_writer(self, writes, writer):
         require({row.split("|")[0] for row in writes} == {writer}, "UNEXPECTED_COMMITTED_WRITER")
         for relation in ("trading_accounts", "trading_books", "trading_idempotency"):
             require(f"{writer}|{relation}|INSERT" in writes, "MISSING_COMMITTED_WRITE_" + relation)
-
-    def await_disconnect(self, suffix):
-        self.await_sql("SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() "
-                       f"AND application_name='{self.schema + suffix}';", "0", "DATABASE_WRITER_DID_NOT_DISCONNECT")
 
     def scenarios(self):
         self.checkpoint("LEGACY_CREATE_AND_READ")
@@ -181,13 +175,15 @@ COMMIT;
         require(old_book["id"] == BOOK and old_book["tradingAccountId"] == ACCOUNT, "BIGINT_WIRE_ID_MISMATCH")
         mappings = self.legacy_mappings()
         require(len(mappings.splitlines()) == 2, "LEGACY_RECEIPTS_MISSING")
-        self.require_writer(self.writes(), "-core")
+        core_writer = self.schema + "-core"
+        self.require_writer(self.writes(), core_writer)
         self.mark("legacy_core_created_both_resources_and_real_receipts")
 
         self.checkpoint("SINGLE_WRITER_SWITCH")
         self.trigger_shutdown()
         require(self.core_process.wait(timeout=20) == 0, "LEGACY_CORE_SHUTDOWN_FAILED")
-        self.await_disconnect("-core")
+        self.await_sql("SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() "
+                       f"AND application_name='{core_writer}';", "0", "LEGACY_CORE_DATABASE_DID_NOT_DISCONNECT")
         self.sql("TRUNCATE cutover_writes;")
         self.settings = self.relay_settings
         self.update_core_environment()
@@ -217,7 +213,11 @@ COMMIT;
         account_id = self.allocator_id()
         require(account_id > 0 and created["id"] == str(account_id), "ACCOUNT_ID_NOT_DURABLE_SNOWFLAKE")
         self.stop(self.go_process)
-        self.await_disconnect("-go")
+        # Go sets its own application_name. Restrict the check to backends that wrote in this fixture.
+        self.await_sql("SELECT count(*) FROM pg_stat_activity a WHERE a.datname=current_database() "
+                       f"AND a.application_name='{GO_WRITER}' AND EXISTS "
+                       "(SELECT 1 FROM cutover_writes w WHERE w.backend_pid=a.pid AND w.writer=a.application_name);",
+                       "0", "GO_DATABASE_WRITER_DID_NOT_DISCONNECT")
         before_fault = self.counts()
         for label, path in routes.items():
             self.public(label + "_GO_DOWN", path, 502, error="UPSTREAM_SERVICE_ERROR")
@@ -240,7 +240,7 @@ COMMIT;
                 comparable(created_reads["BOOK_GET"]) == comparable(new_book) and
                 str(account_id) in {item["id"] for item in created_reads["ACCOUNT_LIST"]["items"]} and
                 [item["id"] for item in created_reads["BOOK_LIST"]["items"]] == [str(book_id)], "NEW_ROWS_NOT_VISIBLE")
-        self.require_writer(self.writes(), "-go")
+        self.require_writer(self.writes(), GO_WRITER)
         require(self.legacy_mappings() == mappings and self.history_digest() == self.history, "LEGACY_HISTORY_CHANGED")
         self.evidence.update(legacyMigrationCount=len(self.evidence["migrationFiles"]), selectedRoutes=6,
                              committedWriters={"before": ["Core"], "after": ["Go"]})

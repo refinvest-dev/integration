@@ -9,12 +9,14 @@ CREATE TABLE trading_review_snowflake_nodes (
 CREATE TABLE cutover_writes (
     writer text NOT NULL,
     relation_name text NOT NULL,
-    operation text NOT NULL
+    operation text NOT NULL,
+    backend_pid integer NOT NULL DEFAULT pg_backend_pid()
 );
 
 CREATE FUNCTION capture_cutover_write() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    INSERT INTO cutover_writes VALUES (current_setting('application_name'), TG_TABLE_NAME, TG_OP);
+    INSERT INTO cutover_writes (writer, relation_name, operation)
+        VALUES (current_setting('application_name'), TG_TABLE_NAME, TG_OP);
     RETURN NULL;
 END;
 $$;
