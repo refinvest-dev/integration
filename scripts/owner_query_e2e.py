@@ -156,12 +156,19 @@ class ServiceAcceptance:
         require(code == 0, "CONTRACT_SYNC_FAILED")
         self.evidence["contractSync"] = "PASS"
 
-    def initialize(self):
+    def create_schema(self):
         require(self.sql("SELECT current_database();", scoped=False) == "refinvest_integration", "DATABASE_IDENTITY_MISMATCH")
         self.sql("CREATE SCHEMA " + self.schema + ";", scoped=False)
         self.schema_owned = True
+
+    def initialize(self):
+        self.create_schema()
         migrations = core_migrations(self.args.core_path)
         ddl = "\n".join(path.read_text(encoding="utf-8-sig") for path in migrations)
+        self.seed_database(ddl)
+        self.evidence["migrationFiles"] = [p.name for p in migrations]
+
+    def seed_database(self, ddl=""):
         candidate = self.args.core_path / "auth/adapter/persistence/src/main/resources/sql/member-authority-candidate.sql"
         seed = f"""
 INSERT INTO members(id,role,created_at) VALUES ({MEMBER},'MEMBER',now()),(9007199254740994,'MEMBER',now());
@@ -176,7 +183,6 @@ INSERT INTO trading_books(id,account_id,owner_member_id,venue,display_name,produ
 (302,202,9007199254740994,'BINANCE','foreign','LINEAR_PERPETUAL','ONE_WAY','USDT','UTC','ACTIVE',now(),now());
 """
         self.sql("BEGIN;\n" + ddl + "\n" + candidate.read_text(encoding="utf-8-sig") + "\n" + seed + "\nCOMMIT;")
-        self.evidence["migrationFiles"] = [p.name for p in migrations]
 
     def configure(self):
         material = identities(self.directory)
@@ -445,14 +451,17 @@ INSERT INTO trading_books(id,account_id,owner_member_id,venue,display_name,produ
         self.session = requests.Session()
         self.session.trust_env = False
         self.session.verify = str(self.directory / "root-ca.pem")
+        self.start_services()
+        self.checkpoint("SCENARIOS")
+        self.scenarios()
+        self.evidence["result"] = "PASS"
+
+    def start_services(self):
         java = str(self.args.java or shutil.which("java") or "java")
         self.checkpoint("CORE_STARTUP")
         self.core_process = self.start("core", [java, "@" + str(self.directory / "core.args")], self.core_env, self.core_origin + "/actuator/health")
         self.checkpoint("GO_STARTUP")
         self.go_process = self.start("go", [str(self.args.go_binary)], self.go_env, self.go_origin + "/readyz")
-        self.checkpoint("SCENARIOS")
-        self.scenarios()
-        self.evidence["result"] = "PASS"
 
     def cleanup(self):
         stop_errors = []
@@ -493,7 +502,7 @@ def main():
     parser.add_argument("--go-binary", type=Path)
     parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot",
                                                "book-list", "book-list-wire", "account-create", "book-create", "import-create",
-                                               "import-session-get", "import-session-list"), default="main")
+                                               "import-session-get", "import-session-list", "account-book-cutover"), default="main")
     parser.add_argument("--core-jar", type=Path)
     parser.add_argument("--java", type=Path)
     parser.add_argument("--psql", type=Path)
@@ -504,7 +513,10 @@ def main():
     args = parser.parse_args()
     run = None
     try:
-        if args.core_mode == "import-session-list":
+        if args.core_mode == "account-book-cutover":
+            from owner_query_account_book_cutover_e2e import AccountBookCutoverAcceptance
+            run = AccountBookCutoverAcceptance(args)
+        elif args.core_mode == "import-session-list":
             from owner_query_import_session_list_e2e import ImportSessionListAcceptance
             run = ImportSessionListAcceptance(args)
         elif args.core_mode == "import-session-get":
