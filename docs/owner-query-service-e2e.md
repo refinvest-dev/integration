@@ -165,3 +165,28 @@ Core와 Go의 시간·바이트·슬롯 값은 격리 fixture 입력이다.
 계약 동기화, process·schema 정리를 기록했다. 100건 페이지는 98,075,143 bytes였고 Go와 공개 응답의 SHA-256이
 일치했다. Core 정상 drain과 primary 연결 반환이 확인됐다. Windows에서 마지막 Go process를 정리한 결과는
 Go graceful 종료 증거로 사용하지 않는다. 헤더 전 disconnect는 제한 시간 안의 정리를 확인했다.
+
+## Account·Book 통합 전환 리허설
+
+```powershell
+.\scripts\test-trading-owner-query-service.ps1 -CoreMode account-book-cutover
+```
+
+Web을 포함한 계약 동기화를 먼저 통과해야 한다. 일반 Kotlin Core bootJar가 격리 PostgreSQL 스키마에
+Flyway migration과 checksum을 기록한다. 브라우저 역할의 클라이언트가 JWT와 CSRF를 사용해 Account와
+Book을 생성한다. 두 생성에서 Core가 만든 실제 멱등 매핑, 네 조회의 본문, 큰 정수 ID를 기준으로 삼는다.
+
+1. 기존 Core를 종료하고 PostgreSQL 연결이 반환된 뒤에만 Go를 시작한다. 같은 스키마로 다시 시작한 Core는
+   Account·Book의 POST, 단건 GET, 목록 GET을 Go에 위임한다. DB trigger가 기록한 transaction의 commit으로 각 구간의 쓰기 주체를 확인한다.
+2. 전환 전 멱등 키를 재호출해 같은 ID와 현재 저장된 DTO가 반환되는지 확인한다. 단건·목록의 본문과 페이지 순서도
+   비교한다. 기존 매핑, Flyway 이력과 checksum, 재호출 직전 allocator 값은 그대로 유지되어야 한다.
+3. Go에서 새 Account를 생성한 뒤 Go를 내린다. 선택한 여섯 경로가 모두 `502 UPSTREAM_SERVICE_ERROR`를
+   반환하고 Core가 새 DB 쓰기를 수행하지 않는지 확인한다. Go를 다시 시작해 같은 노드의 영속 allocator로 Book을
+   생성할 수 있고 두 신규 리소스를 조회할 수 있는지 확인한다.
+
+[2026-12-03 실행 증적](../evidence/owner-query-service/2026-12-03-account-book-cutover.json)에 Flyway 이력 21건,
+7개 통과 시나리오와 소유 process·스키마 정리를 기록했다. 전환 전에는 Core, 전환 후에는 Go의 쓰기만
+관찰됐다. Go 중단 후 재기동은 장애 복구와 allocator 검증에 사용했다.
+
+리허설 대상은 합성 데이터와 일회성 스키마다. 운영 데이터 인계, production 노드 등록·복구, Account·Book 삭제와
+전체 Trading Review writer 인계의 수용 기준은 별도다.
