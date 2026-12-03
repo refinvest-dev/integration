@@ -492,7 +492,8 @@ def main():
     parser.add_argument("--output-root", type=Path, default=root / ".integration-data/owner-query-service")
     parser.add_argument("--go-binary", type=Path)
     parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot",
-                                               "book-list", "book-list-wire", "account-create", "book-create", "import-create", "import-session-get"), default="main")
+                                               "book-list", "book-list-wire", "account-create", "book-create", "import-create",
+                                               "import-session-get", "import-session-list"), default="main")
     parser.add_argument("--core-jar", type=Path)
     parser.add_argument("--java", type=Path)
     parser.add_argument("--psql", type=Path)
@@ -503,7 +504,10 @@ def main():
     args = parser.parse_args()
     run = None
     try:
-        if args.core_mode == "import-session-get":
+        if args.core_mode == "import-session-list":
+            from owner_query_import_session_list_e2e import ImportSessionListAcceptance
+            run = ImportSessionListAcceptance(args)
+        elif args.core_mode == "import-session-get":
             from owner_query_import_session_get_e2e import ImportSessionGetAcceptance
             run = ImportSessionGetAcceptance(args)
         elif args.core_mode == "import-create":

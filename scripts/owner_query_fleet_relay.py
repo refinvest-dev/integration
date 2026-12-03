@@ -13,6 +13,7 @@ METADATA_PATH = re.compile(r"/internal/trading-review/v1/(accounts|books)/[1-9][
 IMPORT_CREATE_PATH = re.compile(r"/internal/trading-review/v1/books/([1-9][0-9]{0,18})/imports")
 IMPORT_SESSION_GET_PATH = re.compile(r"/internal/trading-review/v1/import-sessions/([1-9][0-9]{0,18})")
 IMPORT_FIXTURE_RESPONSE_LIMIT = 2 * 1024 * 1024
+IMPORT_LIST_FIXTURE_RESPONSE_LIMIT = 128 * 1024 * 1024
 TRACE_PARENT = re.compile(r"00-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}")
 PAGE_QUERY = r"\?page=(0|[1-9][0-9]{0,9})&size=([1-9][0-9]{0,2})"
 
@@ -24,6 +25,12 @@ def import_path(path, pattern):
 
 def import_create_path(path):
     return import_path(path, IMPORT_CREATE_PATH)
+
+
+def import_list_path(path):
+    match = re.fullmatch(IMPORT_CREATE_PATH.pattern + PAGE_QUERY, path)
+    return bool(match and int(match[1]) <= (1 << 63) - 1 and int(match[2]) <= (1 << 31) - 1
+                and int(match[3]) <= 100)
 
 
 def list_page_path(path, account_list=False, book_list=False):
@@ -182,6 +189,10 @@ class ImportReplyProbe:
                                          replyDropped=drop)
             return drop
 
+    def observe_list_stream(self, index, status, size, digest):
+        with self._lock:
+            self._requests[index].update(upstreamStatus=status, responseBytes=size, responseSha256=digest)
+
     def snapshot(self):
         with self._lock:
             return [dict(record) for record in self._requests]
@@ -189,17 +200,18 @@ class ImportReplyProbe:
 
 class FleetRelay:
     def __init__(self, role, ca, certificate, private_key, *, body_fault=None, account_list=False, book_list=False):
-        if (body_fault is not None or account_list or book_list) and role != "metadata":
-            raise ValueError("Body faults are restricted to metadata")
+        if ((account_list or book_list) and role != "metadata" or
+                body_fault is not None and role not in {"metadata", "import-session-list"}):
+            raise ValueError("Invalid relay fixture capabilities")
         import requests
 
-        if role not in ("metadata", "authority", "import-create", "import-session-get"):
+        if role not in ("metadata", "authority", "import-create", "import-session-get", "import-session-list"):
             raise ValueError("Unknown relay role")
         self.role = role
         self._body_fault = body_fault
         self.targets = ServingTargets()
         self.token = TokenSlot()
-        self.import_probe = ImportReplyProbe() if role in {"import-create", "import-session-get"} else None
+        self.import_probe = ImportReplyProbe() if role in {"import-create", "import-session-get", "import-session-list"} else None
         self.counts = {"forwarded": 0, "diagnostic": 0}
         self.failures = []
         self.response_statuses = []
@@ -236,12 +248,44 @@ class FleetRelay:
                 self.end_headers()
                 self.close_connection = True
 
+            def stream_import_list(self, response, index, diagnostic):
+                declared = response.headers.get("Content-Length", "")
+                if (not declared.isascii() or not declared.isdecimal() or len(declared) > 9 or
+                        not 0 < int(declared) <= IMPORT_LIST_FIXTURE_RESPONSE_LIMIT):
+                    self.reject(502)
+                    return
+
+                self.send_response(response.status_code)
+                for name in ("Content-Type", "Cache-Control", "X-Content-Type-Options"):
+                    if name in response.headers:
+                        self.send_header(name, response.headers[name])
+                self.send_header("Content-Length", declared)
+                self.end_headers()
+                digest = hashlib.sha256()
+                remaining = int(declared)
+                while remaining:
+                    chunk = response.raw.read(min(64 * 1024, remaining), decode_content=False)
+                    if not chunk:
+                        self.close_connection = True
+                        return
+                    digest.update(chunk)
+                    remaining -= len(chunk)
+                    if not remaining:
+                        relay.import_probe.observe_list_stream(index, response.status_code, int(declared), digest.hexdigest())
+                    self.wfile.write(chunk)
+                with relay._lock:
+                    relay.counts["forwarded"] += 1
+                    relay.counts["diagnostic"] += int(diagnostic)
+                    if len(relay.response_statuses) < 128:
+                        relay.response_statuses.append(response.status_code)
+
             def forward(self):
                 metadata = role == "metadata" and self.command == "GET" and read_path(self.path, account_list, book_list)
                 authority = role == "authority" and self.command == "POST" and self.path == AUTHORITY_PATH
-                create_import = relay.import_probe is not None and self.command == "POST" and import_create_path(self.path)
+                create_import = role in {"import-create", "import-session-get"} and self.command == "POST" and import_create_path(self.path)
                 get_import = role == "import-session-get" and self.command == "GET" and import_path(self.path, IMPORT_SESSION_GET_PATH)
-                import_request = create_import or get_import
+                list_import = role == "import-session-list" and self.command == "GET" and import_list_path(self.path)
+                import_request = create_import or get_import or list_import
                 length = self.headers.get("Content-Length", "0")
                 names = ("Authorization", "X-RefInvest-User-Delegation", "Content-Type", "Accept", "Cache-Control",
                          "traceparent", "tracestate", "baggage")
@@ -249,12 +293,12 @@ class FleetRelay:
                     names += ("Idempotency-Key", "Content-Length")
                 if (not (metadata or authority or import_request) or len(length) > 10 or
                         not length.isascii() or not length.isdecimal() or int(length) > 8192 or
-                        ((metadata or get_import) and int(length) != 0) or "Transfer-Encoding" in self.headers or
+                        ((metadata or get_import or list_import) and int(length) != 0) or "Transfer-Encoding" in self.headers or
                         any(len(self.headers.get_all(name, [])) > 1 for name in names)):
                     self.reject(400)
                     return
                 key = self.headers.get("Idempotency-Key", "")
-                if get_import and "Idempotency-Key" in self.headers:
+                if (get_import or list_import) and "Idempotency-Key" in self.headers:
                     self.reject(400)
                     return
                 if create_import:
@@ -267,6 +311,7 @@ class FleetRelay:
                 body = self.rfile.read(int(length))
                 if len(body) != int(length):
                     return
+                committed = False
                 try:
                     if import_request:
                         index = relay.import_probe.observe_request(key, body, self.headers, method=self.command)
@@ -276,11 +321,16 @@ class FleetRelay:
                     if import_request:
                         headers["Accept-Encoding"] = "identity"
                     with relay._session.request(self.command, origin + self.path, data=body or None, headers=headers,
-                                                timeout=(2, 8), allow_redirects=False, stream=True) as response:
+                                                timeout=(2, 55 if list_import else 8), allow_redirects=False, stream=True) as response:
                         list_request = list_page_path(self.path, account_list, book_list)
                         limit = IMPORT_FIXTURE_RESPONSE_LIMIT if import_request or list_request else 8192
                         if import_request and response.headers.get("Content-Encoding", "identity").lower() != "identity":
                             self.reject(502)
+                            return
+                        list_fault = relay._body_fault.take() if list_import and response.status_code == 200 and relay._body_fault else None
+                        if list_import and list_fault is None:
+                            committed = True
+                            self.stream_import_list(response, index, diagnostic)
                             return
                         payload = response.raw.read(limit + 1, decode_content=not import_request)
                         if len(payload) > limit:
@@ -297,7 +347,9 @@ class FleetRelay:
                         if metadata and response.status_code == 200:
                             relay.token.put(headers.get("X-RefInvest-User-Delegation"))
                         fault_eligible = metadata and (list_request or not (account_list or book_list))
-                        fault = relay._body_fault.take() if fault_eligible and response.status_code == 200 and relay._body_fault else None
+                        fault = list_fault
+                        if fault_eligible and response.status_code == 200 and relay._body_fault:
+                            fault = relay._body_fault.take()
                         if fault:
                             self.protocol_version = fault.protocol
                         self.send_response(response.status_code)
@@ -307,6 +359,7 @@ class FleetRelay:
                         framing = fault.headers(payload) if fault else {"Content-Length": str(len(payload))}
                         for name, value in framing.items():
                             self.send_header(name, value)
+                        committed = True
                         self.end_headers()
                         if fault:
                             fault.write(self, payload)
@@ -316,10 +369,13 @@ class FleetRelay:
                     with relay._lock:
                         if len(relay.failures) < 16:
                             relay.failures.append(relay_failure(error))
-                    try:
-                        self.reject(502)
-                    except OSError:
-                        pass
+                    if committed:
+                        self.close_connection = True
+                    else:
+                        try:
+                            self.reject(502)
+                        except OSError:
+                            pass
 
         class Server(ThreadingHTTPServer):
             daemon_threads = False

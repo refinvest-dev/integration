@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-03",
+  "result": "PASS",
+  "topology": "Core Main -> streaming TLS observer -> Go Main -> authority TLS observer -> Core Main",
+  "contractSync": "PASS",
+  "revisions": {
+    "context": "f4481b38ed50ec0ce92a73753ece2a701fa24c7c",
+    "core": "d96a523e1dedaa213aa2ab0356645ce9e4f5a520",
+    "go": "faf47499d5fe174c508a3c952a0ea261ad41dcf3",
+    "integration": "ba3773222c421b89b91bd20325d6fbe6e54681ab"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "go": false,
+    "integration": false
+  },
+  "goBinarySha256": "8ba0f8effdfe4630ac9fe4dc08ba6735d1c15bbee3188b56f194c5e6b1562a99",
+  "coreBootJarSha256": "2c5919dbbfcfc74b0fa17aae2178ace999c6bb6dc9d09e303684d0cb79b9c0b6",
+  "harnessSources": {
+    "owner_query_e2e.py": "8be812b808fea2b7ea8ea05a998b8ed0c7bd101bfb2aaefd482a34ddd48aaa13",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4"
+  },
+  "transportHarnessSources": {
+    "owner_query_e2e.py": "8be812b808fea2b7ea8ea05a998b8ed0c7bd101bfb2aaefd482a34ddd48aaa13",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4",
+    "owner_query_fleet_relay.py": "7cc15c99c6c2f8f35068fadec4736ffd371f9d2a227015cbee7767da8fe0e1fd",
+    "owner_query_body_fault.py": "4f134d3e2759991256c012ceafbd7dd67ce6497a89f5b603071ed94145dec74f",
+    "owner_query_transport_e2e.py": "c8829b5cccb4289298322c9bd4c00d057763e7fabc77c74a7bac840ee38ca234"
+  },
+  "listHarnessSources": {
+    "owner_query_import_session_list_e2e.py": "3adda4ad9ea2b75e93583b4a16eee53c46014f1c2e6cb66ed3756fd37f40f12c",
+    "import-session-list.sql": "347a49622ddecbfbc1e5329bd0cff0133483cf8cf17e341ab8c5a6e23ab45fda",
+    "import-session-list-publications.sql": "62f300dc7d687a09f3793cacbb8db371238aa16a2a420c6c733f3f87d87d4e8f"
+  },
+  "fixtureBudgets": {
+    "pageBytes": 134217728,
+    "stagingBytes": 134217728,
+    "coreMaxInFlight": 1,
+    "coreLargeRequestSeconds": 55,
+    "goRequestSeconds": 45,
+    "coreFaultRequestSeconds": 3
+  },
+  "startupAttempts": [
+    {
+      "service": "core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "core-list-short-request",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "largePage": {
+    "pageSize": 100,
+    "bytes": 98075143,
+    "sha256": "230828246cd85b4cbd95af7aa5c078a153863f2d261f7e6e67e16534f0ba8f50",
+    "elapsedSeconds": 14.89
+  },
+  "scenarios": {
+    "ordinary_main_runtime_root_and_six_legacy_workers_absent": "PASS",
+    "browser_auth_and_strict_query_before_relay": "PASS",
+    "isolated_Go_route_pagination_snapshot_and_original_bytes": "PASS",
+    "current_caller_Member_and_parent_guard_without_Core_fallback": "PASS",
+    "hundred_session_PostgreSQL_page_preserves_raw_length_and_SHA256": "PASS",
+    "partial_body_uses_whole_core_deadline_cancels_wire_and_releases_single_slot": "PASS",
+    "browser_disconnect_bounds_body_wait_and_returns_slot_without_job_cancellation": "PASS",
+    "completed_body_drains_before_core_connector_and_primary_pool_close": "PASS"
+  },
+  "partialBodyDeadlineElapsedSeconds": 3.09,
+  "healthyBodyPendingDuringDrain": true,
+  "transportFaults": [
+    {
+      "kind": "partial",
+      "started": true,
+      "prefixSent": true,
+      "peerClosed": true,
+      "peerCloseSource": "eof",
+      "peerClosedBeforeRelease": true,
+      "releaseRequested": true,
+      "guardExpired": false,
+      "ioFailure": false,
+      "finished": true
+    },
+    {
+      "kind": "partial",
+      "started": true,
+      "prefixSent": true,
+      "peerClosed": true,
+      "peerCloseSource": "eof",
+      "peerClosedBeforeRelease": true,
+      "releaseRequested": true,
+      "guardExpired": false,
+      "ioFailure": false,
+      "finished": true
+    },
+    {
+      "kind": "partial",
+      "started": true,
+      "prefixSent": true,
+      "peerClosed": false,
+      "peerCloseSource": null,
+      "peerClosedBeforeRelease": false,
+      "releaseRequested": true,
+      "guardExpired": false,
+      "ioFailure": false,
+      "finished": true
+    }
+  ],
+  "observerStopped": true,
+  "ownedProcessesStopped": true,
+  "ownedSchemaRemoved": true,
+  "termination": "owned process termination; Windows forced exit is not graceful-drain evidence"
+}

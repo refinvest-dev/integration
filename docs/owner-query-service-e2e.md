@@ -141,3 +141,27 @@ Context ADR-092의 Core 공개 경로를 일반 Core·Go Main으로 검증한다
 브라우저 인증과 입력 거절, 201 생성 응답과 200 조회의 동일한 DTO, 응답 원문 바이트, 현재 상태,
 타인·부재 404, 삭제 410, 분리된 caller 권한과 현재 Member 거절을 확인한다. Go 대상이 없으면 Core는 502를 반환한다.
 중계 기록에는 요청·응답 해시, 안전한 trace 및 상태만 저장한다. GET은 원문이나 인증 값, 명령 키를 기록하지 않는다.
+
+## Book의 ImportSession 목록 GET
+
+ADR-093의 공개 목록에는 [Core 공개 중계](https://github.com/refinvest-dev/core-api/pull/184)와
+[Go Main의 목록 선택](https://github.com/refinvest-dev/trading-review-api/pull/156)이 필요하다.
+
+```powershell
+.\scripts\test-trading-owner-query-service.ps1 -CoreMode import-session-list
+```
+
+계약 동기화 뒤 일반 Core bootJar, Go API, 격리 PostgreSQL을 실행한다. Core는 목록 중계를, Go는 내부 목록 route를
+각각 명시적으로 선택한다. fixture는 현재 Member·목록 caller의 승인과 차단, 잘못된 query와 타인·부재·비활성 Book,
+범위를 넘은 빈 페이지, Core fallback 부재를 검증한다.
+
+합성 Session 100개의 품질 보고서를 실제 PostgreSQL에 넣고 Go가 생성한 페이지를 스트리밍한다. 테스트용 TLS 관측
+중계기는 바이트와 해시를 계산하고, 브라우저 역할의 수신기는 공개 응답의 바이트와 SHA-256을 비교한다.
+짧은 Core 예산으로 재기동한 뒤 작은 페이지에서 부분 본문과 연결 종료를 시험하고, 전송 슬롯과 임시 파일의 해제를 확인한다.
+보류된 응답을 Core drain 중 완료한 뒤 connector, DB pool과 process의 종료 순서를 확인한다.
+Core와 Go의 시간·바이트·슬롯 값은 격리 fixture 입력이다.
+
+[고정 source에서 실행한 증적](../evidence/owner-query-service/2026-12-03-import-session-list.json)에 8개 통과 시나리오와
+계약 동기화, process·schema 정리를 기록했다. 100건 페이지는 98,075,143 bytes였고 Go와 공개 응답의 SHA-256이
+일치했다. Core 정상 drain과 primary 연결 반환이 확인됐다. Windows에서 마지막 Go process를 정리한 결과는
+Go graceful 종료 증거로 사용하지 않는다. 헤더 전 disconnect는 제한 시간 안의 정리를 확인했다.

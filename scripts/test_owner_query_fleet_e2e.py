@@ -4,7 +4,10 @@ from http.client import HTTPMessage
 import json
 import unittest
 
-from owner_query_fleet_relay import ImportReplyProbe, ServingTargets, TokenSlot, IMPORT_SESSION_GET_PATH, import_create_path, import_path, loopback_origin
+from owner_query_fleet_relay import (
+    IMPORT_SESSION_GET_PATH, ImportReplyProbe, ServingTargets, TokenSlot,
+    import_create_path, import_list_path, import_path, loopback_origin,
+)
 from owner_query_fleet_scenarios import renewed_probe_claims
 
 
@@ -26,6 +29,20 @@ class FleetSafetyTest(unittest.TestCase):
         for book in ("0", "01", "%31", "-1", "9223372036854775808", "1/2"):
             self.assertFalse(import_create_path(f"/internal/trading-review/v1/books/{book}/imports"))
         self.assertFalse(import_create_path("/internal/trading-review/v1/books/1/imports?new=1"))
+
+    def test_import_list_confines_whitelisted_page_path_and_retains_only_digest(self):
+        path = "/internal/trading-review/v1/books/9223372036854775807/imports"
+        self.assertTrue(import_list_path(path + "?page=2147483647&size=100"))
+        for suffix in ("", "?page=2147483648&size=100", "?page=1&size=101", "?size=10&page=1",
+                       "?page=01&size=10", "?page=0&size=1&owner=1"):
+            self.assertFalse(import_list_path(path + suffix))
+        self.assertFalse(import_list_path(path.replace("5807", "5808") + "?page=0&size=1"))
+        probe = ImportReplyProbe()
+        index = probe.observe_request("", b"", {}, method="GET")
+        probe.observe_list_stream(index, 200, 90000000, "a" * 64)
+        record = probe.snapshot()[0]
+        self.assertEqual((90000000, "a" * 64), (record["responseBytes"], record["responseSha256"]))
+        self.assertIsNone(record["keySha256"])
 
     def test_import_probe_loses_one_success_and_keeps_only_byte_evidence(self):
         probe = ImportReplyProbe()
