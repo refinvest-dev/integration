@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-04",
+  "result": "PASS",
+  "coreMode": "ordinary-main-raw-recovery-cutover",
+  "contractSync": "PASS",
+  "revisions": {
+    "context": "8b67f4905082269db59c8e160b672a1d50ecd609",
+    "core": "017db79aba323dafc97c2fad3b190d633f31b017",
+    "go": "fa57528b8a98cc02c427b126bc737288b6b2bcf4",
+    "integration": "1aaa95aff22f16f7157d0bfc15d0e71c6c6d46b0",
+    "compute": "34dd189b458e379522014b68ef0a051e771b00d8"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "go": false,
+    "integration": false,
+    "compute": false
+  },
+  "coreBootJarSha256": "54988221c1d618451aa4c6795407f1eb7fdcea6ea44ae844fd012a476701a195",
+  "goBinarySha256": "186ada2eeee3d6c242a8ac193e7dc532e5dc94bcfa2df53adac0a96e623249f9",
+  "harnessSources": {
+    "owner_query_e2e.py": "da32f3ce8718aec77278336bd654de7da0499444c5a310045c223445919e0768",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4",
+    "raw_recovery_cutover_e2e.py": "2cc93d528771b2841da216450b551ed9fe55ad0a6359eb2b831e984c28e977fe",
+    "test-trading-owner-query-service.ps1": "3d93e91b809a748c8cc38f535dccdba61f20847a13a50d096ed41c609f09b3b6"
+  },
+  "migrationFiles": [
+    "V1__trading_account_book.sql",
+    "V2__trading_import_artifacts.sql",
+    "V3__trading_normalization_dispatch.sql",
+    "V4__trading_normalization_input_identity.sql",
+    "V5__trading_normalization_publication.sql",
+    "V6__trading_result_delivery_policy.sql",
+    "V7__trading_result_stage_order.sql",
+    "V8__trading_analytics_input_supplement.sql",
+    "V9__trading_normalization_result_pin.sql",
+    "V10__trading_normalization_transition.sql",
+    "V11__backtest_capacity_reservations.sql",
+    "V12__refresh_session_family_fence.sql",
+    "V13__trading_deletion_checkpoints.sql",
+    "V14__trading_deletion_execution_leases.sql",
+    "V15__trading_raw_retention_retry.sql",
+    "V16__trading_raw_policy_clocks.sql",
+    "V17__trading_deletion_count_snapshot.sql",
+    "V18__subscription_schema.sql",
+    "V19__authentication_schema.sql",
+    "V20__strategy_schema.sql",
+    "V21__backtest_schema.sql"
+  ],
+  "goMigrationSha256": "cf2fd3409723fc8445f1c4d76db507b15ae62510c3acb54dfcb6c3da02f822be",
+  "scenarios": {
+    "legacy_core_flyway_applied_without_go_ddl": "PASS",
+    "legacy_orphan_worker_removed_unreferenced_synthetic_object": "PASS",
+    "core_stopped_and_db_connections_drained_before_go_start": "PASS",
+    "go_candidate_ddl_applied_after_core_drained": "PASS",
+    "standby_live_unready_and_journal_untouched": "PASS",
+    "missing_grant_and_wrong_store_id_rejected_before_recovery": "PASS",
+    "recovered_expired_and_discarded_preserved_referenced_active_and_foreign": "PASS",
+    "restart_recovered_newly_due_candidate_and_preserved_flyway_history": "PASS"
+  },
+  "startupAttempts": [
+    {
+      "service": "legacy-core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "worker-standby",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "worker-recovery",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "worker-restart",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "ownedProcessesStopped": true,
+  "ownedSchemaRemoved": true,
+  "ownedWorkerRoleRemoved": true,
+  "termination": "owned process termination; Windows forced exit is not graceful-drain evidence",
+  "operationalActivation": false
+}
