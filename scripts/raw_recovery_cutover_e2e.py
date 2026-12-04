@@ -140,7 +140,7 @@ class RawRecoveryCutoverAcceptance(MainServiceAcceptance):
 
         self.storage_id = str(uuid4())
         self.foreign_storage_id = str(uuid4())
-        private_write(self.raw_root / "go-upload-storage-id", self.storage_id + "\n")
+        private_write(self.raw_root / "go-upload-storage-id", self.storage_id)
         for name in ("go-upload-staging", "go-upload-locks", "go-upload-discard"):
             (self.raw_root / name).mkdir()
 
