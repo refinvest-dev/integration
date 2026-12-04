@@ -213,5 +213,9 @@ Book을 생성한다. 두 생성에서 Core가 만든 실제 멱등 매핑, 네 
    중단한 사이 활성 후보의 기한을 만료시키고, 재기동 후 회수되는지 확인한다. Core Flyway 이력과
    journal에 없는 오래된 legacy 파일을 확인하고 테스트가 만든 프로세스·스키마·로그인 역할을 정리한다.
 
+2026-12-04 실행에서 Core Flyway migration 21건과 리허설 8개 시나리오를 통과했다. Core snapshot은
+전파 PR의 고정 commit으로 검증했다. Windows에서 Go Worker를 중단하고 재기동해 복구를 확인했으며,
+Go의 정상 drain은 이 실행의 수용 항목에 포함하지 않았다. [실행 증적](../evidence/owner-query-service/2026-12-04-raw-recovery-cutover.json)
+
 Worker 대상은 Go journal에 있는 후보 복구다. 이 리허설의 증적 범위는 합성 데이터, 로컬 파일 저장소,
 일회성 로그인 역할이다. 운영 writer 인계와 전체 raw orphan·retention 전환에는 별도 수용 검증이 필요하다.
