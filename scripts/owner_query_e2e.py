@@ -111,6 +111,8 @@ def identities(directory):
 
 class ServiceAcceptance:
     contract_sync_timeout_seconds = 600
+    contract_sync_include_web = True
+    source_repositories = ("context", "core", "go", "integration")
 
     def __init__(self, args):
         self.args = args
@@ -146,7 +148,9 @@ class ServiceAcceptance:
     def sync(self):
         command = [powershell_executable(), "-NoProfile", "-File", str(self.args.integration_path / "scripts/verify-contract-sync.ps1"),
                    "-ContextPath", str(self.args.context_path), "-CoreApiPath", str(self.args.core_path),
-                   "-ComputeApiPath", str(self.args.compute_path), "-WebPath", str(self.args.web_path), "-IncludeWeb"]
+                   "-ComputeApiPath", str(self.args.compute_path), "-WebPath", str(self.args.web_path)]
+        if self.contract_sync_include_web:
+            command.append("-IncludeWeb")
         process, _ = self.spawn("contract-sync", command, dict(os.environ))
         try:
             code = process.wait(timeout=self.contract_sync_timeout_seconds)
@@ -256,7 +260,7 @@ INSERT INTO trading_books(id,account_id,owner_member_id,venue,display_name,produ
         self.evidence["jvmTemporaryDirectoryIsolated"] = True
         self.evidence["revisions"] = {}
         self.evidence["sourceDirty"] = {}
-        for name in ("context", "core", "go", "integration"):
+        for name in self.source_repositories:
             root = getattr(self.args, name + "_path")
             result = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=15)
             require(result.returncode == 0, "SOURCE_REVISION_UNAVAILABLE")
@@ -502,7 +506,8 @@ def main():
     parser.add_argument("--go-binary", type=Path)
     parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot",
                                                "book-list", "book-list-wire", "account-create", "book-create", "import-create",
-                                               "import-session-get", "import-session-list", "account-book-cutover"), default="main")
+                                               "import-session-get", "import-session-list", "account-book-cutover",
+                                               "raw-recovery-cutover"), default="main")
     parser.add_argument("--core-jar", type=Path)
     parser.add_argument("--java", type=Path)
     parser.add_argument("--psql", type=Path)
@@ -513,7 +518,10 @@ def main():
     args = parser.parse_args()
     run = None
     try:
-        if args.core_mode == "account-book-cutover":
+        if args.core_mode == "raw-recovery-cutover":
+            from raw_recovery_cutover_e2e import RawRecoveryCutoverAcceptance
+            run = RawRecoveryCutoverAcceptance(args)
+        elif args.core_mode == "account-book-cutover":
             from owner_query_account_book_cutover_e2e import AccountBookCutoverAcceptance
             run = AccountBookCutoverAcceptance(args)
         elif args.core_mode == "import-session-list":

@@ -190,3 +190,28 @@ Book을 생성한다. 두 생성에서 Core가 만든 실제 멱등 매핑, 네 
 
 리허설 대상은 합성 데이터와 일회성 스키마다. 운영 데이터 인계, production 노드 등록·복구, Account·Book 삭제와
 전체 Trading Review writer 인계의 수용 기준은 별도다.
+
+## Raw 업로드 후보 복구 Worker 전환 리허설
+
+```powershell
+.\scripts\test-trading-owner-query-service.ps1 -CoreMode raw-recovery-cutover
+```
+
+계약 사전 검사를 통과하면 loopback의 `refinvest_integration`에 일회성 스키마를 만들고, 합성 PKCS12와
+임시 저장소를 준비한다. 검증할 snapshot이 PR에 있으면 해당 commit의 별도 checkout을 `-CorePath`,
+`-ContextPath` 등으로 지정할 수 있다. PostgreSQL fixture 계정에는 일회성 Worker 로그인 역할을 만들고
+제거할 권한이 필요하다.
+
+1. 일반 Core bootJar가 Flyway로 기존 migration을 적용한다. Core의 `TradingRawOrphanWorker`가 만료된
+   미참조 합성 파일을 실제 제거하면 Core에 정상 종료를 요청한다. 프로세스 종료와 해당 PostgreSQL
+   연결 반환을 확인한 뒤 Go 소유 후보 테이블을 같은 스키마에 적용한다.
+2. Go `cmd/worker`의 standby는 liveness 200과 readiness 503을 반환하고 후보 journal을 건드리지 않는다.
+   필수 artifact 조회 grant 누락과 저장소 UUID 불일치는 시작 시 거절되어야 한다. 최소 권한 로그인은
+   후보를 삽입하거나 artifact를 수정·삭제할 수 없다.
+3. 복구 모드에서 만료 후보와 이미 폐기 결정이 기록된 후보의 DB 행·파일이 제거되는지 확인한다. 공개
+   artifact가 참조하는 후보, 아직 유효한 후보, 다른 저장소 UUID의 후보는 보존되어야 한다. Worker를
+   중단한 사이 활성 후보의 기한을 만료시키고, 재기동 후 회수되는지 확인한다. Core Flyway 이력과
+   journal에 없는 오래된 legacy 파일을 확인하고 테스트가 만든 프로세스·스키마·로그인 역할을 정리한다.
+
+Worker 대상은 Go journal에 있는 후보 복구다. 이 리허설의 증적 범위는 합성 데이터, 로컬 파일 저장소,
+일회성 로그인 역할이다. 운영 writer 인계와 전체 raw orphan·retention 전환에는 별도 수용 검증이 필요하다.

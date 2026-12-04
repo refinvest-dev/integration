@@ -9,7 +9,7 @@ param(
     [string]$PythonPath = 'python',
     [string]$JavaPath,
     [string]$GoBinary,
-    [ValidateSet('main', 'fixture', 'fleet', 'transport', 'account-list', 'account-list-snapshot', 'book-list', 'book-list-wire', 'account-create', 'book-create', 'import-create', 'import-session-get', 'import-session-list', 'account-book-cutover')][string]$CoreMode = 'main',
+    [ValidateSet('main', 'fixture', 'fleet', 'transport', 'account-list', 'account-list-snapshot', 'book-list', 'book-list-wire', 'account-create', 'book-create', 'import-create', 'import-session-get', 'import-session-list', 'account-book-cutover', 'raw-recovery-cutover')][string]$CoreMode = 'main',
     [string]$CoreJar,
     [switch]$SkipBuild
 )
