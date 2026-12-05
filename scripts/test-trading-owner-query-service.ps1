@@ -10,7 +10,7 @@ param(
     [string]$JavaPath,
     [string]$GoBinary,
     [string]$GoWorkerBinary,
-    [ValidateSet('main', 'fixture', 'fleet', 'transport', 'account-list', 'account-list-snapshot', 'book-list', 'book-list-wire', 'account-create', 'book-create', 'import-create', 'import-session-get', 'import-session-list', 'account-book-cutover', 'raw-recovery-cutover', 'import-artifact-upload', 'import-artifact-upload-faults')][string]$CoreMode = 'main',
+    [ValidateSet('main', 'fixture', 'fleet', 'transport', 'account-list', 'account-list-snapshot', 'book-list', 'book-list-wire', 'account-create', 'book-create', 'import-create', 'import-session-get', 'import-session-list', 'account-book-cutover', 'raw-recovery-cutover', 'import-artifact-upload', 'import-artifact-upload-faults', 'import-artifact-commit-unknown')][string]$CoreMode = 'main',
     [string]$CoreJar,
     [switch]$SkipBuild
 )
