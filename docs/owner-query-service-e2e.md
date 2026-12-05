@@ -27,6 +27,7 @@ ADR-087 목록 전용 일반 Main 검증은 [Account 목록 안내](account-list
 ADR-088의 [Book 목록 서비스 검증](book-list-service-e2e.md)은 `-CoreMode book-list`로 실행한다.
 ADR-089의 [계정 생성·재호출 서비스 검증](account-create-service-e2e.md)은 `-CoreMode account-create`로 실행한다.
 ADR-090의 [Book 생성·재호출 서비스 검증](book-create-service-e2e.md)은 `-CoreMode book-create`로 실행한다.
+ADR-095의 [Import Artifact 업로드 서비스 검증](import-artifact-upload-service-e2e.md)은 `-CoreMode import-artifact-upload`로 실행한다.
 `-CoreJar`/`--core-jar`를 생략하면 `app/build/libs`의 유일한 bootJar를 선택한다.
 manifest의 일반 Main과 test fixture class 부재를 검사한다. `-SkipBuild`는 jar/source 일치 증명이 아니므로
 리뷰용 최종 실행 전에 고정 source에서 빌드하고 SHA를 함께 확인한다.
