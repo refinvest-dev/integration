@@ -91,3 +91,37 @@ Core `3095292`, Go `b7392ec` 및 Integration `f8b761d`의 코드로 서비스를
 
 종료 전 Artifact와 원 키 매핑은 각각 2개였고 후보 저널은 비어 있었다. 소유한 프로세스와 스키마,
 raw 저장소, Worker DB role을 제거했다.
+
+## PostgreSQL COMMIT 응답 유실
+
+```powershell
+.\scripts\test-trading-owner-query-service.ps1 -CoreMode import-artifact-commit-unknown
+```
+
+Go API의 DB 연결에만 loopback PostgreSQL 중계기를 둔다. Core와 Worker, 상태 확인용 SQL은
+같은 격리 PostgreSQL에 직접 연결한다. fixture의 Artifact INSERT trigger가 발행하는 표식을
+사용해 등록 트랜잭션의 COMMIT을 구분한다. 중계기는 인증 정보나 PostgreSQL 본문을 증적에 남기지 않는다.
+
+- COMMIT을 잠시 보류하고 별도 연결에서 원 키 매핑이 보이지 않는 것을 확인한다. COMMIT을 DB에
+  전달한 뒤 성공 응답과 idle 상태를 관측하고 Go에 응답을 전달하지 않는다. 공개 `503
+  UPLOAD_IMPORT_ARTIFACT_OUTCOME_UNKNOWN`을 확인한 뒤 같은 키를 제출해 동일 Artifact를 `200`으로 받는다.
+- 두 번째 요청은 Go의 COMMIT 메시지를 받은 뒤 PostgreSQL에 전달하기 전에 연결을 닫는다.
+  공개 응답은 같은 `503`이다. 기존 backend 연결이 사라지고 등록과 원 키 매핑이 비어 있음을
+  별도 연결에서 확인한다. Go가 남긴 후보는 Worker가 만료 후 회수한다.
+- 롤백된 키를 같은 입력으로 제출하면 Artifact를 한 번 `201`로 만들고, 다시 요청하면 `200`으로 반환한다.
+  최종적으로 두 키의 Artifact와 매핑이 각각 한 건씩이며, 이전에 커밋된 RIA1 파일도 확인한다.
+
+### COMMIT 유실 검증 실행 결과
+
+2026-12-06 Windows 격리 환경에서 Integration `2beb84e`의 테스트 코드, Core `3095292`,
+Go `b7392ec`로 7개 시나리오를 통과했다. `verify-contract-sync.ps1 -IncludeWeb`을 완료한
+Context `7763432`와 동일한 계약 입력을 확인한 뒤 실행했다.
+
+| PostgreSQL에서 확인한 결과 | 공개 Core 응답과 재호출 |
+|---|---|
+| COMMIT 성공과 idle 상태를 확인했다. 독립 연결에서 등록과 원 키 매핑이 보였다 | `503 UPLOAD_IMPORT_ARTIFACT_OUTCOME_UNKNOWN` 뒤 같은 키와 입력은 동일 Artifact를 `200`으로 반환 |
+| COMMIT을 전달하기 전에 연결을 닫았다. 해당 backend가 종료되고 등록과 원 키 매핑이 생기지 않았다 | 같은 `503`을 반환했다. Worker가 만료 후보를 회수한 뒤 같은 키는 한 번 `201`, 다음 요청은 동일 Artifact를 `200`으로 반환 |
+
+Worker는 만료 전 후보를 보존했다. fixture가 해당 후보의 만료를 앞당기자 Worker가 RIA1 파일과
+후보 행을 회수했고, 앞서 등록된 Artifact의 암호문 검증은 통과했다. 종료 전 Artifact와 원 키 매핑은
+각각 2개였고 후보는 0개였다. 중계기, 소유 프로세스와 스키마, raw 저장소 및 Worker DB role을 정리했다.
