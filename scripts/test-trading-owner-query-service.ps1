@@ -9,7 +9,8 @@ param(
     [string]$PythonPath = 'python',
     [string]$JavaPath,
     [string]$GoBinary,
-    [ValidateSet('main', 'fixture', 'fleet', 'transport', 'account-list', 'account-list-snapshot', 'book-list', 'book-list-wire', 'account-create', 'book-create', 'import-create', 'import-session-get', 'import-session-list', 'account-book-cutover', 'raw-recovery-cutover', 'import-artifact-upload')][string]$CoreMode = 'main',
+    [string]$GoWorkerBinary,
+    [ValidateSet('main', 'fixture', 'fleet', 'transport', 'account-list', 'account-list-snapshot', 'book-list', 'book-list-wire', 'account-create', 'book-create', 'import-create', 'import-session-get', 'import-session-list', 'account-book-cutover', 'raw-recovery-cutover', 'import-artifact-upload', 'import-artifact-upload-faults')][string]$CoreMode = 'main',
     [string]$CoreJar,
     [switch]$SkipBuild
 )
@@ -19,6 +20,7 @@ $arguments = @('-B', (Join-Path $PSScriptRoot 'owner_query_e2e.py'), '--environm
     '--compute-path', $ComputePath, '--web-path', $WebPath, '--core-mode', $CoreMode)
 if ($JavaPath) { $arguments += @('--java', $JavaPath) }
 if ($GoBinary) { $arguments += @('--go-binary', $GoBinary) }
+if ($GoWorkerBinary) { $arguments += @('--go-worker-binary', $GoWorkerBinary) }
 if ($CoreJar) { $arguments += @('--core-jar', $CoreJar) }
 if ($SkipBuild) { $arguments += '--skip-build' }
 & $PythonPath @arguments

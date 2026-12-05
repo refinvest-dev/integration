@@ -55,3 +55,39 @@ Core `3095292`, Go `b7392ec` 및 Integration `f8b761d`의 코드로 서비스를
 원 키 매핑이 각각 4개 남았고 후보 저널은 비어 있었다. 50 MiB + 1 바이트 거절은 두 측정이 끝난 뒤
 확인했다. 이 실행은 Go API의 신규 기록과 동일 키 재호출을 검증했다. 운영 파일시스템, 다중 인스턴스,
 실제 복구 Worker 경합, Web 브라우저 동작과 운영 heap 한도는 별도 수용 범위다.
+
+## 요청 중단과 복구
+
+```powershell
+.\scripts\test-trading-owner-query-service.ps1 -CoreMode import-artifact-upload-faults
+```
+
+이 모드는 일반 Core·Go API·Go Recovery Worker 실행 파일을 사용한다. 이미 준비한 Worker는
+`-GoWorkerBinary <binary>`로 지정할 수 있다. 작은 합성 업로드만 사용하는 전용 TLS 중계기는
+검증 기한과 전체 바이트 상한을 적용하고, 원문 대신 요청 수와 중단 지점·상태만 기록한다.
+
+- 브라우저가 본문 일부를 보낸 뒤 연결을 닫는다. 실제 Go 권위 호출까지 도달한 요청이 중단되고,
+  Artifact·원 키 매핑·후보가 생기지 않는지 확인한다.
+- Go에서 실제 `201`을 받은 뒤 중계기가 응답을 닫는다. Core의 `502` 뒤 같은 키를 제출해
+  기존 Artifact를 `200`으로 복구한다. PostgreSQL COMMIT 결과의 불명확성과 HTTP 응답 유실은 별개다.
+- 격리 스키마의 idempotency 테이블 잠금으로 등록 트랜잭션을 보류한다. Go가 작성한 RIA1 파일과 영속
+  후보가 생긴 뒤 소유한 API 프로세스를 강제 종료한다. Worker는 만료 전 후보를 보존하고, fixture가
+  만료를 앞당기면 실제 파일과 후보 행을 정리한다. 먼저 등록된 Artifact의 RIA1 검증은 계속 통과해야 한다.
+- Worker를 실행한 상태에서 Go API를 다시 기동한다. 등록 전 중단한 키는 처음 유효한 재제출에서
+  `201`, 이어 같은 키의 재호출에서 `200`을 반환해야 한다. 종료 시 전용 Worker DB role도 제거한다.
+
+### 장애 검증 실행 결과
+
+2026-12-06 Windows 격리 환경에서 Integration `7efda0c`, Core `3095292`, Go `b7392ec`로
+7개 시나리오가 통과했다. `verify-contract-sync.ps1 -IncludeWeb`을 완료한 Context `7763432`와
+동일한 계약 입력을 확인한 뒤 실행했다.
+
+| 장애 지점 | 관측 결과 |
+|---|---|
+| 브라우저가 일부 본문을 전송한 뒤 연결 종료 | Go 권위 호출과 upstream 전송 종료를 관측했다. Artifact·원 키 매핑·후보는 각각 0개였다 |
+| 실제 Go `201` 뒤 응답 유실 | Core는 `502`를 반환했다. 재전송은 클라이언트가 같은 키로 한 번 실행했고, 기존 Artifact를 `200`으로 받았다 |
+| RIA1 파일 저장 뒤 등록 트랜잭션 대기 중 Go API 강제 종료 | 이전에 등록한 Artifact 한 건과 미채택 후보 한 건이 남았다. Worker는 만료 전 후보를 보존했다 |
+| 후보 만료 뒤 Worker 정리와 API 재시작 | fixture가 해당 후보의 만료를 앞당기자 Worker가 파일과 후보 행을 제거했다. 기존 Artifact의 암호문 검증이 통과했고, 재시작 후 미완료 키는 `201`과 다음 재호출 `200`을 반환했다 |
+
+종료 전 Artifact와 원 키 매핑은 각각 2개였고 후보 저널은 비어 있었다. 소유한 프로세스와 스키마,
+raw 저장소, Worker DB role을 제거했다.

@@ -504,10 +504,11 @@ def main():
         parser.add_argument("--" + name + "-path", type=Path, default=root.parent / suffix)
     parser.add_argument("--output-root", type=Path, default=root / ".integration-data/owner-query-service")
     parser.add_argument("--go-binary", type=Path)
+    parser.add_argument("--go-worker-binary", type=Path)
     parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot",
                                                "book-list", "book-list-wire", "account-create", "book-create", "import-create",
                                                "import-session-get", "import-session-list", "account-book-cutover",
-                                               "raw-recovery-cutover", "import-artifact-upload"), default="main")
+                                               "raw-recovery-cutover", "import-artifact-upload", "import-artifact-upload-faults"), default="main")
     parser.add_argument("--core-jar", type=Path)
     parser.add_argument("--java", type=Path)
     parser.add_argument("--psql", type=Path)
@@ -518,7 +519,10 @@ def main():
     args = parser.parse_args()
     run = None
     try:
-        if args.core_mode == "import-artifact-upload":
+        if args.core_mode == "import-artifact-upload-faults":
+            from owner_query_import_artifact_faults_e2e import ImportArtifactUploadFaultAcceptance
+            run = ImportArtifactUploadFaultAcceptance(args)
+        elif args.core_mode == "import-artifact-upload":
             from owner_query_import_artifact_upload_e2e import ImportArtifactUploadAcceptance
             run = ImportArtifactUploadAcceptance(args)
         elif args.core_mode == "raw-recovery-cutover":
