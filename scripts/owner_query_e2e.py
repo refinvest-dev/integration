@@ -508,7 +508,8 @@ def main():
     parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot",
                                                "book-list", "book-list-wire", "account-create", "book-create", "import-create",
                                                "import-session-get", "import-session-list", "account-book-cutover",
-                                               "raw-recovery-cutover", "import-artifact-upload", "import-artifact-upload-faults"), default="main")
+                                               "raw-recovery-cutover", "import-artifact-upload", "import-artifact-upload-faults",
+                                               "import-artifact-commit-unknown"), default="main")
     parser.add_argument("--core-jar", type=Path)
     parser.add_argument("--java", type=Path)
     parser.add_argument("--psql", type=Path)
@@ -519,7 +520,10 @@ def main():
     args = parser.parse_args()
     run = None
     try:
-        if args.core_mode == "import-artifact-upload-faults":
+        if args.core_mode == "import-artifact-commit-unknown":
+            from owner_query_import_artifact_commit_e2e import ImportArtifactCommitAcceptance
+            run = ImportArtifactCommitAcceptance(args)
+        elif args.core_mode == "import-artifact-upload-faults":
             from owner_query_import_artifact_faults_e2e import ImportArtifactUploadFaultAcceptance
             run = ImportArtifactUploadFaultAcceptance(args)
         elif args.core_mode == "import-artifact-upload":
