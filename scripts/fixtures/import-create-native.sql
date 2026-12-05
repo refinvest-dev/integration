@@ -1,11 +1,4 @@
 -- Disposable integration schema after Core migrations. Production installation is owned by Go.
-CREATE TABLE trading_review_snowflake_nodes (
-    node_id smallint PRIMARY KEY CHECK (node_id BETWEEN 0 AND 1023),
-    last_millisecond bigint NOT NULL CHECK (last_millisecond BETWEEN -1 AND 2199023255551),
-    sequence integer NOT NULL CHECK (sequence BETWEEN 0 AND 4095),
-    CHECK (last_millisecond >= 0 OR sequence = 0)
-);
-
 CREATE TABLE trading_import_pin_artifacts (
     content_sha256 text PRIMARY KEY CHECK (content_sha256 = encode(sha256(content_bytes), 'hex')),
     content_bytes bytea NOT NULL,

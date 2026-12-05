@@ -20,11 +20,14 @@ class ImportCreateAcceptance(MainServiceAcceptance):
     def initialize(self):
         super().initialize()
         fence = self.args.core_path / "auth/adapter/persistence/src/main/resources/sql/member-authority-import-create-candidate.sql"
-        pins = Path(__file__).with_name("fixtures") / "import-create-native.sql"
+        fixtures = Path(__file__).with_name("fixtures")
+        pins = fixtures / "import-create-native.sql"
+        snowflake = fixtures / "trading-review-snowflake.sql"
         self.sql(f"""
 BEGIN;
 {fence.read_text(encoding="utf-8-sig")}
 UPDATE auth_authority_callers SET import_create_allowed=TRUE,revision=revision+1 WHERE caller_id='core-api';
+{snowflake.read_text(encoding="utf-8")}
 {pins.read_text(encoding="utf-8")}
 INSERT INTO trading_review_snowflake_nodes VALUES ({NODE},-1,0);
 COMMIT;
