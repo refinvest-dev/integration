@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-10",
+  "result": "PASS",
+  "contractSync": "PASS",
+  "scope": "Go in-process Book Worker against Python Compute API over loopback HTTPS and two disposable PostgreSQL schemas",
+  "revisions": {
+    "context": "7763432eb8d87cd944ed52d6998b9b5948caae85",
+    "core": "7962cf55f59f5f45248db2aeb73654c96066e7ca",
+    "compute": "34dd189b458e379522014b68ef0a051e771b00d8",
+    "go": "be646289c142526042abb4819d4a8d92aab60faf",
+    "integration": "ba33f4f8d40dd5b92ce41d34996e7eba960a8135"
+  },
+  "harnessCommit": "8c4c624cdaf34942ae1763d0bccf9c897bf7f5e7",
+  "computeCheckoutLocalChanges": [
+    "PR_BODY.md"
+  ],
+  "harnessSourceSha256": "e026a83d74d661d5b5d70e9d6ffb8a32f2330b872f004d212405549e73ef89c2",
+  "goFixtureSourceSha256": "b324d057243b486dd919c54a1042dda3b2ff49c722887565beaa14602ba8e092",
+  "coreSqlMigrations": 21,
+  "computeMigrations": 18,
+  "computeDeleteHttp200Count": 2,
+  "pending": {
+    "state": "CANCELLING_JOBS",
+    "version": 2,
+    "attempts": 0,
+    "claimed": false,
+    "retrySeconds": 5.0,
+    "tasks": 2,
+    "verified": 0,
+    "checkpoint": 0,
+    "computeCancellationRequested": true,
+    "computeChildAlive": true
+  },
+  "absent": {
+    "state": "CANCELLING_JOBS",
+    "version": 3,
+    "attempts": 0,
+    "claimed": false,
+    "tasks": 2,
+    "verified": 2,
+    "checkpoint": 0,
+    "computeJobRemoved": true,
+    "unrelatedComputeJobRetained": true
+  },
+  "scenarios": {
+    "live_compute_child_remains_pending_with_durable_retry": "PASS",
+    "confirmed_compute_absence_updates_only_the_two_run_tasks": "PASS",
+    "compute_tombstone_rejects_late_create_and_go_skips_confirmed_run": "PASS"
+  },
+  "cleanup": {
+    "ownedProcessesStopped": true,
+    "ownedSchemaRemoved": true,
+    "computeSchemaRemoved": true
+  }
+}

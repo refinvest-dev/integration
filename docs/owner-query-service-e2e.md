@@ -192,6 +192,9 @@ Book을 생성한다. 두 생성에서 Core가 만든 실제 멱등 매핑, 네 
 리허설 대상은 합성 데이터와 일회성 스키마다. 운영 데이터 인계, production 노드 등록·복구, Account·Book 삭제와
 전체 Trading Review writer 인계의 수용 기준은 별도다.
 
+Book 삭제 접수 이후 Go Worker와 실제 Compute의 정규화 Run 삭제는
+[Book 정규화 Run 서비스 검증](book-normalization-deletion-e2e.md)을 따른다.
+
 ## Raw 업로드 후보 복구 Worker 전환 리허설
 
 ```powershell
