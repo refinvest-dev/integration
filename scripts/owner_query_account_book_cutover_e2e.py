@@ -184,6 +184,7 @@ COMMIT;
         require(self.core_process.wait(timeout=20) == 0, "LEGACY_CORE_SHUTDOWN_FAILED")
         self.await_sql("SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() "
                        f"AND application_name='{core_writer}';", "0", "LEGACY_CORE_DATABASE_DID_NOT_DISCONNECT")
+        self.install_account_controls()
         self.sql("TRUNCATE cutover_writes;")
         self.settings = self.relay_settings
         self.update_core_environment()
