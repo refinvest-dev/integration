@@ -12,7 +12,7 @@ import time
 from book_normalization_deletion_e2e import (
     ATTEMPT, RUN_ID, SESSION_ID, SOURCE_GENERATION, BookNormalizationAcceptance,
 )
-from owner_query_e2e import BOOK, TRACE_PARENT, AcceptanceFailure, free_port, private_write, require
+from owner_query_e2e import ACCOUNT, BOOK, MEMBER, TRACE_PARENT, AcceptanceFailure, free_port, private_write, require
 from owner_query_main_e2e import MainServiceAcceptance
 
 
@@ -179,6 +179,15 @@ COMMIT;""")
         require(not self.original.exists() and self.unrelated.read_bytes() == b"fixture", "RAW_STORAGE_ABSENCE_MISMATCH")
         require(self.sql(f"SELECT count(*) FROM trading_source_artifacts WHERE id={ARTIFACT};") == "0" and
                 self.sql("SELECT count(*) FROM trading_books WHERE id=302;") == "1", "BOOK_DB_ABSENCE_MISMATCH")
+        book_parents = self.args.go_path / "migrations/tradingrecord/0002_book_deletion_parents.sql"
+        if book_parents.is_file():
+            retained = self.sql(f"""
+SELECT count(*) FROM trading_book_deletion_parents p
+JOIN trading_deletion_requests r ON r.id=p.request_id AND r.deletion_generation=p.deletion_generation
+WHERE p.request_id={int(request_id)} AND p.owner_member_id={MEMBER} AND p.account_id={ACCOUNT} AND p.book_id={BOOK}
+    AND NOT EXISTS (SELECT 1 FROM trading_books b WHERE b.id=p.book_id);""")
+            require(retained == "1", "BOOK_PARENT_NOT_RETAINED_AFTER_PURGE")
+            self.mark("book_parent_relation_survives_primary_purge")
         self.mark("worker_calls_real_compute_and_core_reads_committed_terminal_state")
         replay = self.delete_book().json()
         require(replay["id"] == request_id and replay["completedAt"] == receipt["completedAt"] and
