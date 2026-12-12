@@ -32,5 +32,5 @@ Python Compute는 loopback HTTPS에서 실행한다. 양쪽 DB는 Core의 canoni
 [2026-12-10 실행 증적](../evidence/book-normalization-deletion/2026-12-10-compute-https.json)은
 실제 Compute의 두 DELETE 확인 PUT 응답, DB 진행 상태, 통과한 시나리오 세 개, 두 schema 정리를 기록한다.
 
-이 범위는 이미 접수한 Book의 정규화 취소 단계와 Run별 증거다. 정규화 계산, 브라우저에서 Core로 들어오는 삭제,
-Go Worker Main 스케줄링, Storage와 Analysis 정리, Book 전체의 `COMPLETED` 전이는 후속 수용 범위다.
+이 범위는 이미 접수한 Book의 정규화 취소 단계와 Run별 증거다. Core 공개 접수, Go Worker Main,
+로컬 Storage와 완료 조회는 [Book 삭제 서비스 검증](book-deletion-main-e2e.md)에서 확인한다.

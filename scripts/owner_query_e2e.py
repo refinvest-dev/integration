@@ -506,7 +506,7 @@ def main():
     parser.add_argument("--go-binary", type=Path)
     parser.add_argument("--go-worker-binary", type=Path)
     parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot",
-                                               "book-list", "book-list-wire", "account-create", "book-create", "import-create",
+                                               "book-list", "book-list-wire", "account-create", "book-create", "book-delete", "import-create",
                                                "import-session-get", "import-session-list", "account-book-cutover",
                                                "raw-recovery-cutover", "import-artifact-upload", "import-artifact-upload-faults",
                                                "import-artifact-commit-unknown"), default="main")
@@ -544,6 +544,9 @@ def main():
         elif args.core_mode == "import-create":
             from owner_query_import_create_e2e import ImportCreateAcceptance
             run = ImportCreateAcceptance(args)
+        elif args.core_mode == "book-delete":
+            from owner_query_book_delete_e2e import BookDeletionAcceptance
+            run = BookDeletionAcceptance(args)
         elif args.core_mode == "book-create":
             from owner_query_book_create_e2e import BookCreateAcceptance
             run = BookCreateAcceptance(args)
