@@ -80,6 +80,10 @@ class BookNormalizationAcceptance(ServiceAcceptance):
         core = self.args.core_path / "auth/adapter/persistence/src/main/resources/sql/member-authority-book-delete-candidate.sql"
         inventory = self.args.go_path / "engineering/sql/book-deletion-inventory"
         ddl = [core, *(inventory / name for name in ("record-run-guard.sql", "analysis.sql", "reprocessing.sql"))]
+        # The older pinned Go revisions predate the retained Book parent relation.
+        book_parents = self.args.go_path / "migrations/tradingrecord/0002_book_deletion_parents.sql"
+        if book_parents.is_file():
+            ddl.append(book_parents)
         self.sql("BEGIN;\n" + "\n".join(p.read_text(encoding="utf-8-sig") for p in ddl) + f"""
 UPDATE auth_authority_callers SET book_delete_allowed=true WHERE caller_id='core-api';
 INSERT INTO trading_import_sessions
