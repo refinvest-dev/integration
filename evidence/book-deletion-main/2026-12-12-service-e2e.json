@@ -1,0 +1,69 @@
+{
+  "result": "PASS",
+  "contractSync": "PASS",
+  "coreMode": "ordinary-main-book-delete",
+  "fixtureWriterOnly": true,
+  "operationalActivation": false,
+  "scenarios": {
+    "ordinary_main_runtime_root_and_six_legacy_workers_absent": "PASS",
+    "core_jwt_csrf_relays_to_go_and_creates_original_request": "PASS",
+    "worker_calls_real_compute_and_core_reads_committed_terminal_state": "PASS",
+    "same_delete_key_replays_original_terminal_receipt": "PASS"
+  },
+  "revisions": {
+    "context": "7763432eb8d87cd944ed52d6998b9b5948caae85",
+    "core": "a31a520c60d6369ccacd485523ef03054a244202",
+    "compute": "34dd189b458e379522014b68ef0a051e771b00d8",
+    "go": "5f3b14e98d21c9b42bb5f44268eb5ac18773f92c",
+    "integration": "ee2d54fc3779c14c2a2c3ab401d0d920cd63a90a"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "compute": true,
+    "go": false,
+    "integration": true
+  },
+  "startupAttempts": [
+    {
+      "service": "core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-worker",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "ownedSchemaRemoved": true,
+  "computeSchemaRemoved": true,
+  "ownedProcessesStopped": true,
+  "goBinarySha256": "7badf613207cdfc3adb778153b147da854a39967932ada60f59711f08d32ec15",
+  "goWorkerBinarySha256": "c2e661e9d9356c771d77acfff5c5f12f2fd69a0d5ed6d4ac57d95e5ed6172e26",
+  "coreBootJarSha256": "3770a92e09cd14088921083e14c77b5c59e718d87a499a4ebde5d683f7c2ec03",
+  "harnessSources": {
+    "owner_query_e2e.py": "8b2961703c15f7cb373050d80217dceb1b5068b8a3f56b207287b04c1a12a547",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4",
+    "owner_query_book_delete_e2e.py": "c6e84dcfd3957524f69add916b4d68441690c8588bf2cedb2b9daa94f2e83e1b",
+    "book_normalization_deletion_e2e.py": "9055e893ac53ad63d7d3b344b6856d5c8cc24542b353b8abeb9e63d6a04c9b6f"
+  },
+  "dirtyTrackedFiles": {
+    "compute": [
+      "PR_BODY.md"
+    ],
+    "integration": [
+      "docs/book-normalization-deletion-e2e.md"
+    ]
+  },
+  "contractVerification": {
+    "standaloneUncached": "PASS",
+    "inRunAdjustment": "Windows pathname results cached only for the local Reprocessing static verifier"
+  }
+}
