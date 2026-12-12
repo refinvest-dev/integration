@@ -170,6 +170,7 @@ class ServiceAcceptance:
         migrations = core_migrations(self.args.core_path)
         ddl = "\n".join(path.read_text(encoding="utf-8-sig") for path in migrations)
         self.seed_database(ddl)
+        self.install_account_controls()
         self.evidence["migrationFiles"] = [p.name for p in migrations]
 
     def seed_database(self, ddl=""):
@@ -187,7 +188,6 @@ INSERT INTO trading_books(id,account_id,owner_member_id,venue,display_name,produ
 (302,202,9007199254740994,'BINANCE','foreign','LINEAR_PERPETUAL','ONE_WAY','USDT','UTC','ACTIVE',now(),now());
 """
         self.sql("BEGIN;\n" + ddl + "\n" + candidate.read_text(encoding="utf-8-sig") + "\n" + seed + "\nCOMMIT;")
-        self.install_account_controls()
 
     def install_account_controls(self):
         # Older Go revisions pair with the original Account/Book fixture alone.
