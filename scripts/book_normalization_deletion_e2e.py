@@ -110,9 +110,10 @@ COMMIT;""")
                 connection.execute(migration.read_text(encoding="utf-8-sig"), prepare=False)
         self.evidence["computeMigrationFiles"] = [p.name for p in migrations]
 
-    def configure_compute(self):
+    def configure_compute(self, material=None):
         self.checkpoint("COMPUTE_HTTPS")
-        material = identities(self.directory)
+        if material is None:
+            material = identities(self.directory)
         cert = self.directory / "compute.pem"
         key = self.directory / "compute-key.pem"
         private_write(cert, material["goCertificate"])
