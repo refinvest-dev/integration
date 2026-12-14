@@ -67,6 +67,10 @@ COMMIT;""")
         super().start_services()
 
     def prepare_worker(self):
+        self.prepare_worker_storage()
+        self.worker_argv = self.worker_launch(self.worker_mode, self.worker_prefix)
+
+    def prepare_worker_storage(self):
         core = self.directory / "core-raw"
         native = self.directory / "go-raw"
         workspaces = core / "workspaces"
@@ -79,6 +83,11 @@ COMMIT;""")
         self.unrelated = native / "objects/00000000-0000-4000-8000-000000000202"
         for path in (self.original, self.unrelated):
             path.write_bytes(b"fixture")
+    def worker_launch(self, mode, prefix):
+        core = self.directory / "core-raw"
+        native = self.directory / "go-raw"
+        workspaces = core / "workspaces"
+        revisions = self.directory / "revisions"
         port = free_port()
         storage_and_compute = {
             "CORE_RAW_ROOT": str(core), "GO_RAW_ROOT": str(native), "STORAGE_ID": STORAGE_ID,
@@ -86,10 +95,10 @@ COMMIT;""")
             "CORE_TEMP_ROOTS": str(self.directory / "jvm-tmp"), "COMPUTE_ORIGIN": self.origin,
             "COMPUTE_CA_FILE": str(self.directory / "root-ca.pem"), "POLL_INTERVAL": "100ms",
         }
-        env = dict(self.go_env, TRADING_REVIEW_WORKER_MODE=self.worker_mode,
+        env = dict(self.go_env, TRADING_REVIEW_WORKER_MODE=mode,
                    TRADING_REVIEW_WORKER_ADDR=f"127.0.0.1:{port}", REFINVEST_INTERNAL_API_KEY=self.api_key)
-        env.update({self.worker_prefix + name: value for name, value in storage_and_compute.items()})
-        self.worker_argv = [str(self.args.go_worker_binary)], env, f"http://127.0.0.1:{port}/readyz"
+        env.update({prefix + name: value for name, value in storage_and_compute.items()})
+        return [str(self.args.go_worker_binary)], env, f"http://127.0.0.1:{port}/readyz"
 
     def delete_subtree(self, status=202, *, csrf=True, member=MEMBER):
         cookie = "REFINVEST_ACCESS_TOKEN=" + self.browser_token(member=member)

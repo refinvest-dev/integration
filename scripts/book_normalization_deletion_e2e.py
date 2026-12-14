@@ -102,6 +102,9 @@ INSERT INTO trading_normalization_attempts(run_id,attempt_number,attempt_token,s
 VALUES ('{RUN_ID}',1,'{OLDER_ATTEMPT}',now()),('{RUN_ID}',2,'{ATTEMPT}',now());
 COMMIT;""")
 
+        self.initialize_compute()
+
+    def initialize_compute(self):
         self.checkpoint("COMPUTE_FIXTURE")
         candidate = "c" + self.schema
         with self.compute_connect(scoped=False, autocommit=True) as connection:
