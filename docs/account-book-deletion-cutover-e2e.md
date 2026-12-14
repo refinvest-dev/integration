@@ -30,7 +30,7 @@ Core와 Go는 [Account·Book 삭제 서비스 검증](account-deletion-main-e2e.
 
 이번 리허설의 Core 요청에는 Go가 접수할 때 생성하는 작업 집합이 없다. Go Worker는 해당 요청을 선점하지 않는다.
 운영 전환 전에는 Core 잔여 요청의 완료 또는 검증된 복구 경로와 책임을 정해야 한다. 공유 Core Worker를 중단하는 시점에는
-Raw-only와 ImportSession 삭제의 신규·미완료 요청도 함께 분류해야 한다.
+Raw-only와 ImportSession 삭제의 신규·미완료 요청도 함께 분류해야 한다. [읽기 전용 요청 점검](trading-deletion-handoff-inventory.md)에서 보류 사유를 확인할 수 있다.
 
 이 시나리오는 정규화 Run·Analysis·재처리 Run이 없는 합성 데이터와 빈 Compute schema를 사용한다.
 정규화·원본 정리는 [삭제 서비스 검증](account-deletion-main-e2e.md)의 별도 실행 증적을 참고한다.
