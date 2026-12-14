@@ -43,3 +43,6 @@ JSON에는 관찰 시각, 분류별 수, 검토할 요청 ID와 상태를 담는
 
 운영 DB 대신 통합 fixture에서 이 절차를 검증한다. 스크립트는 결과를 보고하며 Worker 토글이나 데이터 이관은
 수행하지 않는다.
+
+[2026-12-15 검증 증적](../evidence/deletion-handoff-inventory/2026-12-15-live-postgres.json)에 서비스 리허설의
+세 snapshot과 별도 PostgreSQL fixture의 Raw-only·ImportSession·lease·읽기 전용 검증 결과를 기록했다.

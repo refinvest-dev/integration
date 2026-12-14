@@ -1,0 +1,131 @@
+{
+  "result": "PASS",
+  "contractSync": "PASS",
+  "coreMode": "ordinary-main-account-book-delete-cutover",
+  "scenarios": {
+    "core_flyway_applied_migrations_with_checksums": "PASS",
+    "core_commits_two_legacy_deletion_requests_and_keys": "PASS",
+    "ordinary_main_runtime_root_and_six_legacy_workers_absent": "PASS",
+    "legacy_core_exited_and_released_db_connections_before_go_started": "PASS",
+    "legacy_status_and_same_keys_replay_without_writes_and_go_outage_fails_closed": "PASS",
+    "inventory_distinguishes_legacy_backlog_and_go_requests": "PASS",
+    "account_worker_defers_without_claiming_or_purging_independent_book": "PASS",
+    "book_completes_then_restarted_account_worker_proves_and_completes_original_requests": "PASS",
+    "both_workers_leave_legacy_pending_requests_and_mappings_unchanged": "PASS"
+  },
+  "revisions": {
+    "context": "c16c3e05d5fd4ea22a3c8b5b38529420ca12bb5d",
+    "core": "f31ac20d05bf97acbb03c0a987327d9ae63b407f",
+    "compute": "34dd189b458e379522014b68ef0a051e771b00d8",
+    "go": "c3d0c77ed98644b0db68d4cad9a0060484966390",
+    "integration": "c0399212dddae0255618dccf75c723ae3fda8179"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "compute": true,
+    "go": false,
+    "integration": true
+  },
+  "startupAttempts": [
+    {
+      "service": "legacy-core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "cutover-go",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "relay-core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "deletion-cutover-go-restart",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "account-worker-wait",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "book-worker",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "account-worker-resume",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "deletionHandoffInventory": {
+    "before_switch": {
+      "schemaMode": "CORE_BASELINE",
+      "counts": {
+        "NEEDS_CORE_DISPOSITION": 2
+      },
+      "result": "BLOCKED",
+      "blockingRequests": 2
+    },
+    "mixed": {
+      "schemaMode": "GO_DELETION_SCHEMA",
+      "counts": {
+        "GO_PENDING_CANDIDATE": 2,
+        "NEEDS_CORE_DISPOSITION": 2
+      },
+      "result": "BLOCKED",
+      "blockingRequests": 2
+    },
+    "after_go_completion": {
+      "schemaMode": "GO_DELETION_SCHEMA",
+      "counts": {
+        "NEEDS_CORE_DISPOSITION": 2
+      },
+      "result": "BLOCKED",
+      "blockingRequests": 2
+    }
+  },
+  "ownedSchemaRemoved": true,
+  "computeSchemaRemoved": true,
+  "observerStopped": true,
+  "ownedProcessesStopped": true,
+  "harnessSources": {
+    "owner_query_e2e.py": "cd5667d3a973cbbd3603cbba06731fa279726fcdd7d164cf7ea516056eafa8cb",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4",
+    "owner_query_subtree_delete_e2e.py": "e6254b89b347914a1c4447a975a621208d4e89948d2f2c8441145c5faeb3e166",
+    "owner_query_account_book_delete_cutover_e2e.py": "4bbdc84f2a0f63f3b1ea4c0a31073d5a2ee6475b508cecc3e79ba763a387bdc2",
+    "book_normalization_deletion_e2e.py": "ebd2a02a1ea31d4cbfbeb479e4505a109b2ab5442cc38cade1a8e7121512a2c3",
+    "trading_deletion_handoff_inventory.py": "06f2626632b27eb5e001180235217bda9d6f2aa30ffca51c5c4cbb3435e397c0"
+  },
+  "goBinarySha256": "09bbc3e11eace2fa207729148dbaa66378807b6a4655cb9dd30cc5efac32db8b",
+  "goWorkerBinarySha256": "9d6b3f2e261c5307c0fe5d7c86059b8d6ab67680e37e1dbb49474c482ea4f6a9",
+  "coreBootJarSha256": "23cb607e7cec0b161fb9a8d3959994db76332daacc1680b86d9f0ae21919e3c7",
+  "harnessVerifiedAt": "e1cecc31035959d3908afe0121cf295f24cee050",
+  "harnessVerification": "The SHA-256 of every exercised harness source matches the committed file bytes in the verified checkout.",
+  "supplementalPostgresFixture": {
+    "result": "PASS",
+    "emptyCoreExit": 0,
+    "pendingExit": 2,
+    "pendingCounts": {
+      "CORE_ONLY_PENDING": 2,
+      "FAILED_NEEDS_DISPOSITION": 1,
+      "NEEDS_CORE_DISPOSITION": 2
+    },
+    "observedLeaseStates": [
+      "ACTIVE",
+      "EXPIRED",
+      "INCONSISTENT"
+    ],
+    "omittedCompletedReceipt": true,
+    "requestDigestUnchanged": true,
+    "partialSchemaResult": "BLOCKED",
+    "ownedSchemaRemoved": true
+  }
+}
