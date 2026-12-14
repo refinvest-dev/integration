@@ -1,0 +1,125 @@
+{
+  "result": "PASS",
+  "contractSync": "PASS",
+  "coreMode": "ordinary-main-account-delete",
+  "scenarios": {
+    "ordinary_main_runtime_root_and_six_legacy_workers_absent": "PASS",
+    "missing_csrf_and_foreign_account_create_no_request": "PASS",
+    "core_relays_go_admission_and_status_get_preserves_owner_counts_and_replay": "PASS",
+    "worker_proves_compute_storage_and_two_books_absent_while_foreign_data_survives": "PASS",
+    "same_key_returns_completed_receipt_after_account_purge": "PASS"
+  },
+  "revisions": {
+    "context": "c16c3e05d5fd4ea22a3c8b5b38529420ca12bb5d",
+    "core": "f31ac20d05bf97acbb03c0a987327d9ae63b407f",
+    "compute": "34dd189b458e379522014b68ef0a051e771b00d8",
+    "go": "c3d0c77ed98644b0db68d4cad9a0060484966390",
+    "integration": "59eb0169b5ae4a19fdd0e68f7cb832424035069a"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "compute": true,
+    "go": false,
+    "integration": false
+  },
+  "startupAttempts": [
+    {
+      "service": "core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-worker",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "fixtureWriterOnly": true,
+  "operationalActivation": false,
+  "ownedSchemaRemoved": true,
+  "computeSchemaRemoved": true,
+  "ownedProcessesStopped": true,
+  "observerStopped": true,
+  "coreBootJarSha256": "23cb607e7cec0b161fb9a8d3959994db76332daacc1680b86d9f0ae21919e3c7",
+  "goBinarySha256": "09bbc3e11eace2fa207729148dbaa66378807b6a4655cb9dd30cc5efac32db8b",
+  "goWorkerBinarySha256": "9d6b3f2e261c5307c0fe5d7c86059b8d6ab67680e37e1dbb49474c482ea4f6a9",
+  "harnessSources": {
+    "owner_query_e2e.py": "717464870437a30353345abf254634144b532987bf9da375b2398082605773e2",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4",
+    "owner_query_subtree_delete_e2e.py": "a1003eae0ee165099e2c42790d858c48be31cd83ee4c56507c569dc264df454e",
+    "owner_query_account_delete_e2e.py": "47ad7d9fac3059b8dda2fd211456d39b8b493400119adc81e6cea838de103d84",
+    "book_normalization_deletion_e2e.py": "fcfabe5f0e0c92176cfc82365de28e22f32e795978164f068df1c7c077e56404"
+  },
+  "dirtyTrackedFiles": {
+    "compute": [
+      "PR_BODY.md"
+    ]
+  },
+  "bookRegression": {
+    "result": "PASS",
+    "contractSync": "PASS",
+    "coreMode": "ordinary-main-book-delete",
+    "scenarios": {
+      "ordinary_main_runtime_root_and_six_legacy_workers_absent": "PASS",
+      "core_jwt_csrf_relays_to_go_and_creates_original_request": "PASS",
+      "book_parent_relation_survives_primary_purge": "PASS",
+      "worker_calls_real_compute_and_core_reads_committed_terminal_state": "PASS",
+      "same_delete_key_replays_original_terminal_receipt": "PASS"
+    },
+    "revisions": {
+      "context": "c16c3e05d5fd4ea22a3c8b5b38529420ca12bb5d",
+      "core": "f31ac20d05bf97acbb03c0a987327d9ae63b407f",
+      "compute": "34dd189b458e379522014b68ef0a051e771b00d8",
+      "go": "c3d0c77ed98644b0db68d4cad9a0060484966390",
+      "integration": "59eb0169b5ae4a19fdd0e68f7cb832424035069a"
+    },
+    "sourceDirty": {
+      "context": false,
+      "core": false,
+      "compute": true,
+      "go": false,
+      "integration": false
+    },
+    "startupAttempts": [
+      {
+        "service": "core",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go-worker",
+        "attempt": 1,
+        "result": "READY"
+      }
+    ],
+    "fixtureWriterOnly": true,
+    "operationalActivation": false,
+    "ownedSchemaRemoved": true,
+    "computeSchemaRemoved": true,
+    "ownedProcessesStopped": true,
+    "observerStopped": true,
+    "coreBootJarSha256": "23cb607e7cec0b161fb9a8d3959994db76332daacc1680b86d9f0ae21919e3c7",
+    "goBinarySha256": "09bbc3e11eace2fa207729148dbaa66378807b6a4655cb9dd30cc5efac32db8b",
+    "goWorkerBinarySha256": "9d6b3f2e261c5307c0fe5d7c86059b8d6ab67680e37e1dbb49474c482ea4f6a9",
+    "harnessSources": {
+      "owner_query_e2e.py": "717464870437a30353345abf254634144b532987bf9da375b2398082605773e2",
+      "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+      "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4",
+      "owner_query_subtree_delete_e2e.py": "a1003eae0ee165099e2c42790d858c48be31cd83ee4c56507c569dc264df454e",
+      "owner_query_book_delete_e2e.py": "5759f0e048c46a7d6c35097c02ad73250de376e09355a2023f7530af305fef5f",
+      "book_normalization_deletion_e2e.py": "fcfabe5f0e0c92176cfc82365de28e22f32e795978164f068df1c7c077e56404"
+    }
+  }
+}

@@ -31,3 +31,6 @@ Core와 Go에는 위 PR이, Core의 계약 스냅샷에는 [#194](https://github
 
 Analysis·재처리 Run이 없는 Account와 인계된 로컬 저장소 모양의 fixture를 사용한다. 운영 데이터 인계,
 외부 Object Storage, 백업의 실제 만료 및 브라우저 UI 실행은 별도 검증 범위다.
+
+[2026-12-14 실행 증적](../evidence/account-deletion-main/2026-12-14-service-e2e.json)에 검증한 commit,
+Account DELETE 5개와 Book DELETE 회귀 5개의 결과, 프로세스·schema 정리를 기록했다.
