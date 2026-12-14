@@ -1,0 +1,247 @@
+{
+  "result": "PASS",
+  "contractSync": "PASS",
+  "coreMode": "ordinary-main-account-book-delete-cutover",
+  "scenarios": {
+    "core_flyway_applied_migrations_with_checksums": "PASS",
+    "core_commits_two_legacy_deletion_requests_and_keys": "PASS",
+    "ordinary_main_runtime_root_and_six_legacy_workers_absent": "PASS",
+    "legacy_core_exited_and_released_db_connections_before_go_started": "PASS",
+    "legacy_status_and_same_keys_replay_without_writes_and_go_outage_fails_closed": "PASS",
+    "account_worker_defers_without_claiming_or_purging_independent_book": "PASS",
+    "book_completes_then_restarted_account_worker_proves_and_completes_original_requests": "PASS",
+    "both_workers_leave_legacy_pending_requests_and_mappings_unchanged": "PASS"
+  },
+  "revisions": {
+    "context": "c16c3e05d5fd4ea22a3c8b5b38529420ca12bb5d",
+    "core": "f31ac20d05bf97acbb03c0a987327d9ae63b407f",
+    "compute": "34dd189b458e379522014b68ef0a051e771b00d8",
+    "go": "c3d0c77ed98644b0db68d4cad9a0060484966390",
+    "integration": "c7a5c58fa35611bd4631dc4f55073a36fceceab4"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "compute": true,
+    "go": false,
+    "integration": false
+  },
+  "startupAttempts": [
+    {
+      "service": "legacy-core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "cutover-go",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "relay-core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "deletion-cutover-go-restart",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "account-worker-wait",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "book-worker",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "account-worker-resume",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "committedWriters": {
+    "before": [
+      "Core"
+    ],
+    "after": [
+      "Go API",
+      "Go Worker"
+    ]
+  },
+  "fixtureWriterOnly": true,
+  "operationalActivation": false,
+  "ownedSchemaRemoved": true,
+  "ownedProcessesStopped": true,
+  "observerStopped": true,
+  "coreBootJarSha256": "23cb607e7cec0b161fb9a8d3959994db76332daacc1680b86d9f0ae21919e3c7",
+  "goBinarySha256": "09bbc3e11eace2fa207729148dbaa66378807b6a4655cb9dd30cc5efac32db8b",
+  "harnessSources": {
+    "owner_query_e2e.py": "b5645df211860ac795e5e692cf847c2bbd56bd867b7e1f71ce165653bef67308",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4",
+    "owner_query_subtree_delete_e2e.py": "c613cca583a9db05f812a3c85a5e676cd00e6216af7fdd416e66c49e61b4ecba",
+    "owner_query_account_book_delete_cutover_e2e.py": "fac412687b4813d1a8358fd3a329e2db9a8af525818807ec7cc6d2e91d962ca2",
+    "book_normalization_deletion_e2e.py": "fab252b1d07bf4983a255493df6fc16d8b79100f6b664f3ac05c76564b533970"
+  },
+  "cutoverSources": {
+    "owner_query_account_book_cutover_e2e.py": "83e42208a8fa63989a53eed446354f1aab629e14bf6bb191e3d8f8b651ab8524",
+    "account-book-cutover.sql": "5e2a918e050b06fcd6abb0ce4e6be1bbb719c964970effcb6ce191903e0cf2a2",
+    "owner_query_account_create_e2e.py": "1a81707dee7c299a3448ec045589297a49683c4de142ff5541a5a97f79f206aa",
+    "owner_query_book_create_e2e.py": "21d9507b1b41e10a03447ce06f0d28f2da061b0022ff29697f07c49be8c663c5",
+    "member-authority-account-create-candidate.sql": "d17c0240fe5cd7509ae897092208e0d2f6f9ed45099e82ef93624a19acac098c",
+    "member-authority-book-create-candidate.sql": "64d9345b212ab9dadfdc1e1c2b7937bcf860a09f1f2afa26323a78cc8c8bfde7",
+    "member-authority-account-delete-candidate.sql": "4f57df97d26552040ea5b582ee5bf0b46a8dd8492046be5a001f44f38dce64dc",
+    "member-authority-book-delete-candidate.sql": "d4ccf4c0b0a3bef5a0128210b32041e25a51a6ced560b181ed92eca3019cfc4e",
+    "record-run-guard.sql": "2ee3e0e37a6ec07397dceb341118529ca41bf6686c4c2229b73b71d879cdc7ba",
+    "analysis.sql": "792eb1560e345b6dbb43d235711a901ec17369d4da28252a0bb75c20130ab00d",
+    "reprocessing.sql": "8c7258b7e8cd843c95e2239fefb06fe6feefbae6540a5abde85df6cd63a57bec",
+    "0001_raw_upload_candidates.sql": "cf2fd3409723fc8445f1c4d76db507b15ae62510c3acb54dfcb6c3da02f822be",
+    "0002_book_deletion_parents.sql": "0a9422941a6609820cde90f9133848d0647f9218e2d121077805dfb942252279",
+    "0004_account_deletion_worksets.sql": "79333ab341d3a54a1a4f6f117290a2542cc501b434f395bd4b79ffd6ddb8f780",
+    "0005_account_book_dependency_proofs.sql": "14a892839155455eb8a06cfc6e701ccea05449632ec63a122596663694607992",
+    "0006_account_internal_book_primary.sql": "70589b4ddb3c29ef9fc1674cc75aafce53ae2c09b3f58ae32d0e05176f162fe7",
+    "0007_account_deletion_retained_book_scope.sql": "dbb78379104ab725932d87b58c49535994b71630db608029e4132e5085f0e448",
+    "0001_account_deletion_inventory.sql": "a2d27b438f9023ba5ded6817966fcb9641c72c21884b5d448bf7f3c18adf5cd7"
+  },
+  "migrationFiles": [
+    "V1__trading_account_book.sql",
+    "V2__trading_import_artifacts.sql",
+    "V3__trading_normalization_dispatch.sql",
+    "V4__trading_normalization_input_identity.sql",
+    "V5__trading_normalization_publication.sql",
+    "V6__trading_result_delivery_policy.sql",
+    "V7__trading_result_stage_order.sql",
+    "V8__trading_analytics_input_supplement.sql",
+    "V9__trading_normalization_result_pin.sql",
+    "V10__trading_normalization_transition.sql",
+    "V11__backtest_capacity_reservations.sql",
+    "V12__refresh_session_family_fence.sql",
+    "V13__trading_deletion_checkpoints.sql",
+    "V14__trading_deletion_execution_leases.sql",
+    "V15__trading_raw_retention_retry.sql",
+    "V16__trading_raw_policy_clocks.sql",
+    "V17__trading_deletion_count_snapshot.sql",
+    "V18__subscription_schema.sql",
+    "V19__authentication_schema.sql",
+    "V20__strategy_schema.sql",
+    "V21__backtest_schema.sql"
+  ],
+  "selectedRoutes": 8,
+  "goWorkerBinarySha256": "9d6b3f2e261c5307c0fe5d7c86059b8d6ab67680e37e1dbb49474c482ea4f6a9",
+  "computeSchemaRemoved": true,
+  "verifiedDeletionRoutes": 2,
+  "legacyPendingRequests": 2,
+  "legacyPendingOwnership": "separate disposition required before operational cutover",
+  "cutoverWithoutDeleteRegression": {
+    "result": "PASS",
+    "contractSync": "PASS",
+    "coreMode": "ordinary-main-account-book-cutover",
+    "scenarios": {
+      "core_flyway_applied_migrations_with_checksums": "PASS",
+      "legacy_core_created_both_resources_and_real_receipts": "PASS",
+      "ordinary_main_runtime_root_and_six_legacy_workers_absent": "PASS",
+      "legacy_core_exited_and_released_db_connections_before_go_started": "PASS",
+      "same_legacy_keys_and_four_reads_preserve_ids_responses_and_receipts": "PASS",
+      "six_selected_routes_fail_closed_with_go_down": "PASS",
+      "go_owns_committed_writes_and_preserves_flyway_history_across_restart": "PASS"
+    },
+    "revisions": {
+      "context": "c16c3e05d5fd4ea22a3c8b5b38529420ca12bb5d",
+      "core": "f31ac20d05bf97acbb03c0a987327d9ae63b407f",
+      "go": "c3d0c77ed98644b0db68d4cad9a0060484966390",
+      "integration": "c7a5c58fa35611bd4631dc4f55073a36fceceab4"
+    },
+    "sourceDirty": {
+      "context": false,
+      "core": false,
+      "go": false,
+      "integration": false
+    },
+    "startupAttempts": [
+      {
+        "service": "legacy-core",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "cutover-go",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "relay-core",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "cutover-go-restart",
+        "attempt": 1,
+        "result": "READY"
+      }
+    ],
+    "committedWriters": {
+      "before": [
+        "Core"
+      ],
+      "after": [
+        "Go"
+      ]
+    },
+    "fixtureWriterOnly": true,
+    "operationalActivation": false,
+    "ownedSchemaRemoved": true,
+    "ownedProcessesStopped": true,
+    "observerStopped": true,
+    "coreBootJarSha256": "23cb607e7cec0b161fb9a8d3959994db76332daacc1680b86d9f0ae21919e3c7",
+    "goBinarySha256": "09bbc3e11eace2fa207729148dbaa66378807b6a4655cb9dd30cc5efac32db8b",
+    "harnessSources": {
+      "owner_query_e2e.py": "b5645df211860ac795e5e692cf847c2bbd56bd867b7e1f71ce165653bef67308",
+      "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+      "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4"
+    },
+    "cutoverSources": {
+      "owner_query_account_book_cutover_e2e.py": "83e42208a8fa63989a53eed446354f1aab629e14bf6bb191e3d8f8b651ab8524",
+      "account-book-cutover.sql": "5e2a918e050b06fcd6abb0ce4e6be1bbb719c964970effcb6ce191903e0cf2a2",
+      "owner_query_account_create_e2e.py": "1a81707dee7c299a3448ec045589297a49683c4de142ff5541a5a97f79f206aa",
+      "owner_query_book_create_e2e.py": "21d9507b1b41e10a03447ce06f0d28f2da061b0022ff29697f07c49be8c663c5",
+      "member-authority-account-create-candidate.sql": "d17c0240fe5cd7509ae897092208e0d2f6f9ed45099e82ef93624a19acac098c",
+      "member-authority-book-create-candidate.sql": "64d9345b212ab9dadfdc1e1c2b7937bcf860a09f1f2afa26323a78cc8c8bfde7"
+    },
+    "migrationFiles": [
+      "V1__trading_account_book.sql",
+      "V2__trading_import_artifacts.sql",
+      "V3__trading_normalization_dispatch.sql",
+      "V4__trading_normalization_input_identity.sql",
+      "V5__trading_normalization_publication.sql",
+      "V6__trading_result_delivery_policy.sql",
+      "V7__trading_result_stage_order.sql",
+      "V8__trading_analytics_input_supplement.sql",
+      "V9__trading_normalization_result_pin.sql",
+      "V10__trading_normalization_transition.sql",
+      "V11__backtest_capacity_reservations.sql",
+      "V12__refresh_session_family_fence.sql",
+      "V13__trading_deletion_checkpoints.sql",
+      "V14__trading_deletion_execution_leases.sql",
+      "V15__trading_raw_retention_retry.sql",
+      "V16__trading_raw_policy_clocks.sql",
+      "V17__trading_deletion_count_snapshot.sql",
+      "V18__subscription_schema.sql",
+      "V19__authentication_schema.sql",
+      "V20__strategy_schema.sql",
+      "V21__backtest_schema.sql"
+    ],
+    "selectedRoutes": 6
+  },
+  "initialAttempt": {
+    "result": "FAIL",
+    "failure": "FIXTURE_SQL_FAILED",
+    "phase": "LEGACY_SCHEMA_FIXTURE",
+    "contractSync": "PASS",
+    "ownedSchemaRemoved": true,
+    "ownedProcessesStopped": true
+  }
+}

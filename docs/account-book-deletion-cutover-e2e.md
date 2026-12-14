@@ -35,3 +35,6 @@ Raw-only와 ImportSession 삭제의 신규·미완료 요청도 함께 분류해
 이 시나리오는 정규화 Run·Analysis·재처리 Run이 없는 합성 데이터와 빈 Compute schema를 사용한다.
 정규화·원본 정리는 [삭제 서비스 검증](account-deletion-main-e2e.md)의 별도 실행 증적을 참고한다.
 운영 스키마·파일 이동, 활성 Core lease 인계와 백업의 실제 만료는 별도 범위다.
+
+[2026-12-15 실행 증적](../evidence/account-book-deletion-cutover/2026-12-15-service-e2e.json)에 삭제 전환 8개와
+생성·조회 전환 회귀 7개 결과, 검증한 커밋, 실제 쓰기 주체와 스키마 정리를 기록했다.
