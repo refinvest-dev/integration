@@ -191,6 +191,8 @@ Book을 생성한다. 두 생성에서 Core가 만든 실제 멱등 매핑, 네 
 
 리허설 대상은 합성 데이터와 일회성 스키마다. 운영 데이터 인계, production 노드 등록·복구, Account·Book 삭제와
 전체 Trading Review writer 인계의 수용 기준은 별도다.
+[Account·Book 삭제 전환 리허설](account-book-deletion-cutover-e2e.md)은 같은 DB에서 쓰기 주체를 교체하고
+Core 원 요청 보존과 Go의 독립 Book·Account Worker 진행을 검증한다.
 
 Book 삭제 접수 이후 Go Worker와 실제 Compute의 정규화 Run 삭제는
 [Book 정규화 Run 서비스 검증](book-normalization-deletion-e2e.md)을 따른다.

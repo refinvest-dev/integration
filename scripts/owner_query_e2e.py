@@ -515,7 +515,7 @@ def main():
     parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot",
                                                "book-list", "book-list-wire", "account-create", "book-create", "book-delete", "account-delete",
                                                "import-create",
-                                               "import-session-get", "import-session-list", "account-book-cutover",
+                                               "import-session-get", "import-session-list", "account-book-cutover", "account-book-delete-cutover",
                                                "raw-recovery-cutover", "import-artifact-upload", "import-artifact-upload-faults",
                                                "import-artifact-commit-unknown"), default="main")
     parser.add_argument("--core-jar", type=Path)
@@ -540,6 +540,9 @@ def main():
         elif args.core_mode == "raw-recovery-cutover":
             from raw_recovery_cutover_e2e import RawRecoveryCutoverAcceptance
             run = RawRecoveryCutoverAcceptance(args)
+        elif args.core_mode == "account-book-delete-cutover":
+            from owner_query_account_book_delete_cutover_e2e import AccountBookDeletionCutoverAcceptance
+            run = AccountBookDeletionCutoverAcceptance(args)
         elif args.core_mode == "account-book-cutover":
             from owner_query_account_book_cutover_e2e import AccountBookCutoverAcceptance
             run = AccountBookCutoverAcceptance(args)

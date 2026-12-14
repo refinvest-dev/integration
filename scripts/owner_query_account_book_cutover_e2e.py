@@ -102,12 +102,11 @@ COMMIT;
         self.evidence["cutoverSources"] = {source.name: hashlib.sha256(source.read_bytes()).hexdigest() for source in harnesses}
         self.mark("core_flyway_applied_migrations_with_checksums")
 
-    def public(self, label, path, expected, *, key=None, body=None, relay=True, error=None):
+    def public(self, label, path, expected, *, key=None, body=None, relay=True, error=None, method=None):
         headers = {"traceparent": TRACE_PARENT}
         cookie = "REFINVEST_ACCESS_TOKEN=" + self.browser_token()
-        method = "GET"
+        method = method or ("POST" if key is not None else "GET")
         if key is not None:
-            method = "POST"
             issued = self.session.get(self.core_origin + "/auth/csrf", headers={"Cookie": cookie}, timeout=(3, 6))
             csrf = issued.cookies.get("XSRF-TOKEN") or self.session.cookies.get("XSRF-TOKEN")
             require(issued.status_code == 204 and bool(csrf), "CUTOVER_CSRF_NOT_ISSUED")
@@ -156,6 +155,25 @@ COMMIT;
         for relation in ("trading_accounts", "trading_books", "trading_idempotency"):
             require(f"{writer}|{relation}|INSERT" in writes, "MISSING_COMMITTED_WRITE_" + relation)
 
+    def install_go_schema(self):
+        self.install_account_controls()
+
+    def switch_writers(self):
+        core_writer = self.schema + "-core"
+        self.checkpoint("SINGLE_WRITER_SWITCH")
+        self.trigger_shutdown()
+        require(self.core_process.wait(timeout=20) == 0, "LEGACY_CORE_SHUTDOWN_FAILED")
+        self.await_sql("SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() "
+                       f"AND application_name='{core_writer}';", "0", "LEGACY_CORE_DATABASE_DID_NOT_DISCONNECT")
+        self.install_go_schema()
+        self.sql("TRUNCATE cutover_writes;")
+        self.settings = self.relay_settings
+        self.update_core_environment()
+        self.start_go("cutover-go")
+        self.start_core("relay-core")
+        self.inspect_beans()
+        self.mark("legacy_core_exited_and_released_db_connections_before_go_started")
+
     def scenarios(self):
         self.checkpoint("LEGACY_CREATE_AND_READ")
         legacy_account = self.public("LEGACY_ACCOUNT_CREATE", ACCOUNTS, 201, key=LEGACY_ACCOUNT_KEY,
@@ -179,19 +197,7 @@ COMMIT;
         self.require_writer(self.writes(), core_writer)
         self.mark("legacy_core_created_both_resources_and_real_receipts")
 
-        self.checkpoint("SINGLE_WRITER_SWITCH")
-        self.trigger_shutdown()
-        require(self.core_process.wait(timeout=20) == 0, "LEGACY_CORE_SHUTDOWN_FAILED")
-        self.await_sql("SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() "
-                       f"AND application_name='{core_writer}';", "0", "LEGACY_CORE_DATABASE_DID_NOT_DISCONNECT")
-        self.install_account_controls()
-        self.sql("TRUNCATE cutover_writes;")
-        self.settings = self.relay_settings
-        self.update_core_environment()
-        self.start_go("cutover-go")
-        self.start_core("relay-core")
-        self.inspect_beans()
-        self.mark("legacy_core_exited_and_released_db_connections_before_go_started")
+        self.switch_writers()
 
         self.checkpoint("GO_LEGACY_RECEIPT_AND_READ_PARITY")
         start_count, start_id = self.counts(), self.allocator_id()
