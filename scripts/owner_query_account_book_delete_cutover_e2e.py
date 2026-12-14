@@ -10,6 +10,7 @@ from owner_query_account_book_cutover_e2e import ACCOUNTS, BOOKS, GO_WRITER, Acc
 from owner_query_account_delete_e2e import ACCOUNT_MIGRATIONS
 from owner_query_e2e import ACCOUNT, BOOK, MEMBER, AcceptanceFailure, private_write, require
 from owner_query_subtree_delete_e2e import COMPONENTS, SubtreeDeletionAcceptance
+from trading_deletion_handoff_inventory import inspect_inventory
 
 
 LEGACY_REQUESTS = (
@@ -162,6 +163,15 @@ WHERE owner_member_id={MEMBER} AND operation_id IN ('deleteTradingBook','deleteT
             time.sleep(0.25)
         raise AcceptanceFailure("GO_DELETION_NOT_COMPLETED")
 
+    def assert_handoff_inventory(self, label, mode, expected_counts):
+        report = inspect_inventory(self.args.environment_file, self.schema)
+        require(report["schemaMode"] == mode and report["counts"] == expected_counts
+                and report["result"] == "BLOCKED" and report["blockingRequests"] == 2,
+                "HANDOFF_INVENTORY_MISCLASSIFIED_REQUESTS")
+        self.evidence.setdefault("deletionHandoffInventory", {})[label] = {
+            field: report[field] for field in ("schemaMode", "counts", "result", "blockingRequests")
+        }
+
     def exercise_deletion_workers(self):
         book_id = self.submit(GO_BOOK, "GO_BOOK_DELETE")
         account_id = self.submit(GO_ACCOUNT, "GO_ACCOUNT_DELETE")
@@ -169,6 +179,9 @@ WHERE owner_member_id={MEMBER} AND operation_id IN ('deleteTradingBook','deleteT
 SELECT count(*) FROM trading_account_deletion_books
 WHERE request_id={account_id} AND book_id={BOOK} AND independent_request_id={book_id};""") == "1",
                 "ACCOUNT_DID_NOT_LINK_INDEPENDENT_BOOK")
+        self.assert_handoff_inventory("mixed", "GO_DELETION_SCHEMA",
+                                      {"NEEDS_CORE_DISPOSITION": 2, "GO_PENDING_CANDIDATE": 2})
+        self.mark("inventory_distinguishes_legacy_backlog_and_go_requests")
 
         api_env = self.go_env
         self.initialize_compute()
@@ -216,16 +229,20 @@ SELECT NOT EXISTS (SELECT FROM trading_accounts WHERE id={ACCOUNT})
         legacy_ids = [request_id for _, request_id, _ in legacy]
         before_rows, before_mappings = self.request_rows(legacy_ids), self.delete_mappings()
         require(len(before_rows.splitlines()) == len(before_mappings.splitlines()) == 2, "LEGACY_DELETE_LEDGER_MISSING")
+        self.assert_handoff_inventory("before_switch", "CORE_BASELINE", {"NEEDS_CORE_DISPOSITION": 2})
         self.switch_writers()
         self.exercise_relay_without_fallback(legacy)
         self.exercise_deletion_workers()
         require(self.request_rows(legacy_ids) == before_rows and self.delete_mappings() == before_mappings
                 and self.sql("SELECT count(*) FROM trading_deletion_requests;") == "4", "GO_TOUCHED_LEGACY_DELETION")
+        self.assert_handoff_inventory("after_go_completion", "GO_DELETION_SCHEMA", {"NEEDS_CORE_DISPOSITION": 2})
         require(self.history_digest() == self.history, "FLYWAY_HISTORY_CHANGED")
         writes = self.writes()
         require({row.split("|", 1)[0] for row in writes} == {GO_WRITER, GO_WORKER}
                 and writes.count(f"{GO_WRITER}|trading_deletion_requests|INSERT") == 2
                 and f"{GO_WORKER}|trading_deletion_checkpoints|INSERT" in writes, "GO_DELETE_WRITER_MISMATCH")
+        inventory_source = Path(__file__).with_name("trading_deletion_handoff_inventory.py")
+        self.evidence["harnessSources"][inventory_source.name] = hashlib.sha256(inventory_source.read_bytes()).hexdigest()
         self.evidence.update(
             selectedRoutes=8, verifiedDeletionRoutes=2, legacyPendingRequests=2,
             legacyPendingOwnership="separate disposition required before operational cutover",
