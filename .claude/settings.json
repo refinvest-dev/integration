@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "additionalDirectories": [
+      "../context",
+      "../api/refinvest",
+      "../trading-review-api/trading-review-api",
+      "../compute-api/refinvest",
+      "../web/web"
+    ],
+    "allow": [
+      "Bash(python -B scripts/check-doc-links.py *)",
+      "Bash(python -B -m unittest discover -s scripts *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)"
+    ],
+    "deny": [
+      "Read(./.env.local)",
+      "Read(./compatibility.local.yaml)"
+    ]
+  }
+}
