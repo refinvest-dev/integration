@@ -54,3 +54,11 @@ Validation, Impact, Related Links, Migration Plan, Rollback, Evidence, Review No
 호환성 변경·선행 PR·반영/복구 순서는 형식을 줄인다는 이유로 생략하지 않는다.
 E2E/성능 주장에는 실제 증적을 연결한다. 제목은 커밋 컨벤션을 따르고 대화 이력 대신 최종 변경을 설명한다.
 API/CLI로 생성·갱신하는 PR도 같은 기준을 적용한다. 이 작성 규칙이 CI에서 자동 강제된다는 뜻은 아니다.
+
+## 에이전트 도구 호환과 검증
+
+이 파일은 Codex와 Claude Code가 공유하는 단일 정본이다. Claude는 [CLAUDE.md](CLAUDE.md)의 `@AGENTS.md` import로 읽는다.
+도구 전용 설정만 `CLAUDE.md`·`.claude/`에 두고 규칙을 복제하지 않는다. 공용 절차는 `.agents/skills/`가 정본이다.
+`.ps1` script는 PowerShell로 실행하고 Python 검사는 CI와 같은 `python -B -m unittest discover -s scripts -p ...` 형식을 쓴다.
+변경 검증은 [verify-change skill](.agents/skills/verify-change/SKILL.md)을 따르며, 문서 링크·anchor는
+`python -B scripts/check-doc-links.py --changed`(전체는 인수 없이)로 검사한다.

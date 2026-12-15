@@ -2,3 +2,5 @@
 compatibility.local.yaml
 .integration-data/
 PR_BODY.md
+CLAUDE.local.md
+.claude/settings.local.json
