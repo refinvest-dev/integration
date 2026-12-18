@@ -1,0 +1,287 @@
+{
+  "result": "PASS",
+  "contractSync": "PASS",
+  "coreMode": "ordinary-main-raw-artifact-delete",
+  "scenarios": {
+    "ordinary_main_runtime_root_and_six_legacy_workers_absent": "PASS",
+    "missing_csrf_and_foreign_artifact_create_no_request": "PASS",
+    "accepted_raw_only_request_and_status_get_visible_only_to_owner": "PASS",
+    "same_key_replays_receipt_other_target_conflicts_and_new_key_binds_original_request": "PASS",
+    "member_block_preserves_403_and_creates_nothing_until_restored": "PASS",
+    "go_raw_worker_proves_compute_copy_object_and_key_absence_while_other_data_survives": "PASS",
+    "same_key_and_new_key_return_completed_original_receipt_after_object_purge": "PASS",
+    "internal_service_auth_caller_and_delegation_failures_map_to_public_502": "PASS",
+    "only_raw_artifact_delete_scope_is_mounted_and_permitted": "PASS"
+  },
+  "revisions": {
+    "context": "7b76edadf09e0459a8212a7f6fbcca4c37b5ffae",
+    "core": "af51891a5351261d889887c3d62624380ff0ee69",
+    "compute": "a1c3e52fbf5d3eb17bb3f33236f5606ff6025bc9",
+    "go": "a626c6573b3a5de9d8c16c8a3e42a9235435e9bb",
+    "integration": "5822e70ce7d810582eefa7cce383c98ce9137c23"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "compute": false,
+    "go": false,
+    "integration": false
+  },
+  "startupAttempts": [
+    {
+      "service": "core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-worker",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-service-credential-mismatch",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-restored-service-credential-mismatch",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-caller-without-artifact-delete-permission",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-restored-caller-without-artifact-delete-permission",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-delegation-verification-key-mismatch",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-restored-delegation-verification-key-mismatch",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "fixtureWriterOnly": true,
+  "operationalActivation": false,
+  "ownedSchemaRemoved": true,
+  "computeSchemaRemoved": true,
+  "ownedProcessesStopped": true,
+  "observerStopped": true,
+  "coreBootJarSha256": "4aa49fbad124bf823a8bc0f0b387d78e79c893365af1ee1c5a7edaac8a1ff290",
+  "goBinarySha256": "e90daf0ca72ea4c5764e7655e9a2a7eb4c969aa9bfaa9faeeab04c11df9be0b7",
+  "goWorkerBinarySha256": "e7ac1f9fc848cbdab835f7453621fbd83f4103ab5e108293e9a4547cce3ccc6b",
+  "harnessSources": {
+    "owner_query_e2e.py": "a838b021a392d861bb14cb85dbd1c0e46b1310409ffffc3edbcdbb25557659d3",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4",
+    "owner_query_subtree_delete_e2e.py": "e6254b89b347914a1c4447a975a621208d4e89948d2f2c8441145c5faeb3e166",
+    "owner_query_raw_artifact_delete_e2e.py": "a2b161960091e1878108a9c95590c1d79806cd33b396307e8fe6b06ce9f7200e",
+    "book_normalization_deletion_e2e.py": "ebd2a02a1ea31d4cbfbeb479e4505a109b2ab5442cc38cade1a8e7121512a2c3"
+  },
+  "environment": {
+    "platform": "local Windows 11",
+    "note": "Local Windows result. Not a Linux CI result and not an operational rollout.",
+    "date": "2026-12-17",
+    "runCommand": "scripts/test-trading-owner-query-service.ps1 -CoreMode raw-delete",
+    "checkouts": "clean detached worktrees of the recorded commits for Context, Core, Go and Compute; no user checkout was modified"
+  },
+  "mainCi": {
+    "coreMain201Merge": {
+      "repository": "refinvest-dev/core-api",
+      "run": 50059549973,
+      "workflow": "Core verification",
+      "conclusion": "success",
+      "commit": "af51891a5351261d889887c3d62624380ff0ee69"
+    },
+    "corePrevious199Merge": {
+      "run": 49997067449,
+      "conclusion": "failure",
+      "note": "earlier main run before the Raw-only PRs; recorded as observed, not investigated here"
+    },
+    "goMain237Merge": {
+      "repository": "refinvest-dev/trading-review-api",
+      "run": 49993163271,
+      "workflow": "Go verification",
+      "conclusion": "success",
+      "commit": "a626c6573b3a5de9d8c16c8a3e42a9235435e9bb"
+    }
+  },
+  "permissionFixture": {
+    "coreApiArtifactDeleteAllowed": true,
+    "otherCoreApiPermissionsGranted": false,
+    "bookDeleteAllowedExplicitlyReset": true,
+    "goCallerDeleteArtifactAllowedOnly": true,
+    "coreDeletionWorkerEnabled": false,
+    "accountAndBookProxiesSelected": false
+  },
+  "scenarioDetails": {
+    "publicAdmission": {
+      "missingCsrf": 403,
+      "foreignMemberArtifact": 404,
+      "requestsCreatedByDenied": 0,
+      "accepted": 202,
+      "acceptedCounts": {
+        "artifacts": 1,
+        "others": 0,
+        "snapshotStatus": "REQUEST_TIME_SNAPSHOT"
+      },
+      "requestedScope": "RAW_ONLY",
+      "targetType": "TRADING_SOURCE_ARTIFACT",
+      "statusGetOwner": 200,
+      "statusGetForeignMember": 404
+    },
+    "idempotency": {
+      "sameKeyReplay": "same receipt and requestedAt",
+      "sameKeyOtherArtifact": "409 IDEMPOTENCY_PAYLOAD_CONFLICT retryable=false",
+      "newKeySameTarget": "bound to original request, requests stay 1, sibling artifact stays ACTIVE"
+    },
+    "memberBlock": {
+      "originalKey": "403 MEMBER_ACCESS_DENIED",
+      "newKey": "403 MEMBER_ACCESS_DENIED",
+      "requestsAfter": 1,
+      "restored": true
+    },
+    "worker": {
+      "mode": "raw-artifact-deletion",
+      "checkpoints": [
+        "COMPUTE_RUNTIME",
+        "RAW_KEYS",
+        "RAW_OBJECTS",
+        "TEMPORARY_COPIES"
+      ],
+      "terminalState": "COMPLETED",
+      "preserved": [
+        "sibling artifact row and file",
+        "Account and Book",
+        "foreign Account and Book",
+        "ImportSession (PROCESSING_FAILED / SOURCE_ARTIFACT_DELETED)",
+        "unrelated Compute job",
+        "unrelated Go raw file"
+      ],
+      "affectedRun": "OBSOLETE; Compute job and runtime removed, tombstone and per-request receipt verified"
+    },
+    "completedReplay": {
+      "sameKey": "completed receipt with original requestedAt and completedAt",
+      "newKey": "completed original receipt",
+      "requestsAfter": 1
+    },
+    "internalFailureMapping": {
+      "service_credential_mismatch": {
+        "publicStatus": 502,
+        "code": "UPSTREAM_SERVICE_ERROR",
+        "retryable": true,
+        "cacheControl": "no-store"
+      },
+      "caller_without_artifact_delete_permission": {
+        "publicStatus": 502,
+        "code": "UPSTREAM_SERVICE_ERROR",
+        "retryable": true,
+        "cacheControl": "no-store"
+      },
+      "delegation_verification_key_mismatch": {
+        "publicStatus": 502,
+        "code": "UPSTREAM_SERVICE_ERROR",
+        "retryable": true,
+        "cacheControl": "no-store"
+      }
+    },
+    "goRouteProbeWithoutCredential": {
+      "source-artifacts": 401,
+      "accounts": 404,
+      "books": 404
+    },
+    "cacheControlByPublicStatus": {
+      "202": [
+        "no-store"
+      ],
+      "403": [
+        "no-cache, no-store, max-age=0, must-revalidate",
+        "no-store"
+      ],
+      "404": [
+        "no-store"
+      ],
+      "409": [
+        "no-store"
+      ],
+      "502": [
+        "no-store"
+      ]
+    },
+    "receiptFields": {
+      "accepted": [
+        "affectedResources",
+        "backupPurgeStatus",
+        "completedAt",
+        "computeRuntimePurgeStatus",
+        "failure",
+        "id",
+        "objectPurgeStatus",
+        "primaryPurgeStatus",
+        "requestedAt",
+        "requestedScope",
+        "retryable",
+        "revokedAt",
+        "startedAt",
+        "state",
+        "targetId",
+        "targetType",
+        "updatedAt"
+      ],
+      "completed": [
+        "affectedResources",
+        "backupPurgeDueAt",
+        "backupPurgeStatus",
+        "completedAt",
+        "computeRuntimePurgeStatus",
+        "failure",
+        "id",
+        "objectPurgeStatus",
+        "primaryPurgeStatus",
+        "requestedAt",
+        "requestedScope",
+        "retryable",
+        "revokedAt",
+        "state",
+        "targetId",
+        "targetType",
+        "updatedAt"
+      ]
+    }
+  },
+  "notVerified": [
+    "Ledger Revision preservation: the fixture has no published Ledger Revision, so only Account, Book, ImportSession, sibling artifact, Compute job and file preservation were checked.",
+    "Public Account and Book DELETE under this configuration: their proxies are intentionally not selected, so the requests would reach the Core Kotlin write path; scope isolation was checked by the Go route probe, the permission rows and the 502 mapping instead.",
+    "Forged delegation tokens with another scope or audience sent directly to Go: covered by Go tests, not exercised through this harness.",
+    "Core boot refusal when the relay is selected without owner-query runtime, TLS, snapshot or with the Core deletion Worker enabled: covered by Core tests, not exercised here.",
+    "Commit-response loss, 409 CONCURRENT_MODIFICATION, 503 DELETE_SOURCE_ARTIFACT_OUTCOME_UNKNOWN and 504 mapping: not injected.",
+    "Worker restart in the middle of a request, 24-hour deadline, lease expiry and overlap with Session, Book or Account deletion: not exercised.",
+    "Linux CI, browser UI, production data handoff, Core deletion Worker shutdown, production DDL and production configuration."
+  ],
+  "cleanup": {
+    "temporaryDetachedWorktreesRemoved": [
+      "Context 7b76eda",
+      "Core af51891",
+      "Go a626c65",
+      "Compute a1c3e52"
+    ],
+    "userCheckoutsUnchanged": true,
+    "ownedSchemasRemoved": true,
+    "computeSchemasRemoved": true,
+    "ownedProcessesStopped": true,
+    "earlierAbortedAttempts": "Earlier attempts in this session aborted before reaching the scenarios (fixture error, harness stdout redirect, a missing gradlew lookup); their schemas and run directories were removed and none contributes to this evidence."
+  }
+}
