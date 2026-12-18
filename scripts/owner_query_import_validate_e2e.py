@@ -242,7 +242,7 @@ COMMIT;""")
                  for bean in context["beans"].values()]
         expected = {"ImportValidateProxyController": int(relay), "ImportValidateProxyHeadersFilter": int(relay),
                     "LegacyTradingImportValidateController": int(not relay),
-                    "TradingNormalizationDispatchScheduler": int(compute)}
+                    **self.expected_schedulers(compute)}
         observed = {name: sum(n == name for n in names) for name in expected}
         self.evidence.setdefault("beanSelections", []).append({"relay": relay, "compute": compute, **observed})
         require(observed == expected, "CORE_BEAN_SELECTION_DRIFT")
@@ -254,6 +254,17 @@ COMMIT;""")
     def restart_go(self, name, config=None):
         self.stop(self.go_process)
         self.start_go(name, config)
+
+    def expected_schedulers(self, compute):
+        return {"TradingNormalizationDispatchScheduler": int(compute)}
+
+    def artifact_host(self):
+        """The one origin Compute may download the raw files from."""
+        return f"127.0.0.1:{self.core_port}"
+
+    def compute_server(self):
+        """Compute API origin and, when it serves TLS, its certificate and key files."""
+        return f"http://127.0.0.1:{self.compute_port}", []
 
     def start_compute(self):
         payload_key = base64.urlsafe_b64encode(secrets.token_bytes(32)).decode("ascii")
@@ -267,13 +278,15 @@ COMMIT;""")
                    REFINVEST_TRADING_REVIEW_TZDB_VERSION="integration-pinned-tzdb-v1",
                    REFINVEST_TRADING_IDENTITY_KEY=identity, REFINVEST_TRADING_MASKING_KEY=identity,
                    REFINVEST_TRADING_REVIEW_PAYLOAD_KEY=payload_key, REFINVEST_TRADING_REVIEW_ACTIVE_JOB_LIMIT="20",
-                   REFINVEST_TRADING_REVIEW_ARTIFACT_HOSTS=f"127.0.0.1:{self.core_port}",
+                   REFINVEST_TRADING_REVIEW_ARTIFACT_HOSTS=self.artifact_host(),
                    SSL_CERT_FILE=str(self.directory / "root-ca.pem"))
         api = ("import asyncio,os,sys,uvicorn\n"
                "if os.name == 'nt': asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())\n"
-               "uvicorn.run('refinvest.app.main:app',host='127.0.0.1',port=int(sys.argv[1]),loop='none')")
-        self.start("compute-api", [sys.executable, "-B", "-c", api, str(self.compute_port)], env,
-                   f"http://127.0.0.1:{self.compute_port}/health")
+               "tls = dict(zip(('ssl_certfile','ssl_keyfile'), sys.argv[2:]))\n"
+               "uvicorn.run('refinvest.app.main:app',host='127.0.0.1',port=int(sys.argv[1]),loop='none',**tls)")
+        origin, tls = self.compute_server()
+        self.start("compute-api", [sys.executable, "-B", "-c", api, str(self.compute_port), *tls], env,
+                   origin + "/health")
         worker = "from refinvest.app.trading_review_worker import trading_review_worker_main; trading_review_worker_main()"
         for attempt in range(1, 4):
             self.compute_worker, log = self.spawn(f"compute-worker-{attempt}", [sys.executable, "-B", "-c", worker], env)

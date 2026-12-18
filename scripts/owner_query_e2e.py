@@ -514,7 +514,7 @@ def main():
     parser.add_argument("--go-worker-binary", type=Path)
     parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot",
                                                "book-list", "book-list-wire", "account-create", "book-create", "book-delete", "account-delete", "raw-delete",
-                                               "import-validate", "import-create",
+                                               "import-validate", "normalization-worker", "import-create",
                                                "import-session-get", "import-session-list", "account-book-cutover", "account-book-delete-cutover",
                                                "raw-recovery-cutover", "import-artifact-upload", "import-artifact-upload-faults",
                                                "import-artifact-commit-unknown"), default="main")
@@ -552,6 +552,9 @@ def main():
         elif args.core_mode == "import-session-get":
             from owner_query_import_session_get_e2e import ImportSessionGetAcceptance
             run = ImportSessionGetAcceptance(args)
+        elif args.core_mode == "normalization-worker":
+            from owner_query_normalization_worker_e2e import NormalizationWorkerAcceptance
+            run = NormalizationWorkerAcceptance(args)
         elif args.core_mode == "import-validate":
             from owner_query_import_validate_e2e import ImportValidateAcceptance
             run = ImportValidateAcceptance(args)
