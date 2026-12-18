@@ -53,9 +53,9 @@ Python이 필요하다. 사용자 checkout을 바꾸지 않으려면 검증할 c
 catalog를 준비하고 Core Main, Go Main, Compute API·Worker를 실행한다. 종료 시 자신이 만든 프로세스·schema·원본·키를
 정리한다. 실행별 로그와 `evidence.json`은 `.integration-data/owner-query-service/` 아래에 남는다.
 
-2026-12-18 현재 Core main `eb892bd`의 문서 snapshot은 Context `48ad6da`보다 뒤라서 이 검사에서 실패한다. 증적의 실행은
+실행 시점의 Core `eb892bd`는 문서 snapshot이 Context `48ad6da`보다 뒤라서 이 검사에서 실패한다. 증적의 실행은
 [core-api#202](https://github.com/refinvest-dev/core-api/pull/202)(문서·`CONTEXT_REVISION`만 변경)를 임시 worktree에서
-로컬 병합해 통과시켰다. #202가 병합되면 이 단계는 필요 없다.
+로컬 병합해 통과시켰다. #202는 이후 Core main `a07742a`로 병합됐고, 그 tree는 검증한 tree와 같다.
 
 Windows 실행 주의: 일부 셸이 설정하는 `NoDefaultCurrentDirectoryInExePath=1`은 하네스의 `cmd /c gradlew.bat`을
 찾지 못하게 한다. 해제하고 실행한다.

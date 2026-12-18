@@ -681,7 +681,7 @@
     "command": "verify-contract-sync.ps1 -IncludeWeb",
     "coreMain_eb892bd": "FAIL: Core document snapshot behind Context 48ad6da (docs/DECISIONS.md, TRADING_REVIEW_IMPORT_VALIDATE_POLICY.md differ; ..._WIRE_DRAFT.md missing); OpenAPI matched",
     "coreMain_plus_coreApi202_79eb4da": "PASS (run by the harness before the recorded scenarios; 92 documents synchronized)",
-    "prerequisite": "refinvest-dev/core-api#202 (open at the time of the run)"
+    "prerequisite": "refinvest-dev/core-api#202 (open during the run; merged afterwards as a07742ad09cf173e0f09600094c06dda337460df, whose tree 6dbaba7c327429155771b0b8c48f5cfece3af4bf equals the tested tree)"
   },
   "cleanup": {
     "temporaryDetachedWorktreesRemoved": [
