@@ -1,0 +1,424 @@
+{
+  "result": "PASS",
+  "contractSync": "PASS",
+  "coreMode": "ordinary-main-go-normalization-worker",
+  "scenarios": {
+    "without_the_go_worker_the_admitted_run_is_never_claimed_or_submitted": "PASS",
+    "go_worker_publishes_a_run_admitted_before_it_started_and_compute_is_acknowledged": "PASS",
+    "go_worker_processes_a_run_admitted_while_it_runs": "PASS",
+    "worker_removes_the_staging_rows_and_spool_files_of_published_runs": "PASS",
+    "go_worker_is_ready_after_both_runs": "PASS"
+  },
+  "revisions": {
+    "context": "0054ec2f9f9de081c0e2873016e56c3d3a35bdde",
+    "core": "1aef762e10ce4cca7865850270376688d48aafc7",
+    "go": "46b44ec47450e0b3b05f9b9594e3d90c88fed49b",
+    "integration": "f09cda27b73bc603344ed023b16772b5f3564b05",
+    "compute": "a1c3e52fbf5d3eb17bb3f33236f5606ff6025bc9",
+    "web": "a5401481807abe5431532c453439d73440941d87"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "go": false,
+    "integration": false,
+    "compute": true,
+    "web": false
+  },
+  "startupAttempts": [
+    {
+      "service": "core-scheduler-off",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "compute-api",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-worker",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "operationalActivation": false,
+  "pinCatalog": "synthetic release for the executable Compute VersionSet; not an approved release",
+  "versionSetHash": "57ba3901d9aa9cf9264ecefde6d5277d2310bcd0164760f08bcfee591971b2fd",
+  "authorityHop": "Core Main -> Go Main -> local TLS observer -> Core Main",
+  "coreBootJarSha256": "770d3cb4537a8dabf5b348f948c035eb779375a2c30acf511a0456c18cc876b3",
+  "goBinarySha256": "8a68da65c36dc8174c4c6e183a97f2ac546ff7b90f3a115a6c41ef08b5f09f79",
+  "goWorkerBinarySha256": "16afaf2a38693857ed7cc31f4e32fc67cdfaa6e6e87c49eb6629cd0eb5ad8df1",
+  "harnessSources": {
+    "owner_query_e2e.py": "2d4ec5be7e76bbe96e0e74b1cff9a0187fc915b18ce3461bb36cd61164699261",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4",
+    "owner_query_import_validate_e2e.py": "6ec991a48c73f720bd1721640b3284a917285c0bcc564416067b22e747c20612",
+    "book_normalization_deletion_e2e.py": "ebd2a02a1ea31d4cbfbeb479e4505a109b2ab5442cc38cade1a8e7121512a2c3",
+    "trading_normalization_runtime_config.py": "09791e9779098b21648867214395f2b5e54a0957e006ffdfcd51147dd65d8527",
+    "fixtures/RawFixtureKeystore.java": "a44d6c6b7cadea1ae9f3a6ffc759fd8d97363672d5e842b584bc04b2a014776d",
+    "fixtures/import-create-native.sql": "dedc336d58c8d1ccf0078acb66f4e6ed768910ff5b8cc4b7568c89fe0d2a112c",
+    "owner_query_normalization_worker_e2e.py": "7a1c6fd1a38cb0896dfadd93f9982f1824b0d47c326605a15c1bf789c146e3e3"
+  },
+  "coreNormalizationScheduler": "refinvest.trading-review.normalization.scheduler-enabled=false",
+  "goWorkerNonDefaultSettings": {
+    "INTERVAL": "500ms",
+    "POLL_INTERVAL": "500ms"
+  },
+  "beanSelections": [
+    {
+      "relay": true,
+      "compute": true,
+      "ImportValidateProxyController": 1,
+      "ImportValidateProxyHeadersFilter": 1,
+      "LegacyTradingImportValidateController": 0,
+      "TradingNormalizationDispatchScheduler": 0,
+      "ComputeDispatchScheduler": 1
+    }
+  ],
+  "beforeWorker": {
+    "watchedSeconds": 5,
+    "state": {
+      "session": "VALIDATING",
+      "sessionFailure": null,
+      "revision": false,
+      "run": "DISPATCH_PENDING",
+      "runAttempt": 1,
+      "runFailure": null,
+      "computeJob": false,
+      "dispatch": "PENDING",
+      "dispatchAttempts": 0,
+      "dispatchFailure": null,
+      "ack": null
+    },
+    "grants": {},
+    "computeJobs": []
+  },
+  "goWorkerLogProblems": [],
+  "goApiLogProblems": [],
+  "cacheControlByPublicStatus": {
+    "relay 202": [
+      "no-store"
+    ],
+    "relay 409": [
+      "no-store"
+    ]
+  },
+  "processed": {
+    "pending": {
+      "final": {
+        "session": "ACCEPTED",
+        "sessionFailure": null,
+        "revision": true,
+        "run": "PUBLISHED",
+        "runAttempt": 1,
+        "runFailure": null,
+        "computeJob": true,
+        "dispatch": "PUBLISHED",
+        "dispatchAttempts": 7,
+        "dispatchFailure": null,
+        "ack": "ACKNOWLEDGED"
+      },
+      "audit": [
+        [
+          "VALIDATION_ADMITTED",
+          null
+        ],
+        [
+          "COMPUTE_SUBMITTED",
+          null
+        ],
+        [
+          "RESULT_READY",
+          null
+        ],
+        [
+          "LEDGER_PUBLISHED",
+          null
+        ]
+      ],
+      "computeJobs": [
+        {
+          "status": "COMPLETED",
+          "attempt_count": 1
+        }
+      ],
+      "grants": {
+        "POSITION_HISTORY": {
+          "issued": 1,
+          "consumed": 1
+        },
+        "TRADE_HISTORY": {
+          "issued": 1,
+          "consumed": 1
+        }
+      },
+      "computeAcknowledgements": [
+        {
+          "disposition": "PERSISTED",
+          "acknowledged": true
+        }
+      ],
+      "tradingRecords": 13,
+      "publishedAfterMs": 6094
+    },
+    "live": {
+      "final": {
+        "session": "ACCEPTED",
+        "sessionFailure": null,
+        "revision": true,
+        "run": "PUBLISHED",
+        "runAttempt": 1,
+        "runFailure": null,
+        "computeJob": true,
+        "dispatch": "PUBLISHED",
+        "dispatchAttempts": 6,
+        "dispatchFailure": null,
+        "ack": "ACKNOWLEDGED"
+      },
+      "audit": [
+        [
+          "VALIDATION_ADMITTED",
+          null
+        ],
+        [
+          "COMPUTE_SUBMITTED",
+          null
+        ],
+        [
+          "RESULT_READY",
+          null
+        ],
+        [
+          "LEDGER_PUBLISHED",
+          null
+        ]
+      ],
+      "computeJobs": [
+        {
+          "status": "COMPLETED",
+          "attempt_count": 1
+        }
+      ],
+      "grants": {
+        "POSITION_HISTORY": {
+          "issued": 1,
+          "consumed": 1
+        },
+        "TRADE_HISTORY": {
+          "issued": 1,
+          "consumed": 1
+        }
+      },
+      "computeAcknowledgements": [
+        {
+          "disposition": "PERSISTED",
+          "acknowledged": true
+        }
+      ],
+      "tradingRecords": 13,
+      "publishedAfterMs": 6859
+    }
+  },
+  "cleanupFlags": {
+    "ownedProcessesStopped": true,
+    "ownedSchemaRemoved": true,
+    "computeSchemaRemoved": true,
+    "observerStopped": true,
+    "ownedRawStorageAndKeysRemoved": [
+      "go-raw",
+      "core-raw",
+      "go-wrapping-key",
+      "core-wrapping-key",
+      "core-own.p12",
+      "core-shared.p12",
+      "grant-secret"
+    ],
+    "termination": "owned process termination; Windows forced exit is not graceful-drain evidence"
+  },
+  "coreRevisionNote": "Core 1aef762 was the head of core-api#206 when run. #206 was merged as 449db38, whose tree is identical (8b5222406f9dd579c87fb2ec21a150f27e4ab451).",
+  "sourceDirtyNote": "compute: the user checkout had a pre-existing uncommitted change to PR_BODY.md only.",
+  "coreWithoutSwitch": {
+    "result": "PASS",
+    "scenarios": {
+      "without_the_go_worker_the_admitted_run_is_never_claimed_or_submitted": "PASS",
+      "go_worker_publishes_a_run_admitted_before_it_started_and_compute_is_acknowledged": "PASS",
+      "go_worker_processes_a_run_admitted_while_it_runs": "PASS",
+      "worker_removes_the_staging_rows_and_spool_files_of_published_runs": "PASS",
+      "go_worker_is_ready_after_both_runs": "PASS"
+    },
+    "revisions": {
+      "context": "0054ec2f9f9de081c0e2873016e56c3d3a35bdde",
+      "core": "fca34403c898edbd88862889cba342047b30a2ba",
+      "go": "46b44ec47450e0b3b05f9b9594e3d90c88fed49b",
+      "integration": "f09cda27b73bc603344ed023b16772b5f3564b05",
+      "compute": "a1c3e52fbf5d3eb17bb3f33236f5606ff6025bc9",
+      "web": "a5401481807abe5431532c453439d73440941d87"
+    },
+    "sourceDirty": {
+      "context": false,
+      "core": false,
+      "go": false,
+      "integration": false,
+      "compute": true,
+      "web": false
+    },
+    "coreNormalizationScheduler": "refinvest.compute.enabled=false (this Core has no normalization-only switch; Backtest dispatch is off too)",
+    "beanSelections": [
+      {
+        "relay": true,
+        "compute": false,
+        "ImportValidateProxyController": 1,
+        "ImportValidateProxyHeadersFilter": 1,
+        "LegacyTradingImportValidateController": 0,
+        "TradingNormalizationDispatchScheduler": 0,
+        "ComputeDispatchScheduler": 0
+      }
+    ],
+    "coreBootJarSha256": "dbfe5e07de092f7bfa55c8896b8b5c94d2a8c6a4138e48def5115b078d4801fa",
+    "processed": {
+      "pending": {
+        "final": {
+          "session": "ACCEPTED",
+          "sessionFailure": null,
+          "revision": true,
+          "run": "PUBLISHED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "PUBLISHED",
+          "dispatchAttempts": 7,
+          "dispatchFailure": null,
+          "ack": "ACKNOWLEDGED"
+        },
+        "audit": [
+          [
+            "VALIDATION_ADMITTED",
+            null
+          ],
+          [
+            "COMPUTE_SUBMITTED",
+            null
+          ],
+          [
+            "RESULT_READY",
+            null
+          ],
+          [
+            "LEDGER_PUBLISHED",
+            null
+          ]
+        ],
+        "computeJobs": [
+          {
+            "status": "COMPLETED",
+            "attempt_count": 1
+          }
+        ],
+        "grants": {
+          "POSITION_HISTORY": {
+            "issued": 1,
+            "consumed": 1
+          },
+          "TRADE_HISTORY": {
+            "issued": 1,
+            "consumed": 1
+          }
+        },
+        "computeAcknowledgements": [
+          {
+            "disposition": "PERSISTED",
+            "acknowledged": true
+          }
+        ],
+        "tradingRecords": 13,
+        "publishedAfterMs": 6016
+      },
+      "live": {
+        "final": {
+          "session": "ACCEPTED",
+          "sessionFailure": null,
+          "revision": true,
+          "run": "PUBLISHED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "PUBLISHED",
+          "dispatchAttempts": 7,
+          "dispatchFailure": null,
+          "ack": "ACKNOWLEDGED"
+        },
+        "audit": [
+          [
+            "VALIDATION_ADMITTED",
+            null
+          ],
+          [
+            "COMPUTE_SUBMITTED",
+            null
+          ],
+          [
+            "RESULT_READY",
+            null
+          ],
+          [
+            "LEDGER_PUBLISHED",
+            null
+          ]
+        ],
+        "computeJobs": [
+          {
+            "status": "COMPLETED",
+            "attempt_count": 1
+          }
+        ],
+        "grants": {
+          "POSITION_HISTORY": {
+            "issued": 1,
+            "consumed": 1
+          },
+          "TRADE_HISTORY": {
+            "issued": 1,
+            "consumed": 1
+          }
+        },
+        "computeAcknowledgements": [
+          {
+            "disposition": "PERSISTED",
+            "acknowledged": true
+          }
+        ],
+        "tradingRecords": 13,
+        "publishedAfterMs": 6875
+      }
+    }
+  },
+  "earlierFailedRuns": [
+    {
+      "result": "FAIL",
+      "failure": "pending_COMPUTE_ACK",
+      "core": "fca34403c898edbd88862889cba342047b30a2ba",
+      "cause": "The harness also required the Compute terminal payload to be purged right after the ACK. Purge belongs to the Compute cleanup process, which the harness does not run. The Run itself was ACCEPTED, PUBLISHED and ACKNOWLEDGED. The requirement was removed; no product code or row was changed."
+    }
+  ],
+  "environment": {
+    "platform": "local Windows 11, existing loopback PostgreSQL, database refinvest_integration only",
+    "date": "2026-12-19",
+    "runCommand": "python -B scripts/owner_query_e2e.py --core-mode normalization-worker with --environment-file, --output-root and the five sibling path arguments; the run without the switch also passed --skip-build --core-jar. The PowerShell launcher was only checked to accept the mode by the unit test.",
+    "checkouts": "clean detached worktrees of the recorded commits for Context, Core and Go; the Compute and Web checkouts were read as they were",
+    "note": "Local Windows result. Not a Linux CI result and not an operational rollout."
+  },
+  "notVerified": [
+    "An approved release or pin catalog: the catalog is synthetic for the executable Compute VersionSet.",
+    "Go Worker graceful drain, restart, lease expiry and retry, Compute failure and grant renewal, overlap with deletion, duplicate Workers.",
+    "Core scheduler and Go Worker enabled together, and takeover of Core Runs in progress.",
+    "Correctness of the published Ledger values; only that records exist.",
+    "Compute terminal payload purge after the ACK.",
+    "Production TLS and secret distribution, shared storage, external object storage, production DDL, Linux CI, browser UI."
+  ]
+}

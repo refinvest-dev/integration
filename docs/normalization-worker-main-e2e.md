@@ -26,6 +26,19 @@ Core에 `refinvest.trading-review.normalization.scheduler-enabled`가 있으면 
 Compute의 artifact host에는 Core가 없고 Core의 Raw 저장소에는 원본이 없다. 따라서 grant가 소비되고 Run이 발행되면
 원본은 Go API에서 내려받은 것이다.
 
+## 결과
+
+2026-12-19 로컬 Windows에서 두 Core 구성 모두 시나리오 5개가 통과했다.
+
+| Core | 정규화 scheduler를 끈 방법 | 결과 |
+| --- | --- | --- |
+| `1aef762`([core-api#206](https://github.com/refinvest-dev/core-api/pull/206), 병합 `449db38`과 같은 tree) | `scheduler-enabled=false`, Backtest scheduler 유지 | Run 2개 `ACCEPTED`·`PUBLISHED`·ACK `ACKNOWLEDGED` |
+| `fca3440`(설정 추가 전) | `refinvest.compute.enabled=false` | 위와 같음 |
+
+Go `46b44ec`, Context `0054ec2`, Compute `a1c3e52`, Web `a540148`이다. 앞선 1회는 하네스가 ACK 직후의 Compute payload
+purge까지 요구해 실패했다. purge는 띄우지 않은 Compute cleanup 프로세스의 일이라 조건을 뺐으며 제품 코드와 row는 고치지
+않았다. 상세 관찰값과 commit은 [실행 증적](../evidence/normalization-worker-main/2026-12-19-service-e2e.json)에 있다.
+
 ## 실행
 
 [Import validate 서비스 검증](import-validate-main-e2e.md#실행)과 같은 준비가 필요하다.
