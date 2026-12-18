@@ -317,7 +317,7 @@ INSERT INTO trading_books(id,account_id,owner_member_id,venue,display_name,produ
                 time.sleep(0.25)
             self.stop(process)
             text = log.read_text(encoding="utf-8", errors="replace")
-            known = os.name == "nt" and ("Bad address: listen" in text or "os_error_code\":10014" in text or "os_error_code\": 10014" in text)
+            known = os.name == "nt" and ("Bad address: listen" in text or "os_error_code\":10014" in text or "os_error_code\": 10014" in text or "WinError 10014" in text)
             self.evidence["startupAttempts"].append({"service": name, "attempt": attempt,
                 "result": "WINDOWS_LISTEN_FAILED" if known else "STARTUP_FAILED", "lastProbe": last_probe})
             require(known and attempt < 3, "SERVICE_STARTUP_FAILED")
@@ -514,7 +514,7 @@ def main():
     parser.add_argument("--go-worker-binary", type=Path)
     parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot",
                                                "book-list", "book-list-wire", "account-create", "book-create", "book-delete", "account-delete", "raw-delete",
-                                               "import-create",
+                                               "import-validate", "import-create",
                                                "import-session-get", "import-session-list", "account-book-cutover", "account-book-delete-cutover",
                                                "raw-recovery-cutover", "import-artifact-upload", "import-artifact-upload-faults",
                                                "import-artifact-commit-unknown"), default="main")
@@ -552,6 +552,9 @@ def main():
         elif args.core_mode == "import-session-get":
             from owner_query_import_session_get_e2e import ImportSessionGetAcceptance
             run = ImportSessionGetAcceptance(args)
+        elif args.core_mode == "import-validate":
+            from owner_query_import_validate_e2e import ImportValidateAcceptance
+            run = ImportValidateAcceptance(args)
         elif args.core_mode == "import-create":
             from owner_query_import_create_e2e import ImportCreateAcceptance
             run = ImportCreateAcceptance(args)
