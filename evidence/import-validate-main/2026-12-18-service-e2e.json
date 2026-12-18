@@ -1,0 +1,699 @@
+{
+  "result": "PASS",
+  "contractSync": "PASS",
+  "coreMode": "ordinary-main-import-validate",
+  "scenarios": {
+    "unselected_core_uses_only_the_kotlin_path_and_completes_with_real_compute": "PASS",
+    "csrf_foreign_and_absent_session_admit_nothing": "PASS",
+    "member_block_is_403_and_admits_nothing": "PASS",
+    "revoked_core_caller_grant_is_403_and_admits_nothing": "PASS",
+    "internal_credential_caller_and_delegation_failures_are_502_and_admit_nothing": "PASS",
+    "selected_relay_never_falls_back_to_kotlin_admission_when_go_is_down": "PASS",
+    "go_admits_one_run_attempt_dispatch_and_core_reads_the_validating_session": "PASS",
+    "same_key_replays_and_other_body_or_session_conflicts_without_writes": "PASS",
+    "new_key_binds_the_active_run_and_a_different_pin_is_422": "PASS",
+    "core_scheduler_restores_and_publishes_a_previously_go_admitted_run": "PASS",
+    "core_scheduler_processes_a_go_admission_made_while_it_runs": "PASS",
+    "separate_core_raw_storage_fails_a_go_uploaded_run_before_compute_submission": "PASS"
+  },
+  "revisions": {
+    "context": "48ad6daf1c1e767cfd702ebb13231b634e850b4d",
+    "core": "79eb4da649e1d7ae28501dd2025e8121032bd48a",
+    "go": "a626c6573b3a5de9d8c16c8a3e42a9235435e9bb",
+    "integration": "3474c997ef8da6d1cda8b3ac4ffddbbbb0d65902",
+    "compute": "a1c3e52fbf5d3eb17bb3f33236f5606ff6025bc9",
+    "web": "a5401481807abe5431532c453439d73440941d87"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "go": false,
+    "integration": false,
+    "compute": false,
+    "web": false
+  },
+  "startupAttempts": [
+    {
+      "service": "compute-api",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "core-unselected",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "core-selected-admission",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-service-credential-mismatch",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-restored-service-credential-mismatch",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-go-caller-without-validate-import-permission",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-restored-go-caller-without-validate-import-permission",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-delegation-verification-key-mismatch",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-restored-delegation-verification-key-mismatch",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-after-outage",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "core-selected-shared-storage",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "core-selected-separate-storage",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "operationalActivation": false,
+  "pinCatalog": "synthetic release for the executable Compute VersionSet; not an approved release",
+  "versionSetHash": "57ba3901d9aa9cf9264ecefde6d5277d2310bcd0164760f08bcfee591971b2fd",
+  "authorityHop": "Core Main -> Go Main -> local TLS observer -> Core Main",
+  "coreBootJarSha256": "dbfe5e07de092f7bfa55c8896b8b5c94d2a8c6a4138e48def5115b078d4801fa",
+  "goBinarySha256": "57abeff1808a157a72d8671ea6ef6aa45880acfa66049a0d465d9601d1c9812a",
+  "harnessSources": {
+    "owner_query_e2e.py": "3263c89c0fef11453153f9eee56f22a08e6789eb2ff7cfdf766501c8b1dd5b40",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4",
+    "owner_query_import_validate_e2e.py": "1b4087c41ad3351b1cbc77df1c4ecd3baceb760d3dcee2f364ff27f97acb46b0",
+    "book_normalization_deletion_e2e.py": "ebd2a02a1ea31d4cbfbeb479e4505a109b2ab5442cc38cade1a8e7121512a2c3",
+    "trading_normalization_runtime_config.py": "09791e9779098b21648867214395f2b5e54a0957e006ffdfcd51147dd65d8527",
+    "fixtures/RawFixtureKeystore.java": "c1767ca91b5b5124b15dfa4db8301a0f35d8823d40326b47dfba2e04bbc45442",
+    "fixtures/import-create-native.sql": "dedc336d58c8d1ccf0078acb66f4e6ed768910ff5b8cc4b7568c89fe0d2a112c"
+  },
+  "beanSelections": [
+    {
+      "relay": false,
+      "compute": true,
+      "ImportValidateProxyController": 0,
+      "ImportValidateProxyHeadersFilter": 0,
+      "LegacyTradingImportValidateController": 1,
+      "TradingNormalizationDispatchScheduler": 1
+    },
+    {
+      "relay": true,
+      "compute": false,
+      "ImportValidateProxyController": 1,
+      "ImportValidateProxyHeadersFilter": 1,
+      "LegacyTradingImportValidateController": 0,
+      "TradingNormalizationDispatchScheduler": 0
+    },
+    {
+      "relay": true,
+      "compute": true,
+      "ImportValidateProxyController": 1,
+      "ImportValidateProxyHeadersFilter": 1,
+      "LegacyTradingImportValidateController": 0,
+      "TradingNormalizationDispatchScheduler": 1
+    },
+    {
+      "relay": true,
+      "compute": true,
+      "ImportValidateProxyController": 1,
+      "ImportValidateProxyHeadersFilter": 1,
+      "LegacyTradingImportValidateController": 0,
+      "TradingNormalizationDispatchScheduler": 1
+    }
+  ],
+  "cleanupFlags": {
+    "ownedSchemaRemoved": true,
+    "computeSchemaRemoved": true,
+    "ownedProcessesStopped": true,
+    "observerStopped": true,
+    "ownedRawStorageAndKeysRemoved": [
+      "go-raw",
+      "core-raw",
+      "go-wrapping-key",
+      "core-wrapping-key",
+      "core-own.p12",
+      "core-shared.p12"
+    ]
+  },
+  "environment": {
+    "platform": "local Windows 11, temporary loopback PostgreSQL 17 cluster created for this run",
+    "note": "Local Windows result. Not a Linux CI result and not an operational rollout.",
+    "date": "2026-12-18",
+    "runCommand": "python -B scripts/owner_query_e2e.py --core-mode import-validate with --environment-file and the five sibling path arguments; the PowerShell launcher was only checked to accept -CoreMode import-validate",
+    "checkouts": "clean detached worktrees of the recorded commits for Context, Core, Go, Compute and Web; no user checkout was modified"
+  },
+  "coreRevisionNote": {
+    "coreMain": "eb892bd43ef35ff67949b0ef7cd5f5651f8a2610",
+    "tested": "79eb4da649e1d7ae28501dd2025e8121032bd48a",
+    "why": "local, never pushed merge of core-api#202 head 8bfdc3e30b0e3ba69abc3d5c58d20656e7be8c9b into Core main. #202 changes only Context document snapshots and CONTEXT_REVISION, no runtime source.",
+    "testedTree": "6dbaba7c327429155771b0b8c48f5cfece3af4bf"
+  },
+  "scheduler": {
+    "conclusion": "PROCESSABLE_ONLY_WHEN_CORE_RAW_STORAGE_AND_KEY_MATCH_GO_UPLOAD_STORAGE",
+    "kotlinControlSeparateCoreStorage": {
+      "conclusion": "PROCESSED",
+      "final": {
+        "session": "ACCEPTED",
+        "sessionFailure": null,
+        "revision": true,
+        "run": "PUBLISHED",
+        "runAttempt": 1,
+        "runFailure": null,
+        "computeJob": true,
+        "dispatch": "PUBLISHED",
+        "dispatchAttempts": 3,
+        "dispatchFailure": null,
+        "ack": "ACKNOWLEDGED"
+      },
+      "transitions": [
+        {
+          "afterMs": 203,
+          "session": "VALIDATING",
+          "run": "DISPATCH_PENDING",
+          "dispatch": "PENDING",
+          "ack": null
+        },
+        {
+          "afterMs": 718,
+          "session": "VALIDATING",
+          "run": "SUBMITTED",
+          "dispatch": "SUBMITTED",
+          "ack": null
+        },
+        {
+          "afterMs": 6062,
+          "session": "VALIDATING",
+          "run": "SUBMITTED",
+          "dispatch": "SUBMITTED",
+          "ack": null
+        },
+        {
+          "afterMs": 6515,
+          "session": "VALIDATING",
+          "run": "RESULT_READY",
+          "dispatch": "RESULT_READY",
+          "ack": null
+        },
+        {
+          "afterMs": 7406,
+          "session": "ACCEPTED",
+          "run": "PUBLISHED",
+          "dispatch": "PUBLISHED",
+          "ack": "ACKNOWLEDGED"
+        }
+      ],
+      "audit": [
+        "VALIDATION_ADMITTED",
+        "COMPUTE_SUBMITTED",
+        "RESULT_READY",
+        "LEDGER_PUBLISHED"
+      ],
+      "computeJobs": [
+        {
+          "status": "COMPLETED",
+          "attempt_count": 1
+        }
+      ]
+    },
+    "goRunSharedStorageAdmittedBeforeSchedulerStart": {
+      "conclusion": "PROCESSED",
+      "final": {
+        "session": "ACCEPTED",
+        "sessionFailure": null,
+        "revision": true,
+        "run": "PUBLISHED",
+        "runAttempt": 1,
+        "runFailure": null,
+        "computeJob": true,
+        "dispatch": "PUBLISHED",
+        "dispatchAttempts": 3,
+        "dispatchFailure": null,
+        "ack": "ACKNOWLEDGED"
+      },
+      "transitions": [
+        {
+          "afterMs": 266,
+          "session": "VALIDATING",
+          "run": "DISPATCH_PENDING",
+          "dispatch": "PENDING",
+          "ack": null
+        },
+        {
+          "afterMs": 688,
+          "session": "VALIDATING",
+          "run": "SUBMITTED",
+          "dispatch": "SUBMITTED",
+          "ack": null
+        },
+        {
+          "afterMs": 6063,
+          "session": "VALIDATING",
+          "run": "RESULT_READY",
+          "dispatch": "RESULT_READY",
+          "ack": null
+        },
+        {
+          "afterMs": 7453,
+          "session": "ACCEPTED",
+          "run": "PUBLISHED",
+          "dispatch": "PUBLISHED",
+          "ack": "ACKNOWLEDGED"
+        }
+      ],
+      "audit": [
+        "VALIDATION_ADMITTED",
+        "COMPUTE_SUBMITTED",
+        "RESULT_READY",
+        "LEDGER_PUBLISHED"
+      ],
+      "computeJobs": [
+        {
+          "status": "COMPLETED",
+          "attempt_count": 1
+        }
+      ]
+    },
+    "goRunSharedStorageAdmittedWhileSchedulerRuns": {
+      "conclusion": "PROCESSED",
+      "final": {
+        "session": "ACCEPTED",
+        "sessionFailure": null,
+        "revision": true,
+        "run": "PUBLISHED",
+        "runAttempt": 1,
+        "runFailure": null,
+        "computeJob": true,
+        "dispatch": "PUBLISHED",
+        "dispatchAttempts": 3,
+        "dispatchFailure": null,
+        "ack": "ACKNOWLEDGED"
+      },
+      "transitions": [
+        {
+          "afterMs": 203,
+          "session": "VALIDATING",
+          "run": "DISPATCH_PENDING",
+          "dispatch": "PENDING",
+          "ack": null
+        },
+        {
+          "afterMs": 641,
+          "session": "VALIDATING",
+          "run": "SUBMITTED",
+          "dispatch": "SUBMITTED",
+          "ack": null
+        },
+        {
+          "afterMs": 5672,
+          "session": "VALIDATING",
+          "run": "SUBMITTED",
+          "dispatch": "SUBMITTED",
+          "ack": null
+        },
+        {
+          "afterMs": 6094,
+          "session": "VALIDATING",
+          "run": "RESULT_READY",
+          "dispatch": "RESULT_READY",
+          "ack": null
+        },
+        {
+          "afterMs": 6547,
+          "session": "ACCEPTED",
+          "run": "PUBLISHED",
+          "dispatch": "PUBLISHED",
+          "ack": "ACKNOWLEDGED"
+        }
+      ],
+      "audit": [
+        "VALIDATION_ADMITTED",
+        "COMPUTE_SUBMITTED",
+        "RESULT_READY",
+        "LEDGER_PUBLISHED"
+      ],
+      "computeJobs": [
+        {
+          "status": "COMPLETED",
+          "attempt_count": 1
+        }
+      ]
+    },
+    "goRunSeparateStorage": {
+      "conclusion": "FAILED",
+      "final": {
+        "session": "PROCESSING_FAILED",
+        "sessionFailure": "SOURCE_ARTIFACT_EXPIRED",
+        "revision": false,
+        "run": "TERMINAL_FAILURE",
+        "runAttempt": 1,
+        "runFailure": "SOURCE_ARTIFACT_EXPIRED",
+        "computeJob": false,
+        "dispatch": "TERMINAL_FAILURE",
+        "dispatchAttempts": 1,
+        "dispatchFailure": "SOURCE_ARTIFACT_EXPIRED",
+        "ack": null
+      },
+      "transitions": [
+        {
+          "afterMs": 203,
+          "session": "VALIDATING",
+          "run": "DISPATCH_PENDING",
+          "dispatch": "PENDING",
+          "ack": null
+        },
+        {
+          "afterMs": 671,
+          "session": "VALIDATING",
+          "run": "DISPATCH_PENDING",
+          "dispatch": "PENDING",
+          "ack": null
+        },
+        {
+          "afterMs": 1156,
+          "session": "PROCESSING_FAILED",
+          "run": "TERMINAL_FAILURE",
+          "dispatch": "TERMINAL_FAILURE",
+          "ack": null
+        }
+      ],
+      "audit": [
+        "VALIDATION_ADMITTED",
+        "PROCESSING_FAILED:SOURCE_ARTIFACT_EXPIRED"
+      ],
+      "computeJobs": [],
+      "readGrants(issued:consumed)": "0:0"
+    },
+    "separateStorageCause": "Core SignedArtifactAccessGrantIssuer.issueReadGrant (line 39 at eb892bd) finds no object under its own raw root and raises SOURCE_ARTIFACT_EXPIRED; DispatchTradingNormalizationService treats it as a rejection before Compute submission.",
+    "sharedStorageFixture": {
+      "coreRawRoot": "Go importArtifactUploadSettings.root",
+      "coreKeyAlias": "Go keyVersion",
+      "coreKeystore": "PKCS12 entry built from Go's 32-byte keyFile (scripts/fixtures/RawFixtureKeystore.java)",
+      "rowsOrProductCodeAdjusted": false
+    }
+  },
+  "admission": {
+    "rejections": {
+      "missing_csrf": {
+        "publicStatus": 403,
+        "code": "CSRF_VALIDATION_FAILED",
+        "cacheControl": "no-store"
+      },
+      "foreign_member": {
+        "publicStatus": 404,
+        "code": "RESOURCE_NOT_FOUND",
+        "cacheControl": "no-store"
+      },
+      "absent_session": {
+        "publicStatus": 404,
+        "code": "RESOURCE_NOT_FOUND"
+      },
+      "member_blocked": {
+        "publicStatus": 403,
+        "code": "MEMBER_ACCESS_DENIED",
+        "cacheControl": "no-store"
+      },
+      "core_auth_import_validate_allowed_revoked": {
+        "publicStatus": 403,
+        "code": "MEMBER_ACCESS_DENIED",
+        "cacheControl": "no-store"
+      },
+      "service_credential_mismatch": {
+        "publicStatus": 502,
+        "code": "UPSTREAM_SERVICE_ERROR",
+        "cacheControl": "no-store"
+      },
+      "go_caller_without_validate_import_permission": {
+        "publicStatus": 502,
+        "code": "UPSTREAM_SERVICE_ERROR",
+        "cacheControl": "no-store"
+      },
+      "delegation_verification_key_mismatch": {
+        "publicStatus": 502,
+        "code": "UPSTREAM_SERVICE_ERROR",
+        "cacheControl": "no-store"
+      },
+      "go_unavailable": {
+        "publicStatus": 502,
+        "code": "UPSTREAM_SERVICE_ERROR",
+        "cacheControl": "no-store"
+      }
+    },
+    "goStoredAdmission": {
+      "run": {
+        "status": "DISPATCH_PENDING",
+        "current_attempt": 1,
+        "version": 0,
+        "deletion_generation": 0,
+        "data_policy_version": "TRADING_DATA_POLICY_V1",
+        "retry_policy_version": "TRADING_NORMALIZATION_RETRY_V1",
+        "retry_policy_json": {
+          "jitter": "FULL_JITTER",
+          "maxDelay": "PT1M",
+          "maxAttempts": 5,
+          "initialDelay": "PT2S",
+          "policyVersion": "TRADING_NORMALIZATION_RETRY_V1",
+          "maxElapsedTime": "PT30M"
+        },
+        "result_delivery_policy_json": {
+          "mode": "SINGLE_RESOURCE",
+          "policyVersion": "RESULT_DELIVERY_V1",
+          "maxAcceptedPayloadBytes": 52428800,
+          "acceptedContentEncodings": [
+            "identity"
+          ]
+        },
+        "result_schema_version": "TRADING_NORMALIZATION_RESULT_V1",
+        "result_hash_specification_version": "TRADING_NORMALIZATION_RESULT_HASH_V1",
+        "input_json": {
+          "venue": "BINANCE",
+          "artifacts": [
+            {
+              "role": "TRADE_HISTORY",
+              "sha256": "a032b12fe449065e332d6f435f6e352bafbcc86bb6c251c9bd072f08a20de8b4",
+              "dialect": "AUTO",
+              "mediaType": "text/csv",
+              "artifactId": 392222577885597696,
+              "contentLength": 568
+            },
+            {
+              "role": "POSITION_HISTORY",
+              "sha256": "1e30176a401c13d805c63c27c6b595f3c085d52234b2bd2d5402d0610ceac714",
+              "dialect": "AUTO",
+              "mediaType": "text/csv",
+              "artifactId": 392222578502160384,
+              "contentLength": 227
+            }
+          ],
+          "positionMode": "ONE_WAY",
+          "productFamily": "LINEAR_PERPETUAL",
+          "reviewTimezone": "UTC",
+          "sourceTimezone": "Asia/Seoul",
+          "settlementAsset": "USDT"
+        },
+        "input_identity_json": {
+          "tradingBookId": "402",
+          "reviewTimezone": "UTC",
+          "sourceTimezone": "Asia/Seoul",
+          "artifactsByRole": {
+            "TRADE_HISTORY": {
+              "sha256": "a032b12fe449065e332d6f435f6e352bafbcc86bb6c251c9bd072f08a20de8b4",
+              "artifactId": "392222577885597696"
+            },
+            "POSITION_HISTORY": {
+              "sha256": "1e30176a401c13d805c63c27c6b595f3c085d52234b2bd2d5402d0610ceac714",
+              "artifactId": "392222578502160384"
+            }
+          },
+          "declaredProduct": {
+            "venue": "BINANCE",
+            "productFamily": "LINEAR_PERPETUAL",
+            "settlementAsset": "USDT"
+          },
+          "targetVersionSet": {
+            "normalizer": {
+              "adapterVersion": "BINANCE_USDS_CSV_ADAPTER_V1",
+              "versionSetHash": "34db84893d583ffe9f2f7865c027cff59345f4f902a541d64eb6e3da96c43164",
+              "normalizerVersion": "BINANCE_USDS_TRADING_NORMALIZER_V1",
+              "implementationDigest": "sha256:7bf0a1e5e954c98e437f072c650beca8d48b56464d13a05cf4c6039c041d6e88",
+              "canonicalSchemaVersion": "CANONICAL_TRADING_RECORD_V1",
+              "sourceDialectVersionsByArtifactRole": {
+                "TRADE_HISTORY": "BINANCE_USDS_TRADE_HISTORY_V1",
+                "POSITION_HISTORY": "BINANCE_USDS_POSITION_HISTORY_V1"
+              }
+            },
+            "reconstruction": {
+              "versionSetHash": "ffa38c546d74d47f1899c72bc437bfe676f03bcd85d61ef3ba19403771908c8b",
+              "implementationDigest": "sha256:7bf0a1e5e954c98e437f072c650beca8d48b56464d13a05cf4c6039c041d6e88",
+              "evidenceSchemaVersion": "TRADING_REVIEW_EVIDENCE_V1",
+              "reconciliationVersion": "BINANCE_USDS_LINEAR_PERPETUAL_ONE_WAY_V1",
+              "reviewUnitSchemaVersion": "FUTURES_POSITION_EPISODE_V1",
+              "reconstructionPolicyVersion": "BINANCE_USDS_LINEAR_PERPETUAL_ONE_WAY_V1",
+              "instrumentTermsVersionByInstrument": {
+                "BINANCE:USDS_FUTURES:RV3F38_SYNTH_A": "INTEGRATION_SYNTHETIC_TERMS_V1"
+              }
+            },
+            "versionSetHash": "57ba3901d9aa9cf9264ecefde6d5277d2310bcd0164760f08bcfee591971b2fd"
+          },
+          "declaredPositionMode": "ONE_WAY",
+          "sourceImportSessionIds": [
+            "392222576669249536"
+          ],
+          "hashSpecificationVersion": "TRADING_INPUT_SET_HASH_V1"
+        }
+      },
+      "dispatch": {
+        "status": "PENDING",
+        "attempt_count": 0,
+        "create_started_at": null
+      },
+      "attempts": 1,
+      "session": {
+        "status": "VALIDATING",
+        "versionIncrement": 1
+      },
+      "audit": [
+        "VALIDATION_ADMITTED"
+      ]
+    },
+    "representationVsKotlin": {
+      "input_json": {
+        "sameTopLevelKeys": true
+      },
+      "input_identity_json": {
+        "sameTopLevelKeys": true
+      },
+      "target_version_set_json": {
+        "sameTopLevelKeys": true,
+        "sameValue": true
+      },
+      "instrument_terms_json": {
+        "sameTopLevelKeys": true,
+        "sameValue": true
+      },
+      "retry_policy_json": {
+        "sameTopLevelKeys": true,
+        "sameValue": true
+      },
+      "result_delivery_policy_json": {
+        "sameTopLevelKeys": true,
+        "sameValue": true
+      }
+    },
+    "cacheControlByPublicStatus": {
+      "kotlin 202": [
+        "no-cache, no-store, max-age=0, must-revalidate"
+      ],
+      "relay 202": [
+        "no-store"
+      ],
+      "relay 403": [
+        "no-store"
+      ],
+      "relay 404": [
+        "no-store"
+      ],
+      "relay 409": [
+        "no-store"
+      ],
+      "relay 422": [
+        "no-store"
+      ],
+      "relay 502": [
+        "no-store"
+      ]
+    }
+  },
+  "mainCi": {
+    "coreMain204Merge": {
+      "repository": "refinvest-dev/core-api",
+      "workflow": "Core verification",
+      "run": 50239411754,
+      "conclusion": "success"
+    },
+    "goMain237Merge": {
+      "repository": "refinvest-dev/trading-review-api",
+      "workflow": "Go verification",
+      "run": 49993163271,
+      "conclusion": "success"
+    },
+    "integrationMainScheduledContractSync": {
+      "repository": "refinvest-dev/integration",
+      "run": 50232358229,
+      "conclusion": "failure",
+      "commit": "db189e74135185308f594e2bf087f3fc0cdc2849",
+      "cause": "Core document snapshot lags Context 48ad6da (docs/DECISIONS.md and the validate documents)"
+    }
+  },
+  "earlierFailedRuns": [
+    {
+      "failure": "CONTRACT_SYNC_FAILED",
+      "cause": "Core main document snapshot behind Context 48ad6da; OpenAPI matched",
+      "resolution": "local merge of core-api#202 in the temporary Core worktree"
+    },
+    {
+      "failure": "VALIDATE_CACHE_POLICY",
+      "cause": "harness required no-store on the unselected Kotlin 202 as well",
+      "resolution": "require it only for the relay; long-path cleanup of the Core raw workspace fixed too"
+    },
+    {
+      "failure": "SERVICE_STARTUP_FAILED",
+      "cause": "intermittent Windows WinError 10014 while Compute API started",
+      "resolution": "harness retries it like the existing Windows listen failures"
+    }
+  ],
+  "notVerified": [
+    "An approved release or pin catalog: the catalog is synthetic for the executable Compute VersionSet. The Go repository sample scripts/testdata/import-pin-supply names adapter and normalizer versions Compute does not support (compared by file content, not executed).",
+    "Shared raw storage holding both Core-written and Go-written objects, Core deletion or retention of Go-written objects, and key rotation.",
+    "Re-upload or re-validation of a Session that failed as expired under separate storage.",
+    "Go Worker running alongside the Core Worker, scheduler stop or restart, retry and lease expiry, overlap with deletion.",
+    "Commit-response loss, 409 CONCURRENT_MODIFICATION, 503 and 504 injection.",
+    "Linux CI, browser UI, external object storage, production data handoff, production DDL and configuration."
+  ],
+  "contractSyncBeforePr": {
+    "command": "verify-contract-sync.ps1 -IncludeWeb",
+    "coreMain_eb892bd": "FAIL: Core document snapshot behind Context 48ad6da (docs/DECISIONS.md, TRADING_REVIEW_IMPORT_VALIDATE_POLICY.md differ; ..._WIRE_DRAFT.md missing); OpenAPI matched",
+    "coreMain_plus_coreApi202_79eb4da": "PASS (run by the harness before the recorded scenarios; 92 documents synchronized)",
+    "prerequisite": "refinvest-dev/core-api#202 (open at the time of the run)"
+  },
+  "cleanup": {
+    "temporaryDetachedWorktreesRemoved": [
+      "Context 48ad6da",
+      "Core eb892bd / 79eb4da",
+      "Go a626c65",
+      "Compute a1c3e52",
+      "Web a540148"
+    ],
+    "temporaryPostgresClusterStoppedAndDeleted": true,
+    "ownedProcessesStopped": true,
+    "userCheckoutsUnchanged": true,
+    "leftInPlace": "ignored run logs under .integration-data/owner-query-service in the harness worktree; the never pushed local merge commit 79eb4da stays unreferenced in the Core object store until git gc."
+  }
+}
