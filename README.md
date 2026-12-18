@@ -677,6 +677,9 @@ Go Raw-only Worker 완료, Core 상태 조회와 재시도·Member 차단·내�
 [Import validate 서비스 검증](docs/import-validate-main-e2e.md)은 `-CoreMode import-validate`로 Core 중계와 Go Main 접수, 거절·replay, Go가 만든 Run의
 Core scheduler·실제 Compute 처리를 확인한다. Core Raw 저장소를 Go 업로드 저장소와 같게 구성해야 처리되며, 분리하면 `SOURCE_ARTIFACT_EXPIRED`로 끝난다.
 
+[Go Normalization Worker 서비스 검증](docs/normalization-worker-main-e2e.md)은 `-CoreMode normalization-worker`로 Core 정규화 scheduler를 끈 채
+Go가 접수한 Run이 Go API의 원본 다운로드와 실제 Compute를 거쳐 Go Worker의 발행·ACK까지 가는지 확인한다.
+
 [키·양방향 자격 fleet 검증](docs/owner-query-fleet-e2e.md)은 `-CoreMode fleet`로 일반 Core/Go 각2개와 서로 다른 trust snapshot의 순차 교체를 검증한다.
 
 [실제 Main transport 검증](docs/owner-query-transport-e2e.md)은 `-CoreMode transport`로 본문 deadline/상한·소켓 취소·slot 반환·정상/강제 drain을 확인한다.
