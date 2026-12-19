@@ -513,7 +513,7 @@ def main():
     parser.add_argument("--go-binary", type=Path)
     parser.add_argument("--go-worker-binary", type=Path)
     parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot",
-                                               "book-list", "book-list-wire", "account-create", "book-create", "book-delete", "account-delete", "raw-delete",
+                                               "book-list", "book-list-wire", "account-create", "book-create", "book-delete", "account-delete", "raw-delete", "import-session-delete",
                                                "import-validate", "normalization-worker", "import-create",
                                                "import-session-get", "import-session-list", "account-book-cutover", "account-book-delete-cutover",
                                                "raw-recovery-cutover", "import-artifact-upload", "import-artifact-upload-faults",
@@ -561,6 +561,9 @@ def main():
         elif args.core_mode == "import-create":
             from owner_query_import_create_e2e import ImportCreateAcceptance
             run = ImportCreateAcceptance(args)
+        elif args.core_mode == "import-session-delete":
+            from owner_query_import_session_delete_e2e import ImportSessionDeletionAcceptance
+            run = ImportSessionDeletionAcceptance(args)
         elif args.core_mode == "raw-delete":
             from owner_query_raw_artifact_delete_e2e import RawArtifactDeletionAcceptance
             run = RawArtifactDeletionAcceptance(args)
