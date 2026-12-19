@@ -1,0 +1,249 @@
+{
+  "result": "PASS",
+  "contractSync": "PASS",
+  "coreMode": "ordinary-main-import-session-delete",
+  "scenarios": {
+    "ordinary_main_runtime_root_and_six_legacy_workers_absent": "PASS",
+    "csrf_foreign_member_invalid_id_and_key_create_no_request": "PASS",
+    "permission_off_member_block_and_go_failures_create_nothing_without_kotlin_fallback": "PASS",
+    "running_session_admitted_by_go_fenced_and_status_get_visible_only_to_owner": "PASS",
+    "same_key_and_legacy_id_spellings_replay_new_key_binds_and_other_target_conflicts": "PASS",
+    "replay_requires_current_permission_and_member_access": "PASS",
+    "published_session_admitted_with_legacy_id_and_replayed_with_canonical_id": "PASS",
+    "import_session_worker_completes_both_requests_read_through_core": "PASS",
+    "compute_absence_and_raw_files_removed_only_for_deleted_sessions": "PASS",
+    "primary_data_removed_under_core_foreign_keys_and_other_session_ledger_preserved": "PASS",
+    "completed_requests_replay_original_receipt_only_under_current_permission": "PASS",
+    "only_import_session_delete_route_is_mounted": "PASS"
+  },
+  "revisions": {
+    "context": "020f6d609050cb08eba2939c10f35c8b2db9955d",
+    "core": "e057afea99a37448a82610f9d7cebd7f5f25695e",
+    "compute": "a1c3e52fbf5d3eb17bb3f33236f5606ff6025bc9",
+    "go": "a4abb49de7003e7f4f543be311976ab2cc5223df",
+    "integration": "2c6a75cb35441887b171ea8fa434e0e5d87ad9d2"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "compute": true,
+    "go": false,
+    "integration": true
+  },
+  "startupAttempts": [
+    {
+      "service": "core",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-caller-without-session-delete",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-restored-caller",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-other-service-credential",
+      "attempt": 1,
+      "result": "WINDOWS_LISTEN_FAILED",
+      "lastProbe": "ConnectTimeout"
+    },
+    {
+      "service": "go-other-service-credential",
+      "attempt": 2,
+      "result": "READY"
+    },
+    {
+      "service": "go-restored-credential",
+      "attempt": 1,
+      "result": "WINDOWS_LISTEN_FAILED",
+      "lastProbe": "ConnectTimeout"
+    },
+    {
+      "service": "go-restored-credential",
+      "attempt": 2,
+      "result": "WINDOWS_LISTEN_FAILED",
+      "lastProbe": "ConnectTimeout"
+    },
+    {
+      "service": "go-restored-credential",
+      "attempt": 3,
+      "result": "READY"
+    },
+    {
+      "service": "go-restarted",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-worker",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "fixtureWriterOnly": true,
+  "operationalActivation": false,
+  "ownedSchemaRemoved": true,
+  "computeSchemaRemoved": true,
+  "ownedProcessesStopped": true,
+  "observerStopped": true,
+  "coreBootJarSha256": "23ed1c4350a146066f704c69d5e594e2cb7575a65e5f6e39ca38f39850f11661",
+  "goBinarySha256": "e638a687b214753c77384d8caba43f6d71130deecfe46f47f271acdcda7df5f3",
+  "goWorkerBinarySha256": "78a990acb1b507ea029ba71096b9c8140d0cecc0e0969165a4459d7e425b1f68",
+  "harnessSources": {
+    "owner_query_e2e.py": "87b70effb16f0762a26acc3635195f5da25e8c32851a33cdb8623ff986e6374d",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4",
+    "owner_query_subtree_delete_e2e.py": "e6254b89b347914a1c4447a975a621208d4e89948d2f2c8441145c5faeb3e166",
+    "owner_query_import_session_delete_e2e.py": "bc8bf8dd0b004c425f0fe89ed6e9ea4bcffeb1c1060c639324bdba1f7410f402",
+    "book_normalization_deletion_e2e.py": "ebd2a02a1ea31d4cbfbeb479e4505a109b2ab5442cc38cade1a8e7121512a2c3"
+  },
+  "sessionDeletionMigrations": [
+    "tradingrecord/0004_account_deletion_worksets.sql",
+    "tradingrecord/0005_account_book_dependency_proofs.sql",
+    "tradingrecord/0006_account_internal_book_primary.sql",
+    "tradingrecord/0007_account_deletion_retained_book_scope.sql",
+    "tradingrecord/0008_raw_artifact_deletion_details.sql",
+    "tradingrecord/0009_raw_deletion_normalization_inventory.sql",
+    "tradingrecord/0010_import_session_deletion.sql",
+    "analysis/0001_account_deletion_inventory.sql",
+    "analysis/0002_session_deletion_inventory.sql"
+  ],
+  "permissionFixture": {
+    "coreApiImportSessionDeleteAllowed": true,
+    "otherCoreApiPermissionsGranted": false,
+    "goCallerDeleteImportSessionAllowedOnly": true,
+    "coreDeletionWorkerEnabled": false
+  },
+  "deniedBeforeAdmission": {
+    "coreAuthorityGrantOff": "403 MEMBER_ACCESS_DENIED",
+    "memberBlocked": "403 MEMBER_ACCESS_DENIED",
+    "goCallerPermissionOff": "502 UPSTREAM_SERVICE_ERROR",
+    "serviceCredentialMismatch": "502 UPSTREAM_SERVICE_ERROR",
+    "goStopped": "502 UPSTREAM_SERVICE_ERROR"
+  },
+  "goRouteProbeWithoutCredential": {
+    "import-sessions": 401,
+    "source-artifacts": 404,
+    "accounts": 404,
+    "books": 404
+  },
+  "cacheControlByPublicStatus": {
+    "202": [
+      "no-store"
+    ],
+    "400": [
+      "no-store"
+    ],
+    "403": [
+      "no-cache, no-store, max-age=0, must-revalidate",
+      "no-store"
+    ],
+    "404": [
+      "no-store"
+    ],
+    "409": [
+      "no-store"
+    ],
+    "502": [
+      "no-store"
+    ]
+  },
+  "acceptedReceiptFields": [
+    "affectedResources",
+    "backupPurgeDueAt",
+    "backupPurgeStatus",
+    "completedAt",
+    "computeRuntimePurgeStatus",
+    "failure",
+    "id",
+    "objectPurgeStatus",
+    "primaryPurgeStatus",
+    "requestedAt",
+    "requestedScope",
+    "retryable",
+    "revokedAt",
+    "startedAt",
+    "state",
+    "targetId",
+    "targetType",
+    "updatedAt"
+  ],
+  "completedReceiptFields": [
+    "affectedResources",
+    "backupPurgeDueAt",
+    "backupPurgeStatus",
+    "completedAt",
+    "computeRuntimePurgeStatus",
+    "failure",
+    "id",
+    "objectPurgeStatus",
+    "primaryPurgeStatus",
+    "requestedAt",
+    "requestedScope",
+    "retryable",
+    "revokedAt",
+    "state",
+    "targetId",
+    "targetType",
+    "updatedAt"
+  ],
+  "terminalTimestamps": {
+    "9007199254741097": {
+      "goReplayCompletedAt": "2026-12-19T17:26:07.007062Z",
+      "coreStatusCompletedAt": "2026-12-19T17:26:07.007062Z",
+      "goAcceptedRequestedAt": "2026-12-19T17:25:58.618652Z",
+      "goReplayRequestedAt": "2026-12-19T17:25:58.618652Z"
+    },
+    "9007199254741201": {
+      "goReplayCompletedAt": "2026-12-19T17:26:09.508924Z",
+      "coreStatusCompletedAt": "2026-12-19T17:26:09.508924Z",
+      "goAcceptedRequestedAt": "2026-12-19T17:26:02.325595Z",
+      "goReplayRequestedAt": "2026-12-19T17:26:02.325595Z"
+    }
+  },
+  "termination": "owned process termination; Windows forced exit is not graceful-drain evidence",
+  "environment": {
+    "os": "Windows 11",
+    "database": "loopback PostgreSQL refinvest_integration, per-run schemas",
+    "command": "owner_query_e2e.py --core-mode import-session-delete --context-path <detached worktree at 020f6d6> --skip-build",
+    "coreBootJar": "built from e057afe by the first run of the same day and reused (same SHA-256)"
+  },
+  "sourceState": {
+    "coreBranch": "feature/trading-deletion-import-session-relay, not merged into Core main at verification time",
+    "computeDirty": "PR_BODY.md only",
+    "integrationDirty": "this scenario was uncommitted on top of 2c6a75c"
+  },
+  "earlierRuns": [
+    {
+      "result": "FAIL",
+      "failure": "UndefinedFunction",
+      "scenariosPassed": 8,
+      "cause": "harness compared the Compute TEXT column deletion_request_id with an integer"
+    },
+    {
+      "result": "FAIL",
+      "failure": "SESSION_TERMINAL_REPLAY_CHANGED_RECEIPT",
+      "scenariosPassed": 10,
+      "cause": "harness compared Go and Core timestamp strings. The values of that run were not recorded; the cause is taken from both serializers and a reproduction (Go '.00706Z', java.time.Instant '.007060Z' for one instant)"
+    }
+  ],
+  "notVerified": [
+    "browser UI and OAuth login",
+    "unselected Core relay (Kotlin admission) and Core boot refusal rules",
+    "lost commit response, CONCURRENT_MODIFICATION, DELETE_IMPORT_SESSION_OUTCOME_UNKNOWN and 504",
+    "races with upload, validation, grant issue or publication; overlap with Raw-only, Book or Account deletion",
+    "legacy IMPORT_SUBTREE request",
+    "Worker interruption or restart, 24 hour limit, lease expiry",
+    "Linux CI, external object storage, operational DDL, settings, data handover and Core deletion Worker shutdown"
+  ]
+}
