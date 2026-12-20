@@ -47,6 +47,9 @@ BOOKS = {"kotlin": BOOK, "pending": "402", "live": "403", "separate": "404"}
 RETRY_POLICY = {"retryPolicyVersion": "TRADING_NORMALIZATION_RETRY_V1", "maxAttempts": 5, "maxElapsedSeconds": 1800,
                 "initialDelaySeconds": 2, "maxDelaySeconds": 60, "jitter": "FULL_JITTER",
                 "maxAcceptedPayloadBytes": 52428800}
+# The result pair Go records on every new Run. V2 is not selected here.
+RESULT_VERSION_PIN = {"resultSchemaVersion": "TRADING_NORMALIZATION_RESULT_V1",
+                      "resultHashSpecificationVersion": "TRADING_NORMALIZATION_RESULT_HASH_V1"}
 TERMINAL_SESSION = ("ACCEPTED", "REJECTED", "PROCESSING_FAILED")
 
 
@@ -183,7 +186,8 @@ COMMIT;""")
                               importArtifactUploadSettings={"root": str(self.go_raw), "storageId": storage_id,
                                                             "keyFile": str(go_key), "keyVersion": KEY_VERSION,
                                                             "candidateTTL": "2m"},
-                              importValidateSettings={**catalog["builds"], **RETRY_POLICY})
+                              importValidateSettings={**catalog["builds"], **RETRY_POLICY,
+                                                      "resultVersionPin": RESULT_VERSION_PIN})
         self.go_config["callers"][0].update(readAllowed=False, createImportAllowed=True, uploadArtifactAllowed=True,
                                             validateImportAllowed=True)
         private_write(self.directory / "go-runtime.json", self.go_config)
