@@ -55,7 +55,8 @@ catalog를 준비하고 Core Main, Go Main, Compute API·Worker를 실행한다.
 
 하네스는 Go `importValidateSettings`에 `resultVersionPin`(V1/V1)을 넣는다. V2를 선택한 것이 아니다. Go는 이 항목이 필수인
 build에서 항목이 없으면, 항목을 모르는 build에서 항목이 있으면 시작하지 않는다. 따라서 `$go`는 `resultVersionPin`을
-요구하는 build여야 하며, 아래 증적을 남긴 commit은 그보다 앞선 build다. `-CoreMode normalization-worker`도 같은 설정을 쓴다.
+요구하는 build여야 하며, 아래 증적을 남긴 commit은 그보다 앞선 build다. `-CoreMode normalization-worker`도 기본은 같은 설정이며
+[`-ResultVersion V2`](normalization-worker-main-e2e.md#실행)로만 V2를 선택한다.
 
 실행 시점의 Core `eb892bd`는 문서 snapshot이 Context `48ad6da`보다 뒤라서 이 검사에서 실패한다. 증적의 실행은
 [core-api#202](https://github.com/refinvest-dev/core-api/pull/202)(문서·`CONTEXT_REVISION`만 변경)를 임시 worktree에서

@@ -47,9 +47,12 @@ BOOKS = {"kotlin": BOOK, "pending": "402", "live": "403", "separate": "404"}
 RETRY_POLICY = {"retryPolicyVersion": "TRADING_NORMALIZATION_RETRY_V1", "maxAttempts": 5, "maxElapsedSeconds": 1800,
                 "initialDelaySeconds": 2, "maxDelaySeconds": 60, "jitter": "FULL_JITTER",
                 "maxAcceptedPayloadBytes": 52428800}
-# The result pair Go records on every new Run. V2 is not selected here.
-RESULT_VERSION_PIN = {"resultSchemaVersion": "TRADING_NORMALIZATION_RESULT_V1",
-                      "resultHashSpecificationVersion": "TRADING_NORMALIZATION_RESULT_HASH_V1"}
+# The result pairs Go can record on a new Run. A mode that does not set result_version stays on V1.
+RESULT_VERSION_PINS = {
+    "V1": {"resultSchemaVersion": "TRADING_NORMALIZATION_RESULT_V1",
+           "resultHashSpecificationVersion": "TRADING_NORMALIZATION_RESULT_HASH_V1"},
+    "V2": {"resultSchemaVersion": "TRADING_NORMALIZATION_RESULT_V2",
+           "resultHashSpecificationVersion": "TRADING_NORMALIZATION_RESULT_HASH_V2"}}
 TERMINAL_SESSION = ("ACCEPTED", "REJECTED", "PROCESSING_FAILED")
 
 
@@ -100,6 +103,7 @@ class ImportValidateAcceptance(MainServiceAcceptance):
     contract_sync_timeout_seconds = 1500
     source_repositories = (*MainServiceAcceptance.source_repositories, "compute", "web")
     compute_schema = None
+    result_version = "V1"
     database_url = BookNormalizationAcceptance.database_url
     compute_connect = BookNormalizationAcceptance.compute_connect
     initialize_compute = BookNormalizationAcceptance.initialize_compute
@@ -187,7 +191,7 @@ COMMIT;""")
                                                             "keyFile": str(go_key), "keyVersion": KEY_VERSION,
                                                             "candidateTTL": "2m"},
                               importValidateSettings={**catalog["builds"], **RETRY_POLICY,
-                                                      "resultVersionPin": RESULT_VERSION_PIN})
+                                                      "resultVersionPin": RESULT_VERSION_PINS[self.result_version]})
         self.go_config["callers"][0].update(readAllowed=False, createImportAllowed=True, uploadArtifactAllowed=True,
                                             validateImportAllowed=True)
         private_write(self.directory / "go-runtime.json", self.go_config)

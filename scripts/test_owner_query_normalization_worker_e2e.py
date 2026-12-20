@@ -2,6 +2,7 @@
 import importlib.util
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
 import types
@@ -56,6 +57,41 @@ class NormalizationWorkerModeTest(unittest.TestCase):
         self.assertEqual("key", env["REFINVEST_INTERNAL_API_KEY"])
         for leaked in ("TRADING_REVIEW_API_MODE", "TRADING_REVIEW_IMPORT_PIN_DIRECTORY", "PGPASSWORD", "REFINVEST_OTHER"):
             self.assertNotIn(leaked, env)
+
+    def test_result_version_is_an_explicit_choice_of_this_mode_only(self):
+        launcher = read("test-trading-owner-query-service.ps1")
+        self.assertIn("[ValidateSet('V1', 'V2')][string]$ResultVersion = 'V1'", launcher)
+        self.assertIn("'--result-version', $ResultVersion", launcher)
+        self.assertIn('parser.add_argument("--result-version", choices=("V1", "V2"), default="V1")',
+                      read("owner_query_e2e.py"))
+        rejected = subprocess.run([sys.executable, "-B", str(SCRIPTS / "owner_query_e2e.py"), "--core-mode",
+                                   "import-validate", "--result-version", "V2"],
+                                  capture_output=True, text=True, timeout=60)
+        self.assertEqual(2, rejected.returncode)
+        self.assertIn("only supported by --core-mode normalization-worker", rejected.stderr)
+
+    def test_published_rows_must_match_the_selected_pair(self):
+        module = scenario_module()
+
+        def published(version, **changes):
+            pair = module.result_pair(version)
+            rows = 2 if version == "V2" else 0
+            return {"run": pair, "dispatches": [pair], "revision": pair, "declaredReviewUnits": 2, "reviewUnits": 2,
+                    "supplementRows": rows, "reviewUnitsWithoutSupplement": 2 - rows,
+                    "supplementSections": int(version == "V2"), **changes}
+
+        self.assertTrue(module.published_as(published("V1"), "V1"))
+        self.assertTrue(module.published_as(published("V2"), "V2"))
+        self.assertFalse(module.published_as(published("V1"), "V2"))
+        self.assertFalse(module.published_as(published("V2"), "V1"))
+        for version, changes in (
+                ("V2", {"supplementRows": 1, "reviewUnitsWithoutSupplement": 1}),
+                ("V2", {"revision": module.result_pair("V1")}),
+                ("V2", {"dispatches": [module.result_pair("V1")]}),
+                ("V2", {"declaredReviewUnits": 3}),
+                ("V2", {"reviewUnits": 0, "declaredReviewUnits": 0, "supplementRows": 0}),
+                ("V1", {"supplementRows": 2, "reviewUnitsWithoutSupplement": 0})):
+            self.assertFalse(module.published_as(published(version, **changes), version), (version, changes))
 
     def test_scenario_never_writes_rows(self):
         source = read("owner_query_normalization_worker_e2e.py")

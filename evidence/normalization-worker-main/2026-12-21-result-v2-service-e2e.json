@@ -1,0 +1,644 @@
+{
+  "result": "PASS",
+  "scenarios": {
+    "without_the_go_worker_the_admitted_run_is_never_claimed_or_submitted": "PASS",
+    "go_worker_publishes_a_run_admitted_before_it_started_and_compute_is_acknowledged": "PASS",
+    "go_worker_processes_a_run_admitted_while_it_runs": "PASS",
+    "v2_publishes_one_supplement_row_per_review_unit": "PASS",
+    "worker_removes_the_staging_rows_and_spool_files_of_published_runs": "PASS",
+    "go_worker_is_ready_after_both_runs": "PASS"
+  },
+  "startupAttempts": [
+    {
+      "service": "core-scheduler-off",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "compute-api",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-worker",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "contractSync": "PASS",
+  "coreMode": "ordinary-main-go-normalization-worker",
+  "authorityHop": "Core Main -> Go Main -> local TLS observer -> Core Main",
+  "operationalActivation": false,
+  "pinCatalog": "synthetic release for the executable Compute VersionSet; not an approved release",
+  "versionSetHash": "57ba3901d9aa9cf9264ecefde6d5277d2310bcd0164760f08bcfee591971b2fd",
+  "coreNormalizationScheduler": "refinvest.trading-review.normalization.scheduler-enabled=false",
+  "goWorkerNonDefaultSettings": {
+    "INTERVAL": "500ms",
+    "POLL_INTERVAL": "500ms"
+  },
+  "resultVersionPin": {
+    "resultSchemaVersion": "TRADING_NORMALIZATION_RESULT_V2",
+    "resultHashSpecificationVersion": "TRADING_NORMALIZATION_RESULT_HASH_V2"
+  },
+  "goBinarySha256": "918b2366f22dfe4ef50bbb0d3c816f3b2bd346f9dd86f05c8c79bbae9815cf0e",
+  "revisions": {
+    "context": "020f6d609050cb08eba2939c10f35c8b2db9955d",
+    "core": "5e1fa9c9d5788b53ef683c09e30206bdff3209cd",
+    "go": "9f638a8228d2a1b2d95d60001d049c33ef903175",
+    "integration": "cf7c39c731e10dcdd4f6e506088111085594b696",
+    "compute": "a1c3e52fbf5d3eb17bb3f33236f5606ff6025bc9",
+    "web": "272fe8db14b99ea44cacd670ee226fba42f79330"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "go": false,
+    "integration": false,
+    "compute": false,
+    "web": false
+  },
+  "coreBootJarSha256": "db526e97400db5a1dd2b4797e401d866e1307c469aed341c54e95d9b66aef542",
+  "harnessSources": {
+    "owner_query_e2e.py": "1ef24de5959279cd364c1469c840f865f25d5adcbe0efbd320c1ae18e2450083",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4",
+    "owner_query_import_validate_e2e.py": "4ced21813a9b491c3b70415ac7c40f9cfb1ec0927c35ee818b40e345baca24be",
+    "book_normalization_deletion_e2e.py": "ebd2a02a1ea31d4cbfbeb479e4505a109b2ab5442cc38cade1a8e7121512a2c3",
+    "trading_normalization_runtime_config.py": "09791e9779098b21648867214395f2b5e54a0957e006ffdfcd51147dd65d8527",
+    "fixtures/RawFixtureKeystore.java": "a44d6c6b7cadea1ae9f3a6ffc759fd8d97363672d5e842b584bc04b2a014776d",
+    "fixtures/import-create-native.sql": "dedc336d58c8d1ccf0078acb66f4e6ed768910ff5b8cc4b7568c89fe0d2a112c",
+    "owner_query_normalization_worker_e2e.py": "c7b4a2f13f41abe99b52e3d6c262c09f5bb9e85a9f372ebaba70d1e766dc405e"
+  },
+  "goWorkerBinarySha256": "ec3ad3a4de4712880f8460dc5096302c51caf53b30e793927974caae49e05228",
+  "goWorkerDatabaseRole": {
+    "superuser": true,
+    "bypassRowSecurity": true,
+    "ownsSupplementTable": true
+  },
+  "beanSelections": [
+    {
+      "relay": true,
+      "compute": true,
+      "ImportValidateProxyController": 1,
+      "ImportValidateProxyHeadersFilter": 1,
+      "LegacyTradingImportValidateController": 0,
+      "TradingNormalizationDispatchScheduler": 0,
+      "ComputeDispatchScheduler": 1
+    }
+  ],
+  "beforeWorker": {
+    "watchedSeconds": 5,
+    "state": {
+      "session": "VALIDATING",
+      "sessionFailure": null,
+      "revision": false,
+      "run": "DISPATCH_PENDING",
+      "runAttempt": 1,
+      "runFailure": null,
+      "computeJob": false,
+      "dispatch": "PENDING",
+      "dispatchAttempts": 0,
+      "dispatchFailure": null,
+      "ack": null
+    },
+    "grants": {},
+    "computeJobs": []
+  },
+  "processed": {
+    "pending": {
+      "final": {
+        "session": "ACCEPTED",
+        "sessionFailure": null,
+        "revision": true,
+        "run": "PUBLISHED",
+        "runAttempt": 1,
+        "runFailure": null,
+        "computeJob": true,
+        "dispatch": "PUBLISHED",
+        "dispatchAttempts": 3,
+        "dispatchFailure": null,
+        "ack": "ACKNOWLEDGED"
+      },
+      "audit": [
+        [
+          "VALIDATION_ADMITTED",
+          null
+        ],
+        [
+          "COMPUTE_SUBMITTED",
+          null
+        ],
+        [
+          "RESULT_READY",
+          null
+        ],
+        [
+          "LEDGER_PUBLISHED",
+          null
+        ]
+      ],
+      "computeJobs": [
+        {
+          "status": "COMPLETED",
+          "attempt_count": 1
+        }
+      ],
+      "grants": {
+        "POSITION_HISTORY": {
+          "issued": 1,
+          "consumed": 1
+        },
+        "TRADE_HISTORY": {
+          "issued": 1,
+          "consumed": 1
+        }
+      },
+      "computeAcknowledgements": [
+        {
+          "disposition": "PERSISTED",
+          "acknowledged": true
+        }
+      ],
+      "tradingRecords": 13,
+      "computeResultPairs": [
+        [
+          "TRADING_NORMALIZATION_RESULT_V2",
+          "TRADING_NORMALIZATION_RESULT_HASH_V2"
+        ]
+      ],
+      "publishedResult": {
+        "run": [
+          "TRADING_NORMALIZATION_RESULT_V2",
+          "TRADING_NORMALIZATION_RESULT_HASH_V2"
+        ],
+        "dispatches": [
+          [
+            "TRADING_NORMALIZATION_RESULT_V2",
+            "TRADING_NORMALIZATION_RESULT_HASH_V2"
+          ]
+        ],
+        "revision": [
+          "TRADING_NORMALIZATION_RESULT_V2",
+          "TRADING_NORMALIZATION_RESULT_HASH_V2"
+        ],
+        "declaredReviewUnits": 1,
+        "reviewUnits": 1,
+        "supplementRows": 1,
+        "reviewUnitsWithoutSupplement": 0,
+        "supplementSections": 1
+      },
+      "publishedAfterMs": 2672
+    },
+    "live": {
+      "final": {
+        "session": "ACCEPTED",
+        "sessionFailure": null,
+        "revision": true,
+        "run": "PUBLISHED",
+        "runAttempt": 1,
+        "runFailure": null,
+        "computeJob": true,
+        "dispatch": "PUBLISHED",
+        "dispatchAttempts": 4,
+        "dispatchFailure": null,
+        "ack": "ACKNOWLEDGED"
+      },
+      "audit": [
+        [
+          "VALIDATION_ADMITTED",
+          null
+        ],
+        [
+          "COMPUTE_SUBMITTED",
+          null
+        ],
+        [
+          "RESULT_READY",
+          null
+        ],
+        [
+          "LEDGER_PUBLISHED",
+          null
+        ]
+      ],
+      "computeJobs": [
+        {
+          "status": "COMPLETED",
+          "attempt_count": 1
+        }
+      ],
+      "grants": {
+        "POSITION_HISTORY": {
+          "issued": 1,
+          "consumed": 1
+        },
+        "TRADE_HISTORY": {
+          "issued": 1,
+          "consumed": 1
+        }
+      },
+      "computeAcknowledgements": [
+        {
+          "disposition": "PERSISTED",
+          "acknowledged": true
+        }
+      ],
+      "tradingRecords": 13,
+      "computeResultPairs": [
+        [
+          "TRADING_NORMALIZATION_RESULT_V2",
+          "TRADING_NORMALIZATION_RESULT_HASH_V2"
+        ]
+      ],
+      "publishedResult": {
+        "run": [
+          "TRADING_NORMALIZATION_RESULT_V2",
+          "TRADING_NORMALIZATION_RESULT_HASH_V2"
+        ],
+        "dispatches": [
+          [
+            "TRADING_NORMALIZATION_RESULT_V2",
+            "TRADING_NORMALIZATION_RESULT_HASH_V2"
+          ]
+        ],
+        "revision": [
+          "TRADING_NORMALIZATION_RESULT_V2",
+          "TRADING_NORMALIZATION_RESULT_HASH_V2"
+        ],
+        "declaredReviewUnits": 1,
+        "reviewUnits": 1,
+        "supplementRows": 1,
+        "reviewUnitsWithoutSupplement": 0,
+        "supplementSections": 1
+      },
+      "publishedAfterMs": 4578
+    }
+  },
+  "goWorkerLogProblems": [],
+  "goApiLogProblems": [],
+  "cacheControlByPublicStatus": {
+    "relay 202": [
+      "no-store"
+    ],
+    "relay 409": [
+      "no-store"
+    ]
+  },
+  "cleanupFlags": {
+    "ownedProcessesStopped": true,
+    "ownedSchemaRemoved": true,
+    "computeSchemaRemoved": true,
+    "observerStopped": true,
+    "ownedRawStorageAndKeysRemoved": [
+      "go-raw",
+      "core-raw",
+      "go-wrapping-key",
+      "core-wrapping-key",
+      "core-own.p12",
+      "core-shared.p12",
+      "grant-secret"
+    ],
+    "termination": "owned process termination; Windows forced exit is not graceful-drain evidence"
+  },
+  "v1Regression": {
+    "result": "PASS",
+    "scenarios": {
+      "without_the_go_worker_the_admitted_run_is_never_claimed_or_submitted": "PASS",
+      "go_worker_publishes_a_run_admitted_before_it_started_and_compute_is_acknowledged": "PASS",
+      "go_worker_processes_a_run_admitted_while_it_runs": "PASS",
+      "v1_publishes_no_supplement_rows": "PASS",
+      "worker_removes_the_staging_rows_and_spool_files_of_published_runs": "PASS",
+      "go_worker_is_ready_after_both_runs": "PASS"
+    },
+    "startupAttempts": [
+      {
+        "service": "core-scheduler-off",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "compute-api",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go-worker",
+        "attempt": 1,
+        "result": "READY"
+      }
+    ],
+    "contractSync": "PASS",
+    "coreMode": "ordinary-main-go-normalization-worker",
+    "authorityHop": "Core Main -> Go Main -> local TLS observer -> Core Main",
+    "operationalActivation": false,
+    "pinCatalog": "synthetic release for the executable Compute VersionSet; not an approved release",
+    "versionSetHash": "57ba3901d9aa9cf9264ecefde6d5277d2310bcd0164760f08bcfee591971b2fd",
+    "coreNormalizationScheduler": "refinvest.trading-review.normalization.scheduler-enabled=false",
+    "goWorkerNonDefaultSettings": {
+      "INTERVAL": "500ms",
+      "POLL_INTERVAL": "500ms"
+    },
+    "resultVersionPin": {
+      "resultSchemaVersion": "TRADING_NORMALIZATION_RESULT_V1",
+      "resultHashSpecificationVersion": "TRADING_NORMALIZATION_RESULT_HASH_V1"
+    },
+    "goBinarySha256": "918b2366f22dfe4ef50bbb0d3c816f3b2bd346f9dd86f05c8c79bbae9815cf0e",
+    "revisions": {
+      "context": "020f6d609050cb08eba2939c10f35c8b2db9955d",
+      "core": "5e1fa9c9d5788b53ef683c09e30206bdff3209cd",
+      "go": "9f638a8228d2a1b2d95d60001d049c33ef903175",
+      "integration": "cf7c39c731e10dcdd4f6e506088111085594b696",
+      "compute": "a1c3e52fbf5d3eb17bb3f33236f5606ff6025bc9",
+      "web": "272fe8db14b99ea44cacd670ee226fba42f79330"
+    },
+    "sourceDirty": {
+      "context": false,
+      "core": false,
+      "go": false,
+      "integration": false,
+      "compute": false,
+      "web": false
+    },
+    "coreBootJarSha256": "db526e97400db5a1dd2b4797e401d866e1307c469aed341c54e95d9b66aef542",
+    "harnessSources": {
+      "owner_query_e2e.py": "1ef24de5959279cd364c1469c840f865f25d5adcbe0efbd320c1ae18e2450083",
+      "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+      "owner_query_authority_observer.py": "069f4712b1c5f7c57bf025304cd414ad4c511fa00b141850064545bfdcc64aa4",
+      "owner_query_import_validate_e2e.py": "4ced21813a9b491c3b70415ac7c40f9cfb1ec0927c35ee818b40e345baca24be",
+      "book_normalization_deletion_e2e.py": "ebd2a02a1ea31d4cbfbeb479e4505a109b2ab5442cc38cade1a8e7121512a2c3",
+      "trading_normalization_runtime_config.py": "09791e9779098b21648867214395f2b5e54a0957e006ffdfcd51147dd65d8527",
+      "fixtures/RawFixtureKeystore.java": "a44d6c6b7cadea1ae9f3a6ffc759fd8d97363672d5e842b584bc04b2a014776d",
+      "fixtures/import-create-native.sql": "dedc336d58c8d1ccf0078acb66f4e6ed768910ff5b8cc4b7568c89fe0d2a112c",
+      "owner_query_normalization_worker_e2e.py": "c7b4a2f13f41abe99b52e3d6c262c09f5bb9e85a9f372ebaba70d1e766dc405e"
+    },
+    "goWorkerBinarySha256": "ec3ad3a4de4712880f8460dc5096302c51caf53b30e793927974caae49e05228",
+    "goWorkerDatabaseRole": {
+      "superuser": true,
+      "bypassRowSecurity": true,
+      "ownsSupplementTable": true
+    },
+    "beanSelections": [
+      {
+        "relay": true,
+        "compute": true,
+        "ImportValidateProxyController": 1,
+        "ImportValidateProxyHeadersFilter": 1,
+        "LegacyTradingImportValidateController": 0,
+        "TradingNormalizationDispatchScheduler": 0,
+        "ComputeDispatchScheduler": 1
+      }
+    ],
+    "beforeWorker": {
+      "watchedSeconds": 5,
+      "state": {
+        "session": "VALIDATING",
+        "sessionFailure": null,
+        "revision": false,
+        "run": "DISPATCH_PENDING",
+        "runAttempt": 1,
+        "runFailure": null,
+        "computeJob": false,
+        "dispatch": "PENDING",
+        "dispatchAttempts": 0,
+        "dispatchFailure": null,
+        "ack": null
+      },
+      "grants": {},
+      "computeJobs": []
+    },
+    "processed": {
+      "pending": {
+        "final": {
+          "session": "ACCEPTED",
+          "sessionFailure": null,
+          "revision": true,
+          "run": "PUBLISHED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "PUBLISHED",
+          "dispatchAttempts": 5,
+          "dispatchFailure": null,
+          "ack": "ACKNOWLEDGED"
+        },
+        "audit": [
+          [
+            "VALIDATION_ADMITTED",
+            null
+          ],
+          [
+            "COMPUTE_SUBMITTED",
+            null
+          ],
+          [
+            "RESULT_READY",
+            null
+          ],
+          [
+            "LEDGER_PUBLISHED",
+            null
+          ]
+        ],
+        "computeJobs": [
+          {
+            "status": "COMPLETED",
+            "attempt_count": 1
+          }
+        ],
+        "grants": {
+          "POSITION_HISTORY": {
+            "issued": 1,
+            "consumed": 1
+          },
+          "TRADE_HISTORY": {
+            "issued": 1,
+            "consumed": 1
+          }
+        },
+        "computeAcknowledgements": [
+          {
+            "disposition": "PERSISTED",
+            "acknowledged": true
+          }
+        ],
+        "tradingRecords": 13,
+        "computeResultPairs": [
+          [
+            "TRADING_NORMALIZATION_RESULT_V1",
+            "TRADING_NORMALIZATION_RESULT_HASH_V1"
+          ]
+        ],
+        "publishedResult": {
+          "run": [
+            "TRADING_NORMALIZATION_RESULT_V1",
+            "TRADING_NORMALIZATION_RESULT_HASH_V1"
+          ],
+          "dispatches": [
+            [
+              "TRADING_NORMALIZATION_RESULT_V1",
+              "TRADING_NORMALIZATION_RESULT_HASH_V1"
+            ]
+          ],
+          "revision": [
+            "TRADING_NORMALIZATION_RESULT_V1",
+            "TRADING_NORMALIZATION_RESULT_HASH_V1"
+          ],
+          "declaredReviewUnits": 1,
+          "reviewUnits": 1,
+          "supplementRows": 0,
+          "reviewUnitsWithoutSupplement": 1,
+          "supplementSections": 0
+        },
+        "publishedAfterMs": 5016
+      },
+      "live": {
+        "final": {
+          "session": "ACCEPTED",
+          "sessionFailure": null,
+          "revision": true,
+          "run": "PUBLISHED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "PUBLISHED",
+          "dispatchAttempts": 4,
+          "dispatchFailure": null,
+          "ack": "ACKNOWLEDGED"
+        },
+        "audit": [
+          [
+            "VALIDATION_ADMITTED",
+            null
+          ],
+          [
+            "COMPUTE_SUBMITTED",
+            null
+          ],
+          [
+            "RESULT_READY",
+            null
+          ],
+          [
+            "LEDGER_PUBLISHED",
+            null
+          ]
+        ],
+        "computeJobs": [
+          {
+            "status": "COMPLETED",
+            "attempt_count": 1
+          }
+        ],
+        "grants": {
+          "POSITION_HISTORY": {
+            "issued": 1,
+            "consumed": 1
+          },
+          "TRADE_HISTORY": {
+            "issued": 1,
+            "consumed": 1
+          }
+        },
+        "computeAcknowledgements": [
+          {
+            "disposition": "PERSISTED",
+            "acknowledged": true
+          }
+        ],
+        "tradingRecords": 13,
+        "computeResultPairs": [
+          [
+            "TRADING_NORMALIZATION_RESULT_V1",
+            "TRADING_NORMALIZATION_RESULT_HASH_V1"
+          ]
+        ],
+        "publishedResult": {
+          "run": [
+            "TRADING_NORMALIZATION_RESULT_V1",
+            "TRADING_NORMALIZATION_RESULT_HASH_V1"
+          ],
+          "dispatches": [
+            [
+              "TRADING_NORMALIZATION_RESULT_V1",
+              "TRADING_NORMALIZATION_RESULT_HASH_V1"
+            ]
+          ],
+          "revision": [
+            "TRADING_NORMALIZATION_RESULT_V1",
+            "TRADING_NORMALIZATION_RESULT_HASH_V1"
+          ],
+          "declaredReviewUnits": 1,
+          "reviewUnits": 1,
+          "supplementRows": 0,
+          "reviewUnitsWithoutSupplement": 1,
+          "supplementSections": 0
+        },
+        "publishedAfterMs": 6000
+      }
+    },
+    "goWorkerLogProblems": [],
+    "goApiLogProblems": [],
+    "cacheControlByPublicStatus": {
+      "relay 202": [
+        "no-store"
+      ],
+      "relay 409": [
+        "no-store"
+      ]
+    },
+    "cleanupFlags": {
+      "ownedProcessesStopped": true,
+      "ownedSchemaRemoved": true,
+      "computeSchemaRemoved": true,
+      "observerStopped": true,
+      "ownedRawStorageAndKeysRemoved": [
+        "go-raw",
+        "core-raw",
+        "go-wrapping-key",
+        "core-wrapping-key",
+        "core-own.p12",
+        "core-shared.p12",
+        "grant-secret"
+      ],
+      "termination": "owned process termination; Windows forced exit is not graceful-drain evidence"
+    }
+  },
+  "earlierFailedRuns": [
+    {
+      "resultVersion": "V1",
+      "result": "FAIL",
+      "failure": "PUBLIC_STATUS_503_EXPECTED_201",
+      "observed": "The first public request, a Session create right after Core and Go started, answered 503. No Session or idempotency row had been written.",
+      "cause": "Not established. The harness does not record the response body and neither the Core nor the Go log names an error. The rerun on the same commits passed. No code or row was changed for the rerun.",
+      "cleanup": "The launcher had been run with every stream redirected inside Windows PowerShell 5.1. Its first stderr line stopped the script before the harness cleanup, so evidence.json stayed RUNNING. The two owned processes were stopped and the two disposable schemas, synthetic raw files and keys were removed by hand."
+    }
+  ],
+  "databaseRoleNote": "The Go Worker logs in with the role that created the disposable schema, and that role is a superuser. These runs do not show that a restricted role can INSERT and SELECT trading_ledger_analytics_supplement.",
+  "environment": {
+    "platform": "local Windows 11, existing loopback PostgreSQL, database refinvest_integration only",
+    "date": "2026-12-21",
+    "runCommand": "scripts/test-trading-owner-query-service.ps1 -CoreMode normalization-worker -ResultVersion V2; the V1 run omitted -ResultVersion and passed -SkipBuild, reusing the Core bootJar of the V2 run.",
+    "checkouts": "clean detached clones of origin/main for Context, Core, Go, Compute and Web",
+    "note": "Local Windows result. Not a Linux CI result and not an operational rollout."
+  },
+  "notVerified": [
+    "A restricted database role for the Go Worker (see databaseRoleNote).",
+    "More than one ReviewUnit per Revision, an excluded unit, a unit without allocations and a V2 Revision with no ReviewUnit: the fixture yields exactly one ReviewUnit.",
+    "The content of the supplement rows and their section hash; only the pair, the row count and the ReviewUnit ids.",
+    "Core or analysis reading the V2 Revision that Go published.",
+    "NV2-A02 comparison of V1 keys, hashes and stored rows with those from before V2; the V1 run shows only the flow, the pair and no supplement rows.",
+    "Switching V1 to V2 with Runs in flight, a V1-only Worker beside a V2 Run, mismatched or malformed results, retries, grant renewal, deletion of a V2 Revision and payload size limits.",
+    "An approved release or pin catalog: the catalog is synthetic for the executable Compute VersionSet.",
+    "Production TLS and secret distribution, shared storage, production DDL and grants, Linux CI, browser UI."
+  ]
+}

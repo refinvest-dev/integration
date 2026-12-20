@@ -2,7 +2,7 @@
 
 Core Main only relays the public import requests. Go's API serves the single-read raw downloads and Go's Worker
 submits, polls, receives, publishes and acknowledges. The run uses a disposable schema; it is neither operational
-activation nor an ADR-097 single-writer handover.
+activation nor an ADR-097 single-writer handover. --result-version selects the result pair Go admits (V1 by default).
 """
 from __future__ import annotations
 
@@ -15,7 +15,9 @@ import subprocess
 import time
 
 from owner_query_e2e import MEMBER, free_port, private_write, require
-from owner_query_import_validate_e2e import BOOKS, KEY_VERSION, ImportValidateAcceptance, classify
+from owner_query_import_validate_e2e import (
+    BOOKS, KEY_VERSION, RESULT_VERSION_PINS, ImportValidateAcceptance, classify,
+)
 
 SCHEDULER_SWITCH_ENV = "REFINVEST_TRADING_NORMALIZATION_SCHEDULER_ENABLED"
 SCHEDULER_SWITCH = "refinvest.trading-review.normalization.scheduler-enabled"
@@ -41,8 +43,24 @@ def worker_environment(base, *, database_url, address, settings, api_key):
     return env
 
 
+def result_pair(version):
+    pin = RESULT_VERSION_PINS[version]
+    return [pin["resultSchemaVersion"], pin["resultHashSpecificationVersion"]]
+
+
+def published_as(published, version):
+    """Whether a published Session's rows carry the selected pair and only V2 has one supplement row per ReviewUnit."""
+    pair, units = result_pair(version), published["reviewUnits"]
+    rows = units if version == "V2" else 0
+    return (published["run"] == pair and published["dispatches"] == [pair] and published["revision"] == pair
+            and units > 0 and published["declaredReviewUnits"] == units
+            and published["supplementRows"] == rows and published["reviewUnitsWithoutSupplement"] == units - rows
+            and published["supplementSections"] == int(version == "V2"))
+
+
 class NormalizationWorkerAcceptance(ImportValidateAcceptance):
     def configure(self):
+        self.result_version = self.args.result_version
         super().configure()
         self.core_switch = core_scheduler_switch(self.args.core_path)
         self.grant_secret = self.raw_key("grant-secret")
@@ -69,7 +87,8 @@ class NormalizationWorkerAcceptance(ImportValidateAcceptance):
             coreMode="ordinary-main-go-normalization-worker",
             coreNormalizationScheduler=SCHEDULER_SWITCH + "=false" if self.core_switch else
             "refinvest.compute.enabled=false (this Core has no normalization-only switch; Backtest dispatch is off too)",
-            goWorkerNonDefaultSettings=WORKER_INTERVALS)
+            goWorkerNonDefaultSettings=WORKER_INTERVALS,
+            resultVersionPin=RESULT_VERSION_PINS[self.result_version])
 
     def build(self):
         super().build()
@@ -130,6 +149,39 @@ FROM (SELECT artifact_role, count(*) issued, count(consumed_at) consumed FROM tr
                 "WHERE j.core_normalization_run_id=%s", (run_id,)).fetchall()
         return [{"disposition": row[0], "acknowledged": row[1]} for row in rows]
 
+    def compute_result_pairs(self, run_id):
+        with self.compute_connect() as connection:
+            return [list(row) for row in connection.execute(
+                "SELECT result_schema_version, result_hash_specification_version "
+                "FROM trading_review_jobs WHERE core_normalization_run_id=%s", (run_id,)).fetchall()]
+
+    def published_result(self, session_id):
+        """The pair on each durable row of this Session and the ReviewUnit and supplement rows of its Revision."""
+        return json.loads(self.sql(f"""
+SELECT json_build_object(
+  'run', json_build_array(r.result_schema_version, r.result_hash_specification_version),
+  'dispatches', (SELECT json_agg(json_build_array(d.result_schema_version, d.result_hash_specification_version))
+                 FROM trading_normalization_dispatches d WHERE d.run_id=r.id),
+  'revision', json_build_array(v.result_schema_version, v.result_hash_specification_version),
+  'declaredReviewUnits', v.counts_json->'reviewUnitCount',
+  'reviewUnits', (SELECT count(*) FROM trading_ledger_review_units u WHERE u.revision_id=v.id),
+  'supplementRows', (SELECT count(*) FROM trading_ledger_analytics_supplement s WHERE s.revision_id=v.id),
+  'reviewUnitsWithoutSupplement', (SELECT count(*) FROM trading_ledger_review_units u WHERE u.revision_id=v.id
+      AND NOT EXISTS (SELECT 1 FROM trading_ledger_analytics_supplement s
+                      WHERE s.revision_id=u.revision_id AND s.review_unit_id=u.review_unit_id)),
+  'supplementSections', (SELECT count(*) FROM jsonb_array_elements(v.section_digests_json) d
+                         WHERE d->>'sectionType'='ANALYTICS_INPUT_SUPPLEMENT'))
+FROM trading_normalization_runs r JOIN trading_ledger_revisions v ON v.run_id=r.id
+WHERE r.import_session_id={session_id};"""))
+
+    def go_worker_database_role(self):
+        """The Worker logs in with the role that built the disposable schema; record how much that role can do."""
+        return json.loads(self.sql("""
+SELECT json_build_object('superuser', r.rolsuper, 'bypassRowSecurity', r.rolbypassrls,
+  'ownsSupplementTable', t.relowner=r.oid)
+FROM pg_roles r, pg_class t
+WHERE r.rolname=current_user AND t.oid='trading_ledger_analytics_supplement'::regclass;"""))
+
     def spool_files(self):
         return [p.relative_to(self.workspace).as_posix() for p in (self.workspace / "data").rglob("*") if p.is_file()]
 
@@ -168,6 +220,11 @@ FROM (SELECT artifact_role, count(*) issued, count(consumed_at) consumed FROM tr
         records = int(self.sql(f"SELECT count(*) FROM trading_records WHERE trading_book_id={BOOKS[book]};"))
         require(records > 0, label + "_NO_RECORDS")
         observation["tradingRecords"] = records
+        observation["computeResultPairs"] = self.compute_result_pairs(run_id)
+        observation["publishedResult"] = self.published_result(session_id)
+        self.checkpoint()
+        require(observation["computeResultPairs"] == [result_pair(self.result_version)], label + "_COMPUTE_RESULT_PAIR")
+        require(published_as(observation["publishedResult"], self.result_version), label + "_PUBLISHED_RESULT_PAIR")
         self.assert_published(session_id, key)
 
     def cleaned(self):
@@ -180,6 +237,7 @@ FROM (SELECT artifact_role, count(*) issued, count(consumed_at) consumed FROM tr
 
     def scenarios(self):
         self.cache_policy = {}
+        self.evidence["goWorkerDatabaseRole"] = self.go_worker_database_role()
         self.start_core("core-scheduler-off", relay=True, compute=self.core_switch, storage="separate")
         self.start_go("go")
         session_id, _ = self.new_session("pending")
@@ -195,6 +253,11 @@ FROM (SELECT artifact_role, count(*) issued, count(consumed_at) consumed FROM tr
         self.validate(live_session, "fixture.validate.live")
         self.processed("live", "live", live_session, "fixture.validate.live")
         self.mark("go_worker_processes_a_run_admitted_while_it_runs")
+        rows = int(self.sql("SELECT count(*) FROM trading_ledger_analytics_supplement;"))
+        units = sum(o["publishedResult"]["reviewUnits"] for o in self.evidence["processed"].values())
+        require(rows == (units if self.result_version == "V2" else 0), "SUPPLEMENT_TABLE_ROWS")
+        self.mark("v2_publishes_one_supplement_row_per_review_unit" if self.result_version == "V2"
+                  else "v1_publishes_no_supplement_rows")
         self.cleaned()
 
         response = self.session.get(self.worker_ready, timeout=(2, 3))
