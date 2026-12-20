@@ -512,6 +512,7 @@ def main():
     parser.add_argument("--output-root", type=Path, default=root / ".integration-data/owner-query-service")
     parser.add_argument("--go-binary", type=Path)
     parser.add_argument("--go-worker-binary", type=Path)
+    parser.add_argument("--result-version", choices=("V1", "V2"), default="V1")
     parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot",
                                                "book-list", "book-list-wire", "account-create", "book-create", "book-delete", "account-delete", "raw-delete", "import-session-delete",
                                                "import-validate", "normalization-worker", "import-create",
@@ -526,6 +527,8 @@ def main():
     parser.add_argument("--timeout-seconds", type=int, default=90)
     parser.add_argument("--skip-build", action="store_true")
     args = parser.parse_args()
+    if args.result_version != "V1" and args.core_mode != "normalization-worker":
+        parser.error("--result-version V2 is only supported by --core-mode normalization-worker")
     run = None
     try:
         if args.core_mode == "import-artifact-commit-unknown":

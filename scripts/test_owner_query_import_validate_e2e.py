@@ -50,13 +50,16 @@ class ImportValidateModeTest(unittest.TestCase):
                           "account_delete_allowed=TRUE", "book_delete_allowed=TRUE", "artifact_delete_allowed=TRUE"):
             self.assertNotIn(forbidden, source)
 
-    def test_go_admission_settings_keep_the_v1_result_pair(self):
-        self.assertEqual({"resultSchemaVersion": "TRADING_NORMALIZATION_RESULT_V1",
-                          "resultHashSpecificationVersion": "TRADING_NORMALIZATION_RESULT_HASH_V1"},
-                         scenario_module().RESULT_VERSION_PIN)
+    def test_go_admission_settings_default_to_the_v1_result_pair(self):
+        module = scenario_module()
+        self.assertEqual("V1", module.ImportValidateAcceptance.result_version)
+        for version in ("V1", "V2"):
+            self.assertEqual({"resultSchemaVersion": "TRADING_NORMALIZATION_RESULT_" + version,
+                              "resultHashSpecificationVersion": "TRADING_NORMALIZATION_RESULT_HASH_" + version},
+                             module.RESULT_VERSION_PINS[version])
         source = read("owner_query_import_validate_e2e.py")
         settings = re.search(r"importValidateSettings=\{(.*?)\}\)", source, re.S).group(1)
-        self.assertIn('"resultVersionPin": RESULT_VERSION_PIN', settings)
+        self.assertIn('"resultVersionPin": RESULT_VERSION_PINS[self.result_version]', settings)
 
     def test_scheduler_observation_only_reads(self):
         source = read("owner_query_import_validate_e2e.py")
