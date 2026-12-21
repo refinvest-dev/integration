@@ -149,6 +149,28 @@
       ]
     },
     {
+      "sourceDirectory": "openapi/drafts",
+      "files": "trading-review-analysis-run.yaml",
+      "mode": "text",
+      "targets": [
+        {
+          "repository": "coreApi",
+          "directory": "openapi/drafts"
+        }
+      ]
+    },
+    {
+      "sourceDirectory": "fixtures/trading-analysis-admission",
+      "files": "analysis-admission-keys-v1.json",
+      "mode": "bytes",
+      "targets": [
+        {
+          "repository": "integration",
+          "directory": "fixtures/trading-review/analysis-admission-v1"
+        }
+      ]
+    },
+    {
       "source": "fixtures/trading-review-member-authority-draft/authority-cases.json",
       "mode": "text",
       "targets": [
@@ -306,6 +328,8 @@
   ],
   "informationalFiles": [
     "AGENTS.md",
-    "fixtures/trading-analytics/verify-v1.mjs"
+    "fixtures/trading-analytics/verify-v1.mjs",
+    "fixtures/trading-analysis-admission/README.md",
+    "fixtures/trading-analysis-admission/verify-v1.mjs"
   ]
 }

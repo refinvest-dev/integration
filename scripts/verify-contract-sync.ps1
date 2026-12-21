@@ -161,6 +161,20 @@ if ((Test-Path -LiteralPath (Join-Path $ContextPath $ledgerDraft)) -or
     if ($LASTEXITCODE -ne 0) { throw 'Ledger read draft verification failed' }
     Write-Host 'Ledger read candidate checked; no runtime routes or scopes enabled.'
 }
+# Optional until Context introduces the Analysis admission contract. Either the
+# source or the checker requires both and the exact Core snapshot.
+$analysisRunDraft = 'openapi/drafts/trading-review-analysis-run.yaml'
+$analysisRunChecker = Join-Path $ContextPath 'scripts/verify-trading-review-analysis-run.py'
+if ((Test-Path -LiteralPath (Join-Path $ContextPath $analysisRunDraft)) -or
+    (Test-Path -LiteralPath $analysisRunChecker)) {
+    Assert-SameFile (Join-Path $ContextPath $analysisRunDraft) (Join-Path $CoreApiPath $analysisRunDraft)
+    if (-not (Test-Path -LiteralPath $analysisRunChecker -PathType Leaf)) {
+        throw 'Missing Context Analysis admission verifier'
+    }
+    & python -B $analysisRunChecker
+    if ($LASTEXITCODE -ne 0) { throw 'Analysis admission verification failed' }
+    Write-Host 'Analysis admission contract checked; no runtime routes or scopes enabled.'
+}
 Write-Host 'Trading Review draft OpenAPI snapshots are synchronized.'
 
 # Core owns document snapshots, including the result delivery policy and
@@ -198,6 +212,14 @@ foreach ($name in @('verify-trading-review-owner-query-draft.py',
     if ($LASTEXITCODE -ne 0) { throw "Trading Review draft verification failed: $name" }
 }
 Write-Host 'Trading Review draft schemas/fixtures verified; no runtime authentication or routes enabled.'
+
+# Optional until Context publishes the Analysis admission key vector. Its consumer
+# is the Go service, which is not a propagation target, so only the harness keeps it.
+$admissionVector = Join-Path $ContextPath 'fixtures/trading-analysis-admission/analysis-admission-keys-v1.json'
+if (Test-Path -LiteralPath $admissionVector) {
+    Assert-SameBytes $admissionVector (Join-Path $PSScriptRoot '..\fixtures\trading-review\analysis-admission-v1\analysis-admission-keys-v1.json')
+    Write-Host 'Analysis admission key vector synchronized with Context.'
+}
 
 $revisionArguments = @(
     '-B', (Join-Path $PSScriptRoot 'contract_sync.py'), 'verify-revisions',
