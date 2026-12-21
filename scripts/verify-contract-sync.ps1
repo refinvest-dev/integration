@@ -147,6 +147,20 @@ if ($reprocessingPresent) {
     if ($LASTEXITCODE -ne 0) { throw 'Reprocessing draft verification failed' }
     Write-Host 'Reprocessing candidates checked; no runtime routes or scopes enabled.'
 }
+# Optional until Context introduces the Ledger read candidate. Either the source
+# or the checker requires both and the exact Core snapshot.
+$ledgerDraft = 'openapi/drafts/trading-review-ledger.yaml'
+$ledgerChecker = Join-Path $ContextPath 'scripts/verify-trading-review-ledger-read.py'
+if ((Test-Path -LiteralPath (Join-Path $ContextPath $ledgerDraft)) -or
+    (Test-Path -LiteralPath $ledgerChecker)) {
+    Assert-SameFile (Join-Path $ContextPath $ledgerDraft) (Join-Path $CoreApiPath $ledgerDraft)
+    if (-not (Test-Path -LiteralPath $ledgerChecker -PathType Leaf)) {
+        throw 'Missing Context Ledger read draft verifier'
+    }
+    & python -B $ledgerChecker
+    if ($LASTEXITCODE -ne 0) { throw 'Ledger read draft verification failed' }
+    Write-Host 'Ledger read candidate checked; no runtime routes or scopes enabled.'
+}
 Write-Host 'Trading Review draft OpenAPI snapshots are synchronized.'
 
 # Core owns document snapshots, including the result delivery policy and
