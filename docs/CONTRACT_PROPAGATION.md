@@ -17,6 +17,7 @@ its files are copied into sibling checkouts. It does not define product rules.
 | Trading Review Account/Book draft (exact file, when present) | Core (`openapi/drafts/`) |
 | Trading Review Import / Analysis drafts (exact files, when present) | Core (`openapi/drafts/`) |
 | Trading Review Reprocessing public/internal drafts (exact files, when present) | Core (`openapi/drafts/`) |
+| Trading Review Ledger read draft (exact file, when present) | Core (`openapi/drafts/`) |
 | Member authority synthetic draft fixture | Core (test resources, CRLF/LF-normalized text) |
 
 `AGENTS.md`, Context verifier scripts, and the Analytics fixture verifier are
@@ -284,3 +285,10 @@ merge 전 새 source를 Unclassified로 거절할 수 있다. 이 실패를 무�
 [재처리 전파 준비](TRADING_REPROCESSING_DRAFT_PROPAGATION.md)는 public/internal 두 파일의
 정확한 분류·필수 조합과 Context 검사기 호출 경계를 설명한다. 새 Context YAML의 impact preview 전에
 integration mapping PR을 main에 반영해야 한다. 기존 삭제 계약은 해당 소유 draft에서 유지한다.
+
+## Ledger read draft rollout
+
+`trading-review-ledger.yaml`은 이름이 정확히 맞을 때 Core에 text snapshot으로 복제한다. 파일이 없는 Context
+revision에서도 mapping은 유효하므로 integration PR을 Context PR보다 먼저 main에 반영한다.
+`verify-contract-sync.ps1`은 source나 `verify-trading-review-ledger-read.py` 중 하나라도 있으면 둘 다와
+일치하는 Core snapshot을 요구하고 그 검사기를 실행한다. 계약 검증은 route·scope 활성화가 아니다.

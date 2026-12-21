@@ -178,6 +178,24 @@ class ContractSyncMapTest(unittest.TestCase):
             with self.subTest(unknown=unknown), self.assertRaisesRegex(ContractSyncError, "Unclassified"):
                 expand_map(self.manifest, before | {unknown})
 
+    def test_ledger_draft_is_an_optional_exact_core_snapshot(self):
+        source = "openapi/drafts/trading-review-ledger.yaml"
+        before = self.sources - {source}
+        original = expand_map(self.manifest, before)
+        self.assertFalse(any(r.source == source for r in original))
+        after = expand_map(self.manifest, before | {source})
+        self.assertEqual(
+            {(r.repository, r.target, r.mode) for r in after if r.source == source},
+            {("coreApi", source, "text")},
+        )
+        self.assertEqual([r for r in after if r.source != source], original)
+        self.assertNotIn(source, self.manifest["informationalFiles"])
+        for unknown in ("openapi/drafts/trading-review-ledger-extra.yaml",
+                        source + ".backup",
+                        "openapi/drafts/nested/trading-review-ledger.yaml"):
+            with self.subTest(unknown=unknown), self.assertRaisesRegex(ContractSyncError, "Unclassified"):
+                expand_map(self.manifest, before | {source, unknown})
+
     def test_core_local_document_collision_fails_closed(self):
         with self.assertRaisesRegex(ContractSyncError, "collides"):
             expand_map(self.manifest, self.sources | {"docs/README.md"})

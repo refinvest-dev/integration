@@ -24,6 +24,8 @@ REPROCESSING = (
     "openapi/drafts/trading-review-reprocessing-public.yaml",
 )
 REPROCESSING_CHECK = "scripts/verify-trading-review-reprocessing-draft.py"
+LEDGER = "openapi/drafts/trading-review-ledger.yaml"
+LEDGER_CHECK = "scripts/verify-trading-review-ledger-read.py"
 
 
 class DraftSnapshotGateTest(unittest.TestCase):
@@ -51,6 +53,8 @@ class DraftSnapshotGateTest(unittest.TestCase):
             files += [ACCOUNT_BOOK, ACCOUNT_BOOK_CHECK]
         if (CONTEXT / IMPORT).exists():
             files += [IMPORT, IMPORT_CHECK]
+        if (CONTEXT / LEDGER).exists():
+            files += [LEDGER, LEDGER_CHECK]
         for name in files:
             destination = self.context / name
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -347,6 +351,64 @@ class DraftSnapshotGateTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, output)
         self.assertIn("Context revision provenance verification failed", output)
         self.assertEqual(self.checkout_bytes(), before, "Successful checks must also leave files unchanged")
+
+    def ledger_gate_fixture(self, *, source=True, replica=True, checker=True, exit_code=23):
+        # Synthetic plumbing inputs; Context's own checker owns the product rules.
+        for root, name in ((self.context, LEDGER), (self.core, LEDGER),
+                           (self.context, LEDGER_CHECK)):
+            (root / name).unlink(missing_ok=True)
+        for root, enabled in ((self.context, source), (self.core, replica)):
+            if enabled:
+                path = root / LEDGER
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("openapi: 3.0.3\n", encoding="utf-8")
+        if checker:
+            path = self.context / LEDGER_CHECK
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(f'print("LEDGER_CHECKER_EXECUTED")\nraise SystemExit({exit_code})\n', encoding="utf-8")
+
+    def test_ledger_old_context_remains_optional(self):
+        self.ledger_gate_fixture(source=False, replica=False, checker=False)
+        result = self.run_gate()
+        output = result.stdout + result.stderr
+        self.assertIn("Trading Review draft OpenAPI snapshots are synchronized", output)
+        self.assertNotIn("Ledger read candidate checked", output)
+
+    def test_ledger_missing_snapshot_is_rejected(self):
+        self.ledger_gate_fixture(replica=False)
+        self.rejected_by("Contract replica does not exist")
+
+    def test_ledger_snapshot_drift_is_rejected(self):
+        self.ledger_gate_fixture()
+        (self.core / LEDGER).write_text("different\n", encoding="utf-8")
+        self.rejected_by("Contract is out of sync")
+
+    def test_ledger_checker_without_source_is_rejected(self):
+        self.ledger_gate_fixture(source=False)
+        self.rejected_by("Contract source does not exist")
+
+    def test_ledger_source_without_checker_is_rejected(self):
+        self.ledger_gate_fixture(checker=False)
+        self.rejected_by("Missing Context Ledger read draft verifier")
+
+    def test_ledger_checker_failure_is_propagated(self):
+        self.ledger_gate_fixture()
+        result = self.run_gate()
+        output = result.stdout + result.stderr
+        self.assertNotEqual(result.returncode, 0, output)
+        self.assertIn("LEDGER_CHECKER_EXECUTED", output)
+        self.assertIn("Ledger read draft verification failed", output)
+        self.assertNotIn("Context revision provenance verification failed", output)
+
+    def test_ledger_matching_snapshot_reaches_following_gates(self):
+        self.ledger_gate_fixture(exit_code=0)
+        # Text snapshots accept checkout newline differences.
+        (self.core / LEDGER).write_bytes(b"openapi: 3.0.3\r\n")
+        result = self.run_gate()
+        output = result.stdout + result.stderr
+        self.assertIn("LEDGER_CHECKER_EXECUTED", output)
+        self.assertIn("Ledger read candidate checked; no runtime routes or scopes enabled.", output)
+        self.assertNotIn("Ledger read draft verification failed", output)
 
 
 
