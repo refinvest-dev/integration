@@ -18,10 +18,13 @@ its files are copied into sibling checkouts. It does not define product rules.
 | Trading Review Import / Analysis drafts (exact files, when present) | Core (`openapi/drafts/`) |
 | Trading Review Reprocessing public/internal drafts (exact files, when present) | Core (`openapi/drafts/`) |
 | Trading Review Ledger read draft (exact file, when present) | Core (`openapi/drafts/`) |
+| Trading Review Analysis admission draft (exact file, when present) | Core (`openapi/drafts/`) |
+| Analysis admission key vector (exact JSON file, when present) | integration |
 | Member authority synthetic draft fixture | Core (test resources, CRLF/LF-normalized text) |
 
-`AGENTS.md`, Context verifier scripts, and the Analytics fixture verifier are
-informational: they have no copied snapshot. A new file under `openapi/`,
+`AGENTS.md`, Context verifier scripts, the Analytics fixture verifier, and the
+Analysis admission vector's README and fixture verifier are informational: they
+have no copied snapshot. A new file under `openapi/`,
 `docs/`, or `fixtures/` must be classified before propagation proceeds. A
 Context `docs/README.md` or `docs/GIT_WORKFLOW.md` would collide with a
 Core-owned document and is rejected.
@@ -292,3 +295,14 @@ integration mapping PR을 main에 반영해야 한다. 기존 삭제 계약은 �
 revision에서도 mapping은 유효하므로 integration PR을 Context PR보다 먼저 main에 반영한다.
 `verify-contract-sync.ps1`은 source나 `verify-trading-review-ledger-read.py` 중 하나라도 있으면 둘 다와
 일치하는 Core snapshot을 요구하고 그 검사기를 실행한다. 계약 검증은 route·scope 활성화가 아니다.
+
+## Analysis admission contract rollout
+
+`trading-review-analysis-run.yaml`은 Core에 text snapshot으로, `analysis-admission-keys-v1.json`은 integration의
+`fixtures/trading-review/analysis-admission-v1/`에 byte snapshot으로 복제한다. vector를 쓰는 Go
+`trading-review-api`는 전파 대상이 아니므로 필요한 사본을 Go 저장소에서 관리한다. vector의 README와
+`verify-v1.mjs`는 Context 안의 상대 경로를 읽으므로 복제하지 않는다. 파일이 없는 Context revision에서도
+mapping은 유효하므로 integration PR을 Context PR보다 먼저 main에 반영한다.
+`verify-contract-sync.ps1`은 초안이나 `verify-trading-review-analysis-run.py` 중 하나라도 있으면 둘 다와 일치하는
+Core snapshot을 요구하고 그 검사기를 실행하며, vector가 있으면 integration snapshot의 byte 일치를 요구한다.
+계약 검증은 route·scope 활성화가 아니다.

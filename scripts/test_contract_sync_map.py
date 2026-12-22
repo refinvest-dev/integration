@@ -196,6 +196,25 @@ class ContractSyncMapTest(unittest.TestCase):
             with self.subTest(unknown=unknown), self.assertRaisesRegex(ContractSyncError, "Unclassified"):
                 expand_map(self.manifest, before | {source, unknown})
 
+    def test_analysis_admission_contract_is_optional_and_exact(self):
+        draft = "openapi/drafts/trading-review-analysis-run.yaml"
+        directory = "fixtures/trading-analysis-admission/"
+        vector = directory + "analysis-admission-keys-v1.json"
+        names = {draft, vector, directory + "README.md", directory + "verify-v1.mjs"}
+        before = self.sources - names
+        original = expand_map(self.manifest, before)
+        after = expand_map(self.manifest, before | names)
+        self.assertEqual({(r.source, r.repository, r.target, r.mode) for r in after if r.source in names}, {
+            (draft, "coreApi", draft, "text"),
+            (vector, "integration",
+             "fixtures/trading-review/analysis-admission-v1/analysis-admission-keys-v1.json", "bytes"),
+        })
+        self.assertEqual([r for r in after if r.source not in names], original)
+        for unknown in ("openapi/drafts/trading-review-analysis-run-extra.yaml", draft + ".backup",
+                        directory + "analysis-admission-keys-v2.json"):
+            with self.subTest(unknown=unknown), self.assertRaisesRegex(ContractSyncError, "Unclassified"):
+                expand_map(self.manifest, before | names | {unknown})
+
     def test_core_local_document_collision_fails_closed(self):
         with self.assertRaisesRegex(ContractSyncError, "collides"):
             expand_map(self.manifest, self.sources | {"docs/README.md"})

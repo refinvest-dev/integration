@@ -26,6 +26,9 @@ REPROCESSING = (
 REPROCESSING_CHECK = "scripts/verify-trading-review-reprocessing-draft.py"
 LEDGER = "openapi/drafts/trading-review-ledger.yaml"
 LEDGER_CHECK = "scripts/verify-trading-review-ledger-read.py"
+ANALYSIS_RUN = "openapi/drafts/trading-review-analysis-run.yaml"
+ANALYSIS_RUN_CHECK = "scripts/verify-trading-review-analysis-run.py"
+ADMISSION_VECTOR = "fixtures/trading-analysis-admission/analysis-admission-keys-v1.json"
 
 
 class DraftSnapshotGateTest(unittest.TestCase):
@@ -409,6 +412,70 @@ class DraftSnapshotGateTest(unittest.TestCase):
         self.assertIn("LEDGER_CHECKER_EXECUTED", output)
         self.assertIn("Ledger read candidate checked; no runtime routes or scopes enabled.", output)
         self.assertNotIn("Ledger read draft verification failed", output)
+
+    def analysis_run_gate_fixture(self, *, source=True, replica=True, checker=True, exit_code=23):
+        # Synthetic plumbing inputs; Context's own checker owns the product rules.
+        for root, enabled in ((self.context, source), (self.core, replica)):
+            if enabled:
+                path = root / ANALYSIS_RUN
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("openapi: 3.0.3\n", encoding="utf-8")
+        if checker:
+            path = self.context / ANALYSIS_RUN_CHECK
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(f'print("ADMISSION_CHECKER_EXECUTED")\nraise SystemExit({exit_code})\n', encoding="utf-8")
+
+    def test_analysis_admission_old_context_remains_optional(self):
+        result = self.run_gate()
+        output = result.stdout + result.stderr
+        self.assertIn("Trading Review draft OpenAPI snapshots are synchronized", output)
+        self.assertNotIn("Analysis admission", output)
+
+    def test_analysis_admission_missing_snapshot_is_rejected(self):
+        self.analysis_run_gate_fixture(replica=False)
+        self.rejected_by("Contract replica does not exist")
+
+    def test_analysis_admission_snapshot_drift_is_rejected(self):
+        self.analysis_run_gate_fixture()
+        (self.core / ANALYSIS_RUN).write_text("different\n", encoding="utf-8")
+        self.rejected_by("Contract is out of sync")
+
+    def test_analysis_admission_checker_without_source_is_rejected(self):
+        self.analysis_run_gate_fixture(source=False)
+        self.rejected_by("Contract source does not exist")
+
+    def test_analysis_admission_source_without_checker_is_rejected(self):
+        self.analysis_run_gate_fixture(checker=False)
+        self.rejected_by("Missing Context Analysis admission verifier")
+
+    def test_analysis_admission_checker_failure_is_propagated(self):
+        self.analysis_run_gate_fixture()
+        result = self.run_gate()
+        output = result.stdout + result.stderr
+        self.assertNotEqual(result.returncode, 0, output)
+        self.assertIn("ADMISSION_CHECKER_EXECUTED", output)
+        self.assertIn("Analysis admission verification failed", output)
+        self.assertNotIn("Context revision provenance verification failed", output)
+
+    def test_analysis_admission_matching_snapshot_reaches_following_gates(self):
+        self.analysis_run_gate_fixture(exit_code=0)
+        result = self.run_gate()
+        output = result.stdout + result.stderr
+        self.assertIn("ADMISSION_CHECKER_EXECUTED", output)
+        self.assertIn("Analysis admission contract checked; no runtime routes or scopes enabled.", output)
+        self.assertNotIn("Analysis admission verification failed", output)
+
+    def test_analysis_admission_vector_requires_matching_harness_snapshot(self):
+        path = self.context / ADMISSION_VECTOR
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('{"synthetic": "never published"}\n', encoding="utf-8")
+        result = self.run_gate()
+        output = result.stdout + result.stderr
+        self.assertNotEqual(result.returncode, 0, output)
+        # Absent before the first propagation, different from these bytes afterwards.
+        self.assertRegex(output, "Contract replica does not exist|Contract is out of sync|fixture is out of sync")
+        self.assertIn("analysis-admission-keys-v1.json", output)
+        self.assertNotIn("Analysis admission key vector synchronized", output)
 
 
 
