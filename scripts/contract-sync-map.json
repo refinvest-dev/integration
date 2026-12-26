@@ -261,6 +261,36 @@
       ]
     },
     {
+      "sourceDirectory": "fixtures/trading-analytics",
+      "files": "result-integrity-v2.json",
+      "mode": "bytes",
+      "targets": [
+        {
+          "repository": "computeApi",
+          "directory": "tests/fixtures/trading_review/analytics_protocol/v2"
+        },
+        {
+          "repository": "integration",
+          "directory": "fixtures/trading-review/analytics-protocol-v2"
+        }
+      ]
+    },
+    {
+      "sourceDirectory": "fixtures/trading-analytics",
+      "files": "result-integrity-v2.schema.json",
+      "mode": "bytes",
+      "targets": [
+        {
+          "repository": "computeApi",
+          "directory": "tests/fixtures/trading_review/analytics_protocol/v2"
+        },
+        {
+          "repository": "integration",
+          "directory": "fixtures/trading-review/analytics-protocol-v2"
+        }
+      ]
+    },
+    {
       "sourceDirectory": "fixtures/trading-import-pins",
       "files": "README.md",
       "mode": "bytes",
@@ -329,6 +359,7 @@
   "informationalFiles": [
     "AGENTS.md",
     "fixtures/trading-analytics/verify-v1.mjs",
+    "fixtures/trading-analytics/verify-v2.mjs",
     "fixtures/trading-analysis-admission/README.md",
     "fixtures/trading-analysis-admission/verify-v1.mjs"
   ]

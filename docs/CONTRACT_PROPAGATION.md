@@ -12,7 +12,8 @@ its files are copied into sibling checkouts. It does not define product rules.
 | `AI_AGENT.md`, `docs/*.md` | Core |
 | Normalization V1 fixtures | Core, Compute |
 | Normalization V2 result vector | Core, Compute, integration |
-| Analytics protocol fixtures | Core, Compute, integration |
+| Analytics protocol V1 fixtures | Core, Compute, integration |
+| Analytics result V2 vector and its schema (exact files, when present) | Compute, integration |
 | Trading Review owner-query / Member authority draft OpenAPI | Core (`openapi/drafts/`) |
 | Trading Review Account/Book draft (exact file, when present) | Core (`openapi/drafts/`) |
 | Trading Review Import / Analysis drafts (exact files, when present) | Core (`openapi/drafts/`) |
@@ -22,7 +23,7 @@ its files are copied into sibling checkouts. It does not define product rules.
 | Analysis admission key vector (exact JSON file, when present) | integration |
 | Member authority synthetic draft fixture | Core (test resources, CRLF/LF-normalized text) |
 
-`AGENTS.md`, Context verifier scripts, the Analytics fixture verifier, and the
+`AGENTS.md`, Context verifier scripts, the Analytics fixture verifiers, and the
 Analysis admission vector's README and fixture verifier are informational: they
 have no copied snapshot. A new file under `openapi/`,
 `docs/`, or `fixtures/` must be classified before propagation proceeds. A
@@ -306,3 +307,11 @@ mapping은 유효하므로 integration PR을 Context PR보다 먼저 main에 반
 `verify-contract-sync.ps1`은 초안이나 `verify-trading-review-analysis-run.py` 중 하나라도 있으면 둘 다와 일치하는
 Core snapshot을 요구하고 그 검사기를 실행하며, vector가 있으면 integration snapshot의 byte 일치를 요구한다.
 계약 검증은 route·scope 활성화가 아니다.
+
+## Analytics result V2 vector rollout
+
+`result-integrity-v2.json`과 `result-integrity-v2.schema.json`은 Compute의 `tests/fixtures/trading_review/analytics_protocol/v2/`와
+integration의 `fixtures/trading-review/analytics-protocol-v2/`에 byte snapshot으로 복제한다. 분석 결과를 검증하는 쪽은 Go라서
+Core에는 복제하지 않는다. Go `trading-review-api`는 전파 대상이 아니므로 필요한 사본을 Go 저장소에서 관리한다. `verify-v2.mjs`는
+복제하지 않는다. V1 fixture의 전파는 바꾸지 않는다. 파일이 없는 Context revision에서도 mapping은 유효하므로 integration PR을
+Context PR보다 먼저 main에 반영한다.
