@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "TRADING_ANALYSIS_ADMISSION_KEY_VECTOR_V1",
+  "analyticsVersionSet": {
+    "value": {
+      "metricDefinitionVersionsByMetricId": {
+        "ENTRY_WITHIN_WINDOW_AFTER_LOSS": "1",
+        "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS": "1",
+        "WIN_LOSS_HOLDING_DURATION_DIFFERENCE": "1"
+      },
+      "findingRuleSetVersion": "TRADING_FINDING_RULES_DISABLED_V1",
+      "analysisConfigVersion": "ANALYSIS_CONFIG_V1",
+      "evidenceSchemaVersion": "TRADING_EVIDENCE_V1",
+      "implementationDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "versionSetHash": "77d20915f6440914bc08e38b86649ca3e3eef9cb197c1f1086fe8d10d714672d"
+    },
+    "canonicalJson": "{\"analysisConfigVersion\":\"ANALYSIS_CONFIG_V1\",\"evidenceSchemaVersion\":\"TRADING_EVIDENCE_V1\",\"findingRuleSetVersion\":\"TRADING_FINDING_RULES_DISABLED_V1\",\"implementationDigest\":\"sha256:1111111111111111111111111111111111111111111111111111111111111111\",\"metricDefinitionVersionsByMetricId\":{\"ENTRY_WITHIN_WINDOW_AFTER_LOSS\":\"1\",\"INITIAL_EXPOSURE_CHANGE_AFTER_LOSS\":\"1\",\"WIN_LOSS_HOLDING_DURATION_DIFFERENCE\":\"1\"}}",
+    "expectedVersionSetHash": "77d20915f6440914bc08e38b86649ca3e3eef9cb197c1f1086fe8d10d714672d"
+  },
+  "analysisLogicalKeys": [
+    {
+      "caseId": "fixture-revision",
+      "projection": {
+        "ownerScope": "1",
+        "ledgerRevisionId": "ledger-v1",
+        "analyticsVersionSetHash": "77d20915f6440914bc08e38b86649ca3e3eef9cb197c1f1086fe8d10d714672d",
+        "analysisConfigHash": "cb99a38fd6d1506e6b6d1fc91fafee0b40b13ec946219eac8abeee06ea1ce1af"
+      },
+      "canonicalJson": "{\"analysisConfigHash\":\"cb99a38fd6d1506e6b6d1fc91fafee0b40b13ec946219eac8abeee06ea1ce1af\",\"analyticsVersionSetHash\":\"77d20915f6440914bc08e38b86649ca3e3eef9cb197c1f1086fe8d10d714672d\",\"ledgerRevisionId\":\"ledger-v1\",\"ownerScope\":\"1\"}",
+      "expectedSha256": "825072dac0357615964c02d4e2c9a78ba7c059b5643afe2b46e1d3ed1959eebf"
+    },
+    {
+      "caseId": "max-int64-owner-uuid-revision",
+      "projection": {
+        "ownerScope": "9223372036854775807",
+        "ledgerRevisionId": "00000000-0000-4000-8000-000000000001",
+        "analyticsVersionSetHash": "77d20915f6440914bc08e38b86649ca3e3eef9cb197c1f1086fe8d10d714672d",
+        "analysisConfigHash": "cb99a38fd6d1506e6b6d1fc91fafee0b40b13ec946219eac8abeee06ea1ce1af"
+      },
+      "canonicalJson": "{\"analysisConfigHash\":\"cb99a38fd6d1506e6b6d1fc91fafee0b40b13ec946219eac8abeee06ea1ce1af\",\"analyticsVersionSetHash\":\"77d20915f6440914bc08e38b86649ca3e3eef9cb197c1f1086fe8d10d714672d\",\"ledgerRevisionId\":\"00000000-0000-4000-8000-000000000001\",\"ownerScope\":\"9223372036854775807\"}",
+      "expectedSha256": "e9ef4295400ad83bdfaf6053ba28c26ef7a68f6b79a2562eb7ad6f0e71aafb99"
+    }
+  ]
+}
