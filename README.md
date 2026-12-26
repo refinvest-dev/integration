@@ -685,6 +685,9 @@ Core scheduler·실제 Compute 처리를 확인한다. Core Raw 저장소를 Go 
 Go가 접수한 Run이 Go API의 원본 다운로드와 실제 Compute를 거쳐 Go Worker의 발행·ACK까지 가는지 확인한다.
 기본 결과 쌍은 V1이며 `-ResultVersion V2`로 결과 V2와 분석 보충 입력의 발행까지 확인한다.
 
+[분석 서비스 검증](docs/analysis-main-e2e.md)은 `-CoreMode analysis`로 거래 업로드부터 정규화 결과 V2, Core 분석 중계 8개, Go 분석 Worker, 실제 Compute 계산,
+결과 조회까지 확인한다. 지표·거래·pair를 손으로 계산한 값과 비교하며, 현재 통과 여부와 막힌 원인은 문서에 적었다.
+
 [키·양방향 자격 fleet 검증](docs/owner-query-fleet-e2e.md)은 `-CoreMode fleet`로 일반 Core/Go 각2개와 서로 다른 trust snapshot의 순차 교체를 검증한다.
 
 [실제 Main transport 검증](docs/owner-query-transport-e2e.md)은 `-CoreMode transport`로 본문 deadline/상한·소켓 취소·slot 반환·정상/강제 drain을 확인한다.

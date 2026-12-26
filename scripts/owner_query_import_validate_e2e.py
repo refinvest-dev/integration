@@ -288,6 +288,8 @@ COMMIT;""")
                    REFINVEST_TRADING_REVIEW_PAYLOAD_KEY=payload_key, REFINVEST_TRADING_REVIEW_ACTIVE_JOB_LIMIT="20",
                    REFINVEST_TRADING_REVIEW_ARTIFACT_HOSTS=self.artifact_host(),
                    SSL_CERT_FILE=str(self.directory / "root-ca.pem"))
+        env.update(self.extra_compute_environment())
+        self.compute_env = env
         api = ("import asyncio,os,sys,uvicorn\n"
                "if os.name == 'nt': asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())\n"
                "tls = dict(zip(('ssl_certfile','ssl_keyfile'), sys.argv[2:]))\n"
@@ -295,12 +297,20 @@ COMMIT;""")
         origin, tls = self.compute_server()
         self.start("compute-api", [sys.executable, "-B", "-c", api, str(self.compute_port), *tls], env,
                    origin + "/health")
-        worker = "from refinvest.app.trading_review_worker import trading_review_worker_main; trading_review_worker_main()"
+        self.compute_worker = self.start_compute_worker(
+            "compute-worker",
+            "from refinvest.app.trading_review_worker import trading_review_worker_main; trading_review_worker_main()")
+
+    def extra_compute_environment(self):
+        """What a mode adds or replaces for both Compute processes."""
+        return {}
+
+    def start_compute_worker(self, name, code):
         for attempt in range(1, 4):
-            self.compute_worker, log = self.spawn(f"compute-worker-{attempt}", [sys.executable, "-B", "-c", worker], env)
+            worker, log = self.spawn(f"{name}-{attempt}", [sys.executable, "-B", "-c", code], self.compute_env)
             time.sleep(3)
-            if self.compute_worker.poll() is None:
-                return
+            if worker.poll() is None:
+                return worker
             # The same intermittent Windows loopback socket failure that start() retries for the servers.
             require(os.name == "nt" and "WinError 10014" in log.read_text(encoding="utf-8", errors="replace"),
                     "COMPUTE_WORKER_EXITED")
@@ -333,13 +343,16 @@ COMMIT;""")
                     "PUBLIC_ERROR_ENVELOPE_" + str(body.get("code")))
         return response
 
+    def import_files(self):
+        fixtures = self.args.integration_path / "fixtures/trading-review/binance-usds-v1-raw-v3" / FIXTURE_NAME
+        return {role: (fixtures / filename).read_bytes() for role, filename in ROLES.items()}
+
     def new_session(self, name):
         session = self.public("POST", f"/trading-books/{BOOKS[name]}/imports", 201, key="fixture.create." + name,
                               json=SESSION_BODY).json()
-        fixtures = self.args.integration_path / "fixtures/trading-review/binance-usds-v1-raw-v3" / FIXTURE_NAME
         artifacts = {}
-        for role, filename in ROLES.items():
-            content = (fixtures / filename).read_bytes()
+        for role, content in self.import_files().items():
+            filename = ROLES[role]
             metadata = json.dumps({"filename": filename, "role": role, "contentType": "text/csv",
                                    "byteSize": len(content), "sha256": hashlib.sha256(content).hexdigest(),
                                    "dialectCandidate": "AUTO"})
