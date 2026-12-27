@@ -1,0 +1,3243 @@
+{
+  "specificationVersion": "TRADING_ANALYTICS_RESULT_HASH_V2",
+  "resultSchemaVersion": "TRADING_ANALYTICS_RESULT_SCHEMA_V2",
+  "referenceCatalog": {
+    "reviewUnitIds": [
+      "baseline-1",
+      "baseline-2",
+      "baseline-3",
+      "censored-1",
+      "entry-1",
+      "entry-2",
+      "entry-3",
+      "entry-4",
+      "late-1",
+      "loss-1",
+      "loss-2"
+    ],
+    "allocations": [
+      {
+        "allocationId": "allocation-baseline-1-close",
+        "reviewUnitId": "baseline-1",
+        "recordId": "record-baseline-1-close"
+      },
+      {
+        "allocationId": "allocation-baseline-1-open",
+        "reviewUnitId": "baseline-1",
+        "recordId": "record-baseline-1-open"
+      },
+      {
+        "allocationId": "allocation-baseline-2-close",
+        "reviewUnitId": "baseline-2",
+        "recordId": "record-baseline-2-close"
+      },
+      {
+        "allocationId": "allocation-baseline-2-open",
+        "reviewUnitId": "baseline-2",
+        "recordId": "record-baseline-2-open"
+      },
+      {
+        "allocationId": "allocation-baseline-3-close",
+        "reviewUnitId": "baseline-3",
+        "recordId": "record-baseline-3-close"
+      },
+      {
+        "allocationId": "allocation-baseline-3-open",
+        "reviewUnitId": "baseline-3",
+        "recordId": "record-baseline-3-open"
+      },
+      {
+        "allocationId": "allocation-censored-1-open",
+        "reviewUnitId": "censored-1",
+        "recordId": "record-censored-1-open"
+      },
+      {
+        "allocationId": "allocation-entry-1-close",
+        "reviewUnitId": "entry-1",
+        "recordId": "record-entry-1-close"
+      },
+      {
+        "allocationId": "allocation-entry-1-open",
+        "reviewUnitId": "entry-1",
+        "recordId": "record-entry-1-open"
+      },
+      {
+        "allocationId": "allocation-entry-2-close",
+        "reviewUnitId": "entry-2",
+        "recordId": "record-entry-2-close"
+      },
+      {
+        "allocationId": "allocation-entry-2-open",
+        "reviewUnitId": "entry-2",
+        "recordId": "record-entry-2-open"
+      },
+      {
+        "allocationId": "allocation-entry-3-close",
+        "reviewUnitId": "entry-3",
+        "recordId": "record-entry-3-close"
+      },
+      {
+        "allocationId": "allocation-entry-3-open",
+        "reviewUnitId": "entry-3",
+        "recordId": "record-entry-3-open"
+      },
+      {
+        "allocationId": "allocation-entry-4-close",
+        "reviewUnitId": "entry-4",
+        "recordId": "record-entry-4-close"
+      },
+      {
+        "allocationId": "allocation-entry-4-open",
+        "reviewUnitId": "entry-4",
+        "recordId": "record-entry-4-open"
+      },
+      {
+        "allocationId": "allocation-late-1-close",
+        "reviewUnitId": "late-1",
+        "recordId": "record-late-1-close"
+      },
+      {
+        "allocationId": "allocation-late-1-open",
+        "reviewUnitId": "late-1",
+        "recordId": "record-late-1-open"
+      },
+      {
+        "allocationId": "allocation-loss-1-close",
+        "reviewUnitId": "loss-1",
+        "recordId": "record-loss-1-close"
+      },
+      {
+        "allocationId": "allocation-loss-1-open",
+        "reviewUnitId": "loss-1",
+        "recordId": "record-loss-1-open"
+      },
+      {
+        "allocationId": "allocation-loss-2-close",
+        "reviewUnitId": "loss-2",
+        "recordId": "record-loss-2-close"
+      },
+      {
+        "allocationId": "allocation-loss-2-open",
+        "reviewUnitId": "loss-2",
+        "recordId": "record-loss-2-open"
+      }
+    ],
+    "recordIds": [
+      "record-baseline-1-close",
+      "record-baseline-1-open",
+      "record-baseline-2-close",
+      "record-baseline-2-open",
+      "record-baseline-3-close",
+      "record-baseline-3-open",
+      "record-censored-1-open",
+      "record-entry-1-close",
+      "record-entry-1-open",
+      "record-entry-2-close",
+      "record-entry-2-open",
+      "record-entry-3-close",
+      "record-entry-3-open",
+      "record-entry-4-close",
+      "record-entry-4-open",
+      "record-late-1-close",
+      "record-late-1-open",
+      "record-loss-1-close",
+      "record-loss-1-open",
+      "record-loss-2-close",
+      "record-loss-2-open"
+    ],
+    "sourceEvidenceSnapshotIds": [
+      "snapshot-baseline-1-close",
+      "snapshot-baseline-1-open",
+      "snapshot-baseline-2-close",
+      "snapshot-baseline-2-open",
+      "snapshot-baseline-3-close",
+      "snapshot-baseline-3-open",
+      "snapshot-censored-1-open",
+      "snapshot-entry-1-close",
+      "snapshot-entry-1-open",
+      "snapshot-entry-2-close",
+      "snapshot-entry-2-open",
+      "snapshot-entry-3-close",
+      "snapshot-entry-3-open",
+      "snapshot-entry-4-close",
+      "snapshot-entry-4-open",
+      "snapshot-late-1-close",
+      "snapshot-late-1-open",
+      "snapshot-loss-1-close",
+      "snapshot-loss-1-open",
+      "snapshot-loss-2-close",
+      "snapshot-loss-2-open"
+    ]
+  },
+  "sections": {
+    "EVIDENCE_MEMBERSHIPS": [
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:baseline-1:EXCLUDED:OUTCOME_NOT_LOSS",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "baseline-1",
+        "role": "EXCLUDED",
+        "exclusionReason": "OUTCOME_NOT_LOSS",
+        "reasons": [
+          "OUTCOME_NOT_LOSS"
+        ],
+        "allocationRecordIds": [
+          "allocation-baseline-1-close",
+          "allocation-baseline-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-baseline-1-close",
+          "record-baseline-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-baseline-1-close",
+          "snapshot-baseline-1-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:baseline-2:EXCLUDED:OUTCOME_NOT_LOSS",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "baseline-2",
+        "role": "EXCLUDED",
+        "exclusionReason": "OUTCOME_NOT_LOSS",
+        "reasons": [
+          "OUTCOME_NOT_LOSS"
+        ],
+        "allocationRecordIds": [
+          "allocation-baseline-2-close",
+          "allocation-baseline-2-open"
+        ],
+        "canonicalRecordIds": [
+          "record-baseline-2-close",
+          "record-baseline-2-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-baseline-2-close",
+          "snapshot-baseline-2-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:baseline-3:EXCLUDED:OUTCOME_NOT_LOSS",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "baseline-3",
+        "role": "EXCLUDED",
+        "exclusionReason": "OUTCOME_NOT_LOSS",
+        "reasons": [
+          "OUTCOME_NOT_LOSS"
+        ],
+        "allocationRecordIds": [
+          "allocation-baseline-3-close",
+          "allocation-baseline-3-open"
+        ],
+        "canonicalRecordIds": [
+          "record-baseline-3-close",
+          "record-baseline-3-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-baseline-3-close",
+          "snapshot-baseline-3-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-1:COMPARISON:",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "entry-1",
+        "role": "COMPARISON",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-1-close",
+          "allocation-entry-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-1-close",
+          "record-entry-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-1-close",
+          "snapshot-entry-1-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-1:EXCLUDED:OUTCOME_NOT_LOSS",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "entry-1",
+        "role": "EXCLUDED",
+        "exclusionReason": "OUTCOME_NOT_LOSS",
+        "reasons": [
+          "OUTCOME_NOT_LOSS"
+        ],
+        "allocationRecordIds": [
+          "allocation-entry-1-close",
+          "allocation-entry-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-1-close",
+          "record-entry-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-1-close",
+          "snapshot-entry-1-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-1:RELATED_ENTRY:",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "entry-1",
+        "role": "RELATED_ENTRY",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-1-close",
+          "allocation-entry-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-1-close",
+          "record-entry-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-1-close",
+          "snapshot-entry-1-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-1:RELATION_CANDIDATE:",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "entry-1",
+        "role": "RELATION_CANDIDATE",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-1-close",
+          "allocation-entry-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-1-close",
+          "record-entry-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-1-close",
+          "snapshot-entry-1-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-2:COMPARISON:",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "entry-2",
+        "role": "COMPARISON",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-2-close",
+          "allocation-entry-2-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-2-close",
+          "record-entry-2-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-2-close",
+          "snapshot-entry-2-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-2:EXCLUDED:OUTCOME_NOT_LOSS",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "entry-2",
+        "role": "EXCLUDED",
+        "exclusionReason": "OUTCOME_NOT_LOSS",
+        "reasons": [
+          "OUTCOME_NOT_LOSS"
+        ],
+        "allocationRecordIds": [
+          "allocation-entry-2-close",
+          "allocation-entry-2-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-2-close",
+          "record-entry-2-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-2-close",
+          "snapshot-entry-2-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-2:RELATED_ENTRY:",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "entry-2",
+        "role": "RELATED_ENTRY",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-2-close",
+          "allocation-entry-2-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-2-close",
+          "record-entry-2-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-2-close",
+          "snapshot-entry-2-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-2:RELATION_CANDIDATE:",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "entry-2",
+        "role": "RELATION_CANDIDATE",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-2-close",
+          "allocation-entry-2-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-2-close",
+          "record-entry-2-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-2-close",
+          "snapshot-entry-2-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-3:COMPARISON:",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "entry-3",
+        "role": "COMPARISON",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-3-close",
+          "allocation-entry-3-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-3-close",
+          "record-entry-3-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-3-close",
+          "snapshot-entry-3-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-3:EXCLUDED:OUTCOME_NOT_LOSS",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "entry-3",
+        "role": "EXCLUDED",
+        "exclusionReason": "OUTCOME_NOT_LOSS",
+        "reasons": [
+          "OUTCOME_NOT_LOSS"
+        ],
+        "allocationRecordIds": [
+          "allocation-entry-3-close",
+          "allocation-entry-3-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-3-close",
+          "record-entry-3-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-3-close",
+          "snapshot-entry-3-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-3:RELATED_ENTRY:",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "entry-3",
+        "role": "RELATED_ENTRY",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-3-close",
+          "allocation-entry-3-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-3-close",
+          "record-entry-3-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-3-close",
+          "snapshot-entry-3-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-3:RELATION_CANDIDATE:",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "entry-3",
+        "role": "RELATION_CANDIDATE",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-3-close",
+          "allocation-entry-3-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-3-close",
+          "record-entry-3-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-3-close",
+          "snapshot-entry-3-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-4:EXCLUDED:OUTCOME_NOT_LOSS",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "entry-4",
+        "role": "EXCLUDED",
+        "exclusionReason": "OUTCOME_NOT_LOSS",
+        "reasons": [
+          "OUTCOME_NOT_LOSS"
+        ],
+        "allocationRecordIds": [
+          "allocation-entry-4-close",
+          "allocation-entry-4-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-4-close",
+          "record-entry-4-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-4-close",
+          "snapshot-entry-4-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-4:RELATION_CANDIDATE:",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "entry-4",
+        "role": "RELATION_CANDIDATE",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-4-close",
+          "allocation-entry-4-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-4-close",
+          "record-entry-4-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-4-close",
+          "snapshot-entry-4-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-4:SELECTION_BOUNDARY:",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "entry-4",
+        "role": "SELECTION_BOUNDARY",
+        "exclusionReason": null,
+        "reasons": [
+          "ENTRY_AFTER_WINDOW",
+          "LATER_NOT_LINKED"
+        ],
+        "allocationRecordIds": [
+          "allocation-entry-4-close",
+          "allocation-entry-4-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-4-close",
+          "record-entry-4-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-4-close",
+          "snapshot-entry-4-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:late-1:EXCLUDED:OUTCOME_NOT_LOSS",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "late-1",
+        "role": "EXCLUDED",
+        "exclusionReason": "OUTCOME_NOT_LOSS",
+        "reasons": [
+          "OUTCOME_NOT_LOSS"
+        ],
+        "allocationRecordIds": [
+          "allocation-late-1-close",
+          "allocation-late-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-late-1-close",
+          "record-late-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-late-1-close",
+          "snapshot-late-1-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:late-1:SELECTION_BOUNDARY:",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "late-1",
+        "role": "SELECTION_BOUNDARY",
+        "exclusionReason": null,
+        "reasons": [
+          "ENTRY_AFTER_WINDOW"
+        ],
+        "allocationRecordIds": [
+          "allocation-late-1-close",
+          "allocation-late-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-late-1-close",
+          "record-late-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-late-1-close",
+          "snapshot-late-1-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:loss-1:SUBJECT:",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "loss-1",
+        "role": "SUBJECT",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-loss-1-close",
+          "allocation-loss-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-loss-1-close",
+          "record-loss-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-loss-1-close",
+          "snapshot-loss-1-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:loss-2:SELECTION_BOUNDARY:",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "loss-2",
+        "role": "SELECTION_BOUNDARY",
+        "exclusionReason": null,
+        "reasons": [
+          "ENTRY_AFTER_WINDOW"
+        ],
+        "allocationRecordIds": [
+          "allocation-loss-2-close",
+          "allocation-loss-2-open"
+        ],
+        "canonicalRecordIds": [
+          "record-loss-2-close",
+          "record-loss-2-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-loss-2-close",
+          "snapshot-loss-2-open"
+        ]
+      },
+      {
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:loss-2:SUBJECT:",
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "reviewUnitId": "loss-2",
+        "role": "SUBJECT",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-loss-2-close",
+          "allocation-loss-2-open"
+        ],
+        "canonicalRecordIds": [
+          "record-loss-2-close",
+          "record-loss-2-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-loss-2-close",
+          "snapshot-loss-2-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:baseline-1:PRIOR_BASELINE:",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "baseline-1",
+        "role": "PRIOR_BASELINE",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-baseline-1-close",
+          "allocation-baseline-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-baseline-1-close",
+          "record-baseline-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-baseline-1-close",
+          "snapshot-baseline-1-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:baseline-2:PRIOR_BASELINE:",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "baseline-2",
+        "role": "PRIOR_BASELINE",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-baseline-2-close",
+          "allocation-baseline-2-open"
+        ],
+        "canonicalRecordIds": [
+          "record-baseline-2-close",
+          "record-baseline-2-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-baseline-2-close",
+          "snapshot-baseline-2-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:baseline-3:PRIOR_BASELINE:",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "baseline-3",
+        "role": "PRIOR_BASELINE",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-baseline-3-close",
+          "allocation-baseline-3-open"
+        ],
+        "canonicalRecordIds": [
+          "record-baseline-3-close",
+          "record-baseline-3-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-baseline-3-close",
+          "snapshot-baseline-3-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-1:COMPARISON:",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "entry-1",
+        "role": "COMPARISON",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-1-close",
+          "allocation-entry-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-1-close",
+          "record-entry-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-1-close",
+          "snapshot-entry-1-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-1:PRIOR_BASELINE:",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "entry-1",
+        "role": "PRIOR_BASELINE",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-1-close",
+          "allocation-entry-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-1-close",
+          "record-entry-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-1-close",
+          "snapshot-entry-1-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-2:COMPARISON:",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "entry-2",
+        "role": "COMPARISON",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-2-close",
+          "allocation-entry-2-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-2-close",
+          "record-entry-2-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-2-close",
+          "snapshot-entry-2-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-2:EXCLUDED:OUTCOME_NOT_LOSS",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "entry-2",
+        "role": "EXCLUDED",
+        "exclusionReason": "OUTCOME_NOT_LOSS",
+        "reasons": [
+          "OUTCOME_NOT_LOSS"
+        ],
+        "allocationRecordIds": [
+          "allocation-entry-2-close",
+          "allocation-entry-2-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-2-close",
+          "record-entry-2-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-2-close",
+          "snapshot-entry-2-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-3:COMPARISON:",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "entry-3",
+        "role": "COMPARISON",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-3-close",
+          "allocation-entry-3-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-3-close",
+          "record-entry-3-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-3-close",
+          "snapshot-entry-3-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-3:EXCLUDED:OUTCOME_NOT_LOSS",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "entry-3",
+        "role": "EXCLUDED",
+        "exclusionReason": "OUTCOME_NOT_LOSS",
+        "reasons": [
+          "OUTCOME_NOT_LOSS"
+        ],
+        "allocationRecordIds": [
+          "allocation-entry-3-close",
+          "allocation-entry-3-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-3-close",
+          "record-entry-3-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-3-close",
+          "snapshot-entry-3-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-4:EXCLUDED:OUTCOME_NOT_LOSS",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "entry-4",
+        "role": "EXCLUDED",
+        "exclusionReason": "OUTCOME_NOT_LOSS",
+        "reasons": [
+          "OUTCOME_NOT_LOSS"
+        ],
+        "allocationRecordIds": [
+          "allocation-entry-4-close",
+          "allocation-entry-4-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-4-close",
+          "record-entry-4-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-4-close",
+          "snapshot-entry-4-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-4:SELECTION_BOUNDARY:",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "entry-4",
+        "role": "SELECTION_BOUNDARY",
+        "exclusionReason": null,
+        "reasons": [
+          "ENTRY_AFTER_WINDOW",
+          "LATER_NOT_LINKED"
+        ],
+        "allocationRecordIds": [
+          "allocation-entry-4-close",
+          "allocation-entry-4-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-4-close",
+          "record-entry-4-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-4-close",
+          "snapshot-entry-4-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:late-1:EXCLUDED:OUTCOME_NOT_LOSS",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "late-1",
+        "role": "EXCLUDED",
+        "exclusionReason": "OUTCOME_NOT_LOSS",
+        "reasons": [
+          "OUTCOME_NOT_LOSS"
+        ],
+        "allocationRecordIds": [
+          "allocation-late-1-close",
+          "allocation-late-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-late-1-close",
+          "record-late-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-late-1-close",
+          "snapshot-late-1-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:late-1:SELECTION_BOUNDARY:",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "late-1",
+        "role": "SELECTION_BOUNDARY",
+        "exclusionReason": null,
+        "reasons": [
+          "ENTRY_AFTER_WINDOW"
+        ],
+        "allocationRecordIds": [
+          "allocation-late-1-close",
+          "allocation-late-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-late-1-close",
+          "record-late-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-late-1-close",
+          "snapshot-late-1-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:loss-1:PRIOR_BASELINE:",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "loss-1",
+        "role": "PRIOR_BASELINE",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-loss-1-close",
+          "allocation-loss-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-loss-1-close",
+          "record-loss-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-loss-1-close",
+          "snapshot-loss-1-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:loss-1:SUBJECT:",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "loss-1",
+        "role": "SUBJECT",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-loss-1-close",
+          "allocation-loss-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-loss-1-close",
+          "record-loss-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-loss-1-close",
+          "snapshot-loss-1-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:loss-2:SELECTION_BOUNDARY:",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "loss-2",
+        "role": "SELECTION_BOUNDARY",
+        "exclusionReason": null,
+        "reasons": [
+          "ENTRY_AFTER_WINDOW"
+        ],
+        "allocationRecordIds": [
+          "allocation-loss-2-close",
+          "allocation-loss-2-open"
+        ],
+        "canonicalRecordIds": [
+          "record-loss-2-close",
+          "record-loss-2-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-loss-2-close",
+          "snapshot-loss-2-open"
+        ]
+      },
+      {
+        "membershipId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:loss-2:SUBJECT:",
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "reviewUnitId": "loss-2",
+        "role": "SUBJECT",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-loss-2-close",
+          "allocation-loss-2-open"
+        ],
+        "canonicalRecordIds": [
+          "record-loss-2-close",
+          "record-loss-2-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-loss-2-close",
+          "snapshot-loss-2-open"
+        ]
+      },
+      {
+        "membershipId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:baseline-1:SUBJECT:",
+        "metricId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "reviewUnitId": "baseline-1",
+        "role": "SUBJECT",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-baseline-1-close",
+          "allocation-baseline-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-baseline-1-close",
+          "record-baseline-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-baseline-1-close",
+          "snapshot-baseline-1-open"
+        ]
+      },
+      {
+        "membershipId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:baseline-2:SUBJECT:",
+        "metricId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "reviewUnitId": "baseline-2",
+        "role": "SUBJECT",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-baseline-2-close",
+          "allocation-baseline-2-open"
+        ],
+        "canonicalRecordIds": [
+          "record-baseline-2-close",
+          "record-baseline-2-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-baseline-2-close",
+          "snapshot-baseline-2-open"
+        ]
+      },
+      {
+        "membershipId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:baseline-3:SUBJECT:",
+        "metricId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "reviewUnitId": "baseline-3",
+        "role": "SUBJECT",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-baseline-3-close",
+          "allocation-baseline-3-open"
+        ],
+        "canonicalRecordIds": [
+          "record-baseline-3-close",
+          "record-baseline-3-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-baseline-3-close",
+          "snapshot-baseline-3-open"
+        ]
+      },
+      {
+        "membershipId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:entry-1:SUBJECT:",
+        "metricId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "reviewUnitId": "entry-1",
+        "role": "SUBJECT",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-1-close",
+          "allocation-entry-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-1-close",
+          "record-entry-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-1-close",
+          "snapshot-entry-1-open"
+        ]
+      },
+      {
+        "membershipId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:entry-2:SUBJECT:",
+        "metricId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "reviewUnitId": "entry-2",
+        "role": "SUBJECT",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-2-close",
+          "allocation-entry-2-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-2-close",
+          "record-entry-2-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-2-close",
+          "snapshot-entry-2-open"
+        ]
+      },
+      {
+        "membershipId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:entry-3:SUBJECT:",
+        "metricId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "reviewUnitId": "entry-3",
+        "role": "SUBJECT",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-3-close",
+          "allocation-entry-3-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-3-close",
+          "record-entry-3-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-3-close",
+          "snapshot-entry-3-open"
+        ]
+      },
+      {
+        "membershipId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:entry-4:SUBJECT:",
+        "metricId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "reviewUnitId": "entry-4",
+        "role": "SUBJECT",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-entry-4-close",
+          "allocation-entry-4-open"
+        ],
+        "canonicalRecordIds": [
+          "record-entry-4-close",
+          "record-entry-4-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-entry-4-close",
+          "snapshot-entry-4-open"
+        ]
+      },
+      {
+        "membershipId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:late-1:SUBJECT:",
+        "metricId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "reviewUnitId": "late-1",
+        "role": "SUBJECT",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-late-1-close",
+          "allocation-late-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-late-1-close",
+          "record-late-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-late-1-close",
+          "snapshot-late-1-open"
+        ]
+      },
+      {
+        "membershipId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:loss-1:COMPARISON:",
+        "metricId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "reviewUnitId": "loss-1",
+        "role": "COMPARISON",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-loss-1-close",
+          "allocation-loss-1-open"
+        ],
+        "canonicalRecordIds": [
+          "record-loss-1-close",
+          "record-loss-1-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-loss-1-close",
+          "snapshot-loss-1-open"
+        ]
+      },
+      {
+        "membershipId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:loss-2:COMPARISON:",
+        "metricId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "reviewUnitId": "loss-2",
+        "role": "COMPARISON",
+        "exclusionReason": null,
+        "reasons": [],
+        "allocationRecordIds": [
+          "allocation-loss-2-close",
+          "allocation-loss-2-open"
+        ],
+        "canonicalRecordIds": [
+          "record-loss-2-close",
+          "record-loss-2-open"
+        ],
+        "sourceEvidenceSnapshotIds": [
+          "snapshot-loss-2-close",
+          "snapshot-loss-2-open"
+        ]
+      }
+    ],
+    "FINDINGS": [],
+    "METRICS": [
+      {
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "definitionId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "definitionVersion": "1",
+        "status": "AVAILABLE",
+        "findingEligibility": "INELIGIBLE_SAMPLE",
+        "requiredCapabilities": [
+          "CLOSED_OUTCOME",
+          "FEES",
+          "STABLE_EPISODE_TIME"
+        ],
+        "populationCount": 10,
+        "eligibleCount": 2,
+        "excludedCount": 8,
+        "excludedReasonCounts": {
+          "ENTRY_AFTER_WINDOW": 3,
+          "LATER_NOT_LINKED": 1,
+          "OUTCOME_NOT_LOSS": 8
+        },
+        "scalarInputs": [
+          {
+            "reviewUnitId": "entry-1",
+            "name": "openedAt",
+            "value": "2025-01-10T01:15:00Z"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "openedAt",
+            "value": "2025-01-10T03:20:00Z"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "openedAt",
+            "value": "2025-01-10T03:20:00Z"
+          },
+          {
+            "reviewUnitId": "entry-4",
+            "name": "openedAt",
+            "value": "2025-01-10T03:30:00Z"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "closedAt",
+            "value": "2025-01-10T01:10:00Z"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "elapsedMicroseconds",
+            "value": "300000000"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "closedAt",
+            "value": "2025-01-10T03:10:00Z"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "elapsedMicroseconds",
+            "value": "600000000"
+          }
+        ],
+        "relationIds": [
+          "loss-1:ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+          "loss-2:ENTRY_WITHIN_WINDOW_AFTER_LOSS"
+        ],
+        "membershipIds": [
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:baseline-1:EXCLUDED:OUTCOME_NOT_LOSS",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:baseline-2:EXCLUDED:OUTCOME_NOT_LOSS",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:baseline-3:EXCLUDED:OUTCOME_NOT_LOSS",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-1:COMPARISON:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-1:EXCLUDED:OUTCOME_NOT_LOSS",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-1:RELATED_ENTRY:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-1:RELATION_CANDIDATE:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-2:COMPARISON:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-2:EXCLUDED:OUTCOME_NOT_LOSS",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-2:RELATED_ENTRY:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-2:RELATION_CANDIDATE:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-3:COMPARISON:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-3:EXCLUDED:OUTCOME_NOT_LOSS",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-3:RELATED_ENTRY:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-3:RELATION_CANDIDATE:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-4:EXCLUDED:OUTCOME_NOT_LOSS",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-4:RELATION_CANDIDATE:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-4:SELECTION_BOUNDARY:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:late-1:EXCLUDED:OUTCOME_NOT_LOSS",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:late-1:SELECTION_BOUNDARY:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:loss-1:SUBJECT:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:loss-2:SELECTION_BOUNDARY:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:loss-2:SUBJECT:"
+        ],
+        "values": {
+          "eligibleLossCount": 2,
+          "lossWithEntryCount": 2,
+          "relatedEntryCount": 3,
+          "sameSymbolCount": 2,
+          "differentSymbolCount": 1,
+          "sameInstrumentRelatedEntryCount": 2,
+          "differentInstrumentRelatedEntryCount": 1,
+          "entryWithinWindowRate": {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          "elapsedTimeDistribution": {
+            "count": 2,
+            "minimum": {
+              "numerator": "300000000",
+              "denominator": "1"
+            },
+            "p25": {
+              "numerator": "300000000",
+              "denominator": "1"
+            },
+            "median": {
+              "numerator": "450000000",
+              "denominator": "1"
+            },
+            "p75": {
+              "numerator": "600000000",
+              "denominator": "1"
+            },
+            "maximum": {
+              "numerator": "600000000",
+              "denominator": "1"
+            },
+            "mean": {
+              "numerator": "450000000",
+              "denominator": "1"
+            }
+          }
+        },
+        "metricHash": "4219c4a44498fbf0dcd0a3612e1adc75831b71bf21c46e1db5574d87d14b5e25"
+      },
+      {
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "definitionId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "definitionVersion": "1",
+        "status": "AVAILABLE",
+        "findingEligibility": "INELIGIBLE_SAMPLE",
+        "requiredCapabilities": [
+          "CLOSED_OUTCOME",
+          "FEES",
+          "INITIAL_EXPOSURE",
+          "STABLE_EPISODE_TIME"
+        ],
+        "populationCount": 10,
+        "eligibleCount": 2,
+        "excludedCount": 8,
+        "excludedReasonCounts": {
+          "ENTRY_AFTER_WINDOW": 3,
+          "LATER_NOT_LINKED": 1,
+          "OUTCOME_NOT_LOSS": 8
+        },
+        "scalarInputs": [
+          {
+            "reviewUnitId": "baseline-1",
+            "name": "contractMultiplier",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "baseline-1",
+            "name": "initialPrice",
+            "value": "50.0"
+          },
+          {
+            "reviewUnitId": "baseline-1",
+            "name": "initialQuantity",
+            "value": "2.0"
+          },
+          {
+            "reviewUnitId": "baseline-1",
+            "name": "openingRecordId",
+            "value": "record-baseline-1-open"
+          },
+          {
+            "reviewUnitId": "baseline-2",
+            "name": "contractMultiplier",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "baseline-2",
+            "name": "initialPrice",
+            "value": "50.0"
+          },
+          {
+            "reviewUnitId": "baseline-2",
+            "name": "initialQuantity",
+            "value": "2.2"
+          },
+          {
+            "reviewUnitId": "baseline-2",
+            "name": "openingRecordId",
+            "value": "record-baseline-2-open"
+          },
+          {
+            "reviewUnitId": "baseline-3",
+            "name": "contractMultiplier",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "baseline-3",
+            "name": "initialPrice",
+            "value": "50.0"
+          },
+          {
+            "reviewUnitId": "baseline-3",
+            "name": "initialQuantity",
+            "value": "1.8"
+          },
+          {
+            "reviewUnitId": "baseline-3",
+            "name": "openingRecordId",
+            "value": "record-baseline-3-open"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "contractMultiplier",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "initialNotional",
+            "value": "150"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "initialPrice",
+            "value": "50.0"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "initialQuantity",
+            "value": "3.0"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "openingRecordId",
+            "value": "record-entry-1-open"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "ratio",
+            "value": "3/2"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "settlementCurrency",
+            "value": "USDT"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "contractMultiplier",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "initialNotional",
+            "value": "200"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "initialPrice",
+            "value": "50.0"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "initialQuantity",
+            "value": "4.0"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "openingRecordId",
+            "value": "record-entry-2-open"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "ratio",
+            "value": "1/1"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "settlementCurrency",
+            "value": "USDT"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "contractMultiplier",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "initialNotional",
+            "value": "50"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "initialPrice",
+            "value": "10.0"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "initialQuantity",
+            "value": "5.0"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "openingRecordId",
+            "value": "record-entry-3-open"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "ratio",
+            "value": "1/4"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "settlementCurrency",
+            "value": "USDT"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "contractMultiplier",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "initialNotional",
+            "value": "100"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "initialPrice",
+            "value": "50.0"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "initialQuantity",
+            "value": "2.0"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "openingRecordId",
+            "value": "record-loss-1-open"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "contractMultiplier",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "initialNotional",
+            "value": "200"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "initialPrice",
+            "value": "50.0"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "initialQuantity",
+            "value": "4.0"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "openingRecordId",
+            "value": "record-loss-2-open"
+          }
+        ],
+        "relationIds": [
+          "loss-1:ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+          "loss-2:ENTRY_WITHIN_WINDOW_AFTER_LOSS"
+        ],
+        "membershipIds": [
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:baseline-1:PRIOR_BASELINE:",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:baseline-2:PRIOR_BASELINE:",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:baseline-3:PRIOR_BASELINE:",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-1:PRIOR_BASELINE:",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-2:COMPARISON:",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-2:EXCLUDED:OUTCOME_NOT_LOSS",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-3:COMPARISON:",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-3:EXCLUDED:OUTCOME_NOT_LOSS",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-4:EXCLUDED:OUTCOME_NOT_LOSS",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-4:SELECTION_BOUNDARY:",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:late-1:EXCLUDED:OUTCOME_NOT_LOSS",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:late-1:SELECTION_BOUNDARY:",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:loss-1:PRIOR_BASELINE:",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:loss-2:SELECTION_BOUNDARY:",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:loss-2:SUBJECT:"
+        ],
+        "values": {
+          "pairCount": 3,
+          "increasedCount": 1,
+          "equalCount": 1,
+          "decreasedCount": 1,
+          "medianNextEntryVsLossEpisodeRatio": {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          "ratioDistribution": {
+            "count": 3,
+            "minimum": {
+              "numerator": "1",
+              "denominator": "4"
+            },
+            "p25": {
+              "numerator": "1",
+              "denominator": "4"
+            },
+            "median": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "p75": {
+              "numerator": "3",
+              "denominator": "2"
+            },
+            "maximum": {
+              "numerator": "3",
+              "denominator": "2"
+            },
+            "mean": {
+              "numerator": "11",
+              "denominator": "12"
+            }
+          },
+          "percentageDeltaDistribution": {
+            "count": 3,
+            "minimum": {
+              "numerator": "-3",
+              "denominator": "4"
+            },
+            "p25": {
+              "numerator": "-3",
+              "denominator": "4"
+            },
+            "median": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "p75": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "maximum": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "mean": {
+              "numerator": "-1",
+              "denominator": "12"
+            }
+          },
+          "absoluteDeltaByCurrency": [
+            {
+              "currency": "USDT",
+              "distribution": {
+                "count": 3,
+                "minimum": {
+                  "numerator": "-150",
+                  "denominator": "1"
+                },
+                "p25": {
+                  "numerator": "-150",
+                  "denominator": "1"
+                },
+                "median": {
+                  "numerator": "0",
+                  "denominator": "1"
+                },
+                "p75": {
+                  "numerator": "50",
+                  "denominator": "1"
+                },
+                "maximum": {
+                  "numerator": "50",
+                  "denominator": "1"
+                },
+                "mean": {
+                  "numerator": "-100",
+                  "denominator": "3"
+                }
+              }
+            }
+          ],
+          "baselineGroups": [
+            {
+              "baselineGroupId": "instrument-a:LONG:USDT",
+              "instrumentId": "instrument-a",
+              "direction": "LONG",
+              "currency": "USDT",
+              "episodeIds": [
+                "baseline-1",
+                "baseline-2",
+                "baseline-3",
+                "loss-1",
+                "entry-1"
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "lossId": "loss-1",
+              "entryId": "entry-1",
+              "currency": "USDT",
+              "lossNotional": "100",
+              "entryNotional": "150",
+              "absoluteDelta": "50",
+              "ratio": {
+                "numerator": "3",
+                "denominator": "2"
+              },
+              "percentageDelta": {
+                "numerator": "1",
+                "denominator": "2"
+              },
+              "sameInstrument": true,
+              "sameDirection": true,
+              "baselineGroupId": "instrument-a:LONG:USDT",
+              "baselineEpisodeCount": 3,
+              "baselineMedian": {
+                "numerator": "100",
+                "denominator": "1"
+              },
+              "baselineRatio": {
+                "numerator": "3",
+                "denominator": "2"
+              },
+              "baselineDelta": {
+                "numerator": "50",
+                "denominator": "1"
+              },
+              "baselineReason": null
+            },
+            {
+              "lossId": "loss-2",
+              "entryId": "entry-2",
+              "currency": "USDT",
+              "lossNotional": "200",
+              "entryNotional": "200",
+              "absoluteDelta": "0",
+              "ratio": {
+                "numerator": "1",
+                "denominator": "1"
+              },
+              "percentageDelta": {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              "sameInstrument": true,
+              "sameDirection": true,
+              "baselineGroupId": "instrument-a:LONG:USDT",
+              "baselineEpisodeCount": 5,
+              "baselineMedian": {
+                "numerator": "100",
+                "denominator": "1"
+              },
+              "baselineRatio": {
+                "numerator": "2",
+                "denominator": "1"
+              },
+              "baselineDelta": {
+                "numerator": "100",
+                "denominator": "1"
+              },
+              "baselineReason": null
+            },
+            {
+              "lossId": "loss-2",
+              "entryId": "entry-3",
+              "currency": "USDT",
+              "lossNotional": "200",
+              "entryNotional": "50",
+              "absoluteDelta": "-150",
+              "ratio": {
+                "numerator": "1",
+                "denominator": "4"
+              },
+              "percentageDelta": {
+                "numerator": "-3",
+                "denominator": "4"
+              },
+              "sameInstrument": false,
+              "sameDirection": false,
+              "baselineGroupId": null,
+              "baselineEpisodeCount": 0,
+              "baselineMedian": null,
+              "baselineRatio": null,
+              "baselineDelta": null,
+              "baselineReason": "INSUFFICIENT_PRIOR_BASELINE"
+            }
+          ]
+        },
+        "metricHash": "ef0dc58c5672ef0b59b298734fc2ca913337420f46147aca6641a92b064de1bd"
+      },
+      {
+        "metricId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "definitionId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "definitionVersion": "1",
+        "status": "AVAILABLE",
+        "findingEligibility": "INELIGIBLE_SAMPLE",
+        "requiredCapabilities": [
+          "CLOSED_OUTCOME",
+          "FEES",
+          "STABLE_EPISODE_TIME"
+        ],
+        "populationCount": 10,
+        "eligibleCount": 10,
+        "excludedCount": 0,
+        "excludedReasonCounts": {},
+        "scalarInputs": [
+          {
+            "reviewUnitId": "baseline-1",
+            "name": "closedAt",
+            "value": "2025-01-10T00:10:00Z"
+          },
+          {
+            "reviewUnitId": "baseline-1",
+            "name": "holdingDurationMicroseconds",
+            "value": "600000000"
+          },
+          {
+            "reviewUnitId": "baseline-1",
+            "name": "netTradingPnl",
+            "value": "5"
+          },
+          {
+            "reviewUnitId": "baseline-1",
+            "name": "openedAt",
+            "value": "2025-01-10T00:00:00Z"
+          },
+          {
+            "reviewUnitId": "baseline-2",
+            "name": "closedAt",
+            "value": "2025-01-10T00:20:00Z"
+          },
+          {
+            "reviewUnitId": "baseline-2",
+            "name": "holdingDurationMicroseconds",
+            "value": "540000000"
+          },
+          {
+            "reviewUnitId": "baseline-2",
+            "name": "netTradingPnl",
+            "value": "5"
+          },
+          {
+            "reviewUnitId": "baseline-2",
+            "name": "openedAt",
+            "value": "2025-01-10T00:11:00Z"
+          },
+          {
+            "reviewUnitId": "baseline-3",
+            "name": "closedAt",
+            "value": "2025-01-10T00:30:00Z"
+          },
+          {
+            "reviewUnitId": "baseline-3",
+            "name": "holdingDurationMicroseconds",
+            "value": "540000000"
+          },
+          {
+            "reviewUnitId": "baseline-3",
+            "name": "netTradingPnl",
+            "value": "5"
+          },
+          {
+            "reviewUnitId": "baseline-3",
+            "name": "openedAt",
+            "value": "2025-01-10T00:21:00Z"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "closedAt",
+            "value": "2025-01-10T01:20:00Z"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "holdingDurationMicroseconds",
+            "value": "300000000"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "netTradingPnl",
+            "value": "4"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "openedAt",
+            "value": "2025-01-10T01:15:00Z"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "closedAt",
+            "value": "2025-01-10T03:25:00Z"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "holdingDurationMicroseconds",
+            "value": "300000000"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "netTradingPnl",
+            "value": "3"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "openedAt",
+            "value": "2025-01-10T03:20:00Z"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "closedAt",
+            "value": "2025-01-10T03:40:00Z"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "holdingDurationMicroseconds",
+            "value": "1200000000"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "netTradingPnl",
+            "value": "2"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "openedAt",
+            "value": "2025-01-10T03:20:00Z"
+          },
+          {
+            "reviewUnitId": "entry-4",
+            "name": "closedAt",
+            "value": "2025-01-10T03:35:00Z"
+          },
+          {
+            "reviewUnitId": "entry-4",
+            "name": "holdingDurationMicroseconds",
+            "value": "300000000"
+          },
+          {
+            "reviewUnitId": "entry-4",
+            "name": "netTradingPnl",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "entry-4",
+            "name": "openedAt",
+            "value": "2025-01-10T03:30:00Z"
+          },
+          {
+            "reviewUnitId": "late-1",
+            "name": "closedAt",
+            "value": "2025-01-10T06:05:00Z"
+          },
+          {
+            "reviewUnitId": "late-1",
+            "name": "holdingDurationMicroseconds",
+            "value": "300000000"
+          },
+          {
+            "reviewUnitId": "late-1",
+            "name": "netTradingPnl",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "late-1",
+            "name": "openedAt",
+            "value": "2025-01-10T06:00:00Z"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "closedAt",
+            "value": "2025-01-10T01:10:00Z"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "holdingDurationMicroseconds",
+            "value": "600000000"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "netTradingPnl",
+            "value": "-10"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "openedAt",
+            "value": "2025-01-10T01:00:00Z"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "closedAt",
+            "value": "2025-01-10T03:10:00Z"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "holdingDurationMicroseconds",
+            "value": "600000000"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "netTradingPnl",
+            "value": "-6"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "openedAt",
+            "value": "2025-01-10T03:00:00Z"
+          }
+        ],
+        "relationIds": [],
+        "membershipIds": [
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:baseline-1:SUBJECT:",
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:baseline-2:SUBJECT:",
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:baseline-3:SUBJECT:",
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:entry-1:SUBJECT:",
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:entry-2:SUBJECT:",
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:entry-3:SUBJECT:",
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:entry-4:SUBJECT:",
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:late-1:SUBJECT:",
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:loss-1:COMPARISON:",
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:loss-2:COMPARISON:"
+        ],
+        "values": {
+          "winCount": 8,
+          "lossCount": 2,
+          "breakevenCount": 0,
+          "unavailableCount": 0,
+          "winDistribution": {
+            "count": 8,
+            "minimum": {
+              "numerator": "300000000",
+              "denominator": "1"
+            },
+            "p25": {
+              "numerator": "300000000",
+              "denominator": "1"
+            },
+            "median": {
+              "numerator": "420000000",
+              "denominator": "1"
+            },
+            "p75": {
+              "numerator": "540000000",
+              "denominator": "1"
+            },
+            "maximum": {
+              "numerator": "1200000000",
+              "denominator": "1"
+            },
+            "mean": {
+              "numerator": "510000000",
+              "denominator": "1"
+            }
+          },
+          "lossDistribution": {
+            "count": 2,
+            "minimum": {
+              "numerator": "600000000",
+              "denominator": "1"
+            },
+            "p25": {
+              "numerator": "600000000",
+              "denominator": "1"
+            },
+            "median": {
+              "numerator": "600000000",
+              "denominator": "1"
+            },
+            "p75": {
+              "numerator": "600000000",
+              "denominator": "1"
+            },
+            "maximum": {
+              "numerator": "600000000",
+              "denominator": "1"
+            },
+            "mean": {
+              "numerator": "600000000",
+              "denominator": "1"
+            }
+          },
+          "medianDifferenceMicroseconds": {
+            "numerator": "180000000",
+            "denominator": "1"
+          },
+          "medianRatio": {
+            "numerator": "10",
+            "denominator": "7"
+          },
+          "medianRatioReason": null
+        },
+        "metricHash": "fd9d0a24658da6a8d656827564df3fe03d37e1c344faf22974270d6c8238e561"
+      }
+    ],
+    "OBSERVATIONS": [
+      {
+        "observationId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:loss-1:loss-1:ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "definitionId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "definitionVersion": "1",
+        "subjectReviewUnitIds": [
+          "loss-1"
+        ],
+        "observedAt": "2025-01-10T01:10:00Z",
+        "attributes": [
+          {
+            "reviewUnitId": "loss-1",
+            "name": "closedAt",
+            "value": "2025-01-10T01:10:00Z"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "elapsedMicroseconds",
+            "value": "300000000"
+          }
+        ],
+        "relationIds": [
+          "loss-1:ENTRY_WITHIN_WINDOW_AFTER_LOSS"
+        ],
+        "membershipIds": [
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:loss-1:SUBJECT:"
+        ]
+      },
+      {
+        "observationId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:loss-2:loss-2:ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "definitionId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "definitionVersion": "1",
+        "subjectReviewUnitIds": [
+          "loss-2"
+        ],
+        "observedAt": "2025-01-10T03:10:00Z",
+        "attributes": [
+          {
+            "reviewUnitId": "loss-2",
+            "name": "closedAt",
+            "value": "2025-01-10T03:10:00Z"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "elapsedMicroseconds",
+            "value": "600000000"
+          }
+        ],
+        "relationIds": [
+          "loss-2:ENTRY_WITHIN_WINDOW_AFTER_LOSS"
+        ],
+        "membershipIds": [
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:loss-2:SUBJECT:"
+        ]
+      },
+      {
+        "observationId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:loss-1:entry-1",
+        "definitionId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "definitionVersion": "1",
+        "subjectReviewUnitIds": [
+          "entry-1",
+          "loss-1"
+        ],
+        "observedAt": "2025-01-10T01:15:00Z",
+        "attributes": [
+          {
+            "reviewUnitId": "entry-1",
+            "name": "contractMultiplier",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "initialNotional",
+            "value": "150"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "initialPrice",
+            "value": "50.0"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "initialQuantity",
+            "value": "3.0"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "openingRecordId",
+            "value": "record-entry-1-open"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "ratio",
+            "value": "3/2"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "settlementCurrency",
+            "value": "USDT"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "contractMultiplier",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "initialNotional",
+            "value": "100"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "initialPrice",
+            "value": "50.0"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "initialQuantity",
+            "value": "2.0"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "openingRecordId",
+            "value": "record-loss-1-open"
+          }
+        ],
+        "relationIds": [
+          "loss-1:ENTRY_WITHIN_WINDOW_AFTER_LOSS"
+        ],
+        "membershipIds": [
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-1:COMPARISON:",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:loss-1:SUBJECT:"
+        ]
+      },
+      {
+        "observationId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:loss-2:entry-2",
+        "definitionId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "definitionVersion": "1",
+        "subjectReviewUnitIds": [
+          "entry-2",
+          "loss-2"
+        ],
+        "observedAt": "2025-01-10T03:20:00Z",
+        "attributes": [
+          {
+            "reviewUnitId": "entry-2",
+            "name": "contractMultiplier",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "initialNotional",
+            "value": "200"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "initialPrice",
+            "value": "50.0"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "initialQuantity",
+            "value": "4.0"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "openingRecordId",
+            "value": "record-entry-2-open"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "ratio",
+            "value": "1/1"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "settlementCurrency",
+            "value": "USDT"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "contractMultiplier",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "initialNotional",
+            "value": "200"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "initialPrice",
+            "value": "50.0"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "initialQuantity",
+            "value": "4.0"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "openingRecordId",
+            "value": "record-loss-2-open"
+          }
+        ],
+        "relationIds": [
+          "loss-2:ENTRY_WITHIN_WINDOW_AFTER_LOSS"
+        ],
+        "membershipIds": [
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-2:COMPARISON:",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:loss-2:SUBJECT:"
+        ]
+      },
+      {
+        "observationId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:loss-2:entry-3",
+        "definitionId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "definitionVersion": "1",
+        "subjectReviewUnitIds": [
+          "entry-3",
+          "loss-2"
+        ],
+        "observedAt": "2025-01-10T03:20:00Z",
+        "attributes": [
+          {
+            "reviewUnitId": "entry-3",
+            "name": "contractMultiplier",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "initialNotional",
+            "value": "50"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "initialPrice",
+            "value": "10.0"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "initialQuantity",
+            "value": "5.0"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "openingRecordId",
+            "value": "record-entry-3-open"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "ratio",
+            "value": "1/4"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "settlementCurrency",
+            "value": "USDT"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "contractMultiplier",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "initialNotional",
+            "value": "200"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "initialPrice",
+            "value": "50.0"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "initialQuantity",
+            "value": "4.0"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "openingRecordId",
+            "value": "record-loss-2-open"
+          }
+        ],
+        "relationIds": [
+          "loss-2:ENTRY_WITHIN_WINDOW_AFTER_LOSS"
+        ],
+        "membershipIds": [
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:entry-3:COMPARISON:",
+          "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS:loss-2:SUBJECT:"
+        ]
+      },
+      {
+        "observationId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:baseline-1:0",
+        "definitionId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "definitionVersion": "1",
+        "subjectReviewUnitIds": [
+          "baseline-1"
+        ],
+        "observedAt": "2025-01-10T00:10:00Z",
+        "attributes": [
+          {
+            "reviewUnitId": "baseline-1",
+            "name": "closedAt",
+            "value": "2025-01-10T00:10:00Z"
+          },
+          {
+            "reviewUnitId": "baseline-1",
+            "name": "holdingDurationMicroseconds",
+            "value": "600000000"
+          },
+          {
+            "reviewUnitId": "baseline-1",
+            "name": "netTradingPnl",
+            "value": "5"
+          },
+          {
+            "reviewUnitId": "baseline-1",
+            "name": "openedAt",
+            "value": "2025-01-10T00:00:00Z"
+          }
+        ],
+        "relationIds": [],
+        "membershipIds": [
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:baseline-1:SUBJECT:"
+        ]
+      },
+      {
+        "observationId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:baseline-2:0",
+        "definitionId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "definitionVersion": "1",
+        "subjectReviewUnitIds": [
+          "baseline-2"
+        ],
+        "observedAt": "2025-01-10T00:20:00Z",
+        "attributes": [
+          {
+            "reviewUnitId": "baseline-2",
+            "name": "closedAt",
+            "value": "2025-01-10T00:20:00Z"
+          },
+          {
+            "reviewUnitId": "baseline-2",
+            "name": "holdingDurationMicroseconds",
+            "value": "540000000"
+          },
+          {
+            "reviewUnitId": "baseline-2",
+            "name": "netTradingPnl",
+            "value": "5"
+          },
+          {
+            "reviewUnitId": "baseline-2",
+            "name": "openedAt",
+            "value": "2025-01-10T00:11:00Z"
+          }
+        ],
+        "relationIds": [],
+        "membershipIds": [
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:baseline-2:SUBJECT:"
+        ]
+      },
+      {
+        "observationId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:baseline-3:0",
+        "definitionId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "definitionVersion": "1",
+        "subjectReviewUnitIds": [
+          "baseline-3"
+        ],
+        "observedAt": "2025-01-10T00:30:00Z",
+        "attributes": [
+          {
+            "reviewUnitId": "baseline-3",
+            "name": "closedAt",
+            "value": "2025-01-10T00:30:00Z"
+          },
+          {
+            "reviewUnitId": "baseline-3",
+            "name": "holdingDurationMicroseconds",
+            "value": "540000000"
+          },
+          {
+            "reviewUnitId": "baseline-3",
+            "name": "netTradingPnl",
+            "value": "5"
+          },
+          {
+            "reviewUnitId": "baseline-3",
+            "name": "openedAt",
+            "value": "2025-01-10T00:21:00Z"
+          }
+        ],
+        "relationIds": [],
+        "membershipIds": [
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:baseline-3:SUBJECT:"
+        ]
+      },
+      {
+        "observationId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:entry-1:0",
+        "definitionId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "definitionVersion": "1",
+        "subjectReviewUnitIds": [
+          "entry-1"
+        ],
+        "observedAt": "2025-01-10T01:20:00Z",
+        "attributes": [
+          {
+            "reviewUnitId": "entry-1",
+            "name": "closedAt",
+            "value": "2025-01-10T01:20:00Z"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "holdingDurationMicroseconds",
+            "value": "300000000"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "netTradingPnl",
+            "value": "4"
+          },
+          {
+            "reviewUnitId": "entry-1",
+            "name": "openedAt",
+            "value": "2025-01-10T01:15:00Z"
+          }
+        ],
+        "relationIds": [],
+        "membershipIds": [
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:entry-1:SUBJECT:"
+        ]
+      },
+      {
+        "observationId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:entry-2:0",
+        "definitionId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "definitionVersion": "1",
+        "subjectReviewUnitIds": [
+          "entry-2"
+        ],
+        "observedAt": "2025-01-10T03:25:00Z",
+        "attributes": [
+          {
+            "reviewUnitId": "entry-2",
+            "name": "closedAt",
+            "value": "2025-01-10T03:25:00Z"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "holdingDurationMicroseconds",
+            "value": "300000000"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "netTradingPnl",
+            "value": "3"
+          },
+          {
+            "reviewUnitId": "entry-2",
+            "name": "openedAt",
+            "value": "2025-01-10T03:20:00Z"
+          }
+        ],
+        "relationIds": [],
+        "membershipIds": [
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:entry-2:SUBJECT:"
+        ]
+      },
+      {
+        "observationId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:entry-3:0",
+        "definitionId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "definitionVersion": "1",
+        "subjectReviewUnitIds": [
+          "entry-3"
+        ],
+        "observedAt": "2025-01-10T03:40:00Z",
+        "attributes": [
+          {
+            "reviewUnitId": "entry-3",
+            "name": "closedAt",
+            "value": "2025-01-10T03:40:00Z"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "holdingDurationMicroseconds",
+            "value": "1200000000"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "netTradingPnl",
+            "value": "2"
+          },
+          {
+            "reviewUnitId": "entry-3",
+            "name": "openedAt",
+            "value": "2025-01-10T03:20:00Z"
+          }
+        ],
+        "relationIds": [],
+        "membershipIds": [
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:entry-3:SUBJECT:"
+        ]
+      },
+      {
+        "observationId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:entry-4:0",
+        "definitionId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "definitionVersion": "1",
+        "subjectReviewUnitIds": [
+          "entry-4"
+        ],
+        "observedAt": "2025-01-10T03:35:00Z",
+        "attributes": [
+          {
+            "reviewUnitId": "entry-4",
+            "name": "closedAt",
+            "value": "2025-01-10T03:35:00Z"
+          },
+          {
+            "reviewUnitId": "entry-4",
+            "name": "holdingDurationMicroseconds",
+            "value": "300000000"
+          },
+          {
+            "reviewUnitId": "entry-4",
+            "name": "netTradingPnl",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "entry-4",
+            "name": "openedAt",
+            "value": "2025-01-10T03:30:00Z"
+          }
+        ],
+        "relationIds": [],
+        "membershipIds": [
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:entry-4:SUBJECT:"
+        ]
+      },
+      {
+        "observationId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:late-1:0",
+        "definitionId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "definitionVersion": "1",
+        "subjectReviewUnitIds": [
+          "late-1"
+        ],
+        "observedAt": "2025-01-10T06:05:00Z",
+        "attributes": [
+          {
+            "reviewUnitId": "late-1",
+            "name": "closedAt",
+            "value": "2025-01-10T06:05:00Z"
+          },
+          {
+            "reviewUnitId": "late-1",
+            "name": "holdingDurationMicroseconds",
+            "value": "300000000"
+          },
+          {
+            "reviewUnitId": "late-1",
+            "name": "netTradingPnl",
+            "value": "1"
+          },
+          {
+            "reviewUnitId": "late-1",
+            "name": "openedAt",
+            "value": "2025-01-10T06:00:00Z"
+          }
+        ],
+        "relationIds": [],
+        "membershipIds": [
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:late-1:SUBJECT:"
+        ]
+      },
+      {
+        "observationId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:loss-1:0",
+        "definitionId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "definitionVersion": "1",
+        "subjectReviewUnitIds": [
+          "loss-1"
+        ],
+        "observedAt": "2025-01-10T01:10:00Z",
+        "attributes": [
+          {
+            "reviewUnitId": "loss-1",
+            "name": "closedAt",
+            "value": "2025-01-10T01:10:00Z"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "holdingDurationMicroseconds",
+            "value": "600000000"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "netTradingPnl",
+            "value": "-10"
+          },
+          {
+            "reviewUnitId": "loss-1",
+            "name": "openedAt",
+            "value": "2025-01-10T01:00:00Z"
+          }
+        ],
+        "relationIds": [],
+        "membershipIds": [
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:loss-1:COMPARISON:"
+        ]
+      },
+      {
+        "observationId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:loss-2:0",
+        "definitionId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "definitionVersion": "1",
+        "subjectReviewUnitIds": [
+          "loss-2"
+        ],
+        "observedAt": "2025-01-10T03:10:00Z",
+        "attributes": [
+          {
+            "reviewUnitId": "loss-2",
+            "name": "closedAt",
+            "value": "2025-01-10T03:10:00Z"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "holdingDurationMicroseconds",
+            "value": "600000000"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "netTradingPnl",
+            "value": "-6"
+          },
+          {
+            "reviewUnitId": "loss-2",
+            "name": "openedAt",
+            "value": "2025-01-10T03:00:00Z"
+          }
+        ],
+        "relationIds": [],
+        "membershipIds": [
+          "WIN_LOSS_HOLDING_DURATION_DIFFERENCE:loss-2:COMPARISON:"
+        ]
+      }
+    ],
+    "OUTCOME_CLASSIFICATIONS": [
+      {
+        "reviewUnitId": "baseline-1",
+        "outcome": "WIN",
+        "netTradingPnl": "5",
+        "settlementCurrency": "USDT",
+        "allocatedReportedPnl": [
+          {
+            "recordId": "record-baseline-1-close",
+            "amount": "5",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-baseline-1-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "allocatedFees": [
+          {
+            "recordId": "record-baseline-1-close",
+            "amount": "0",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-baseline-1-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:baseline-1:EXCLUDED:OUTCOME_NOT_LOSS"
+      },
+      {
+        "reviewUnitId": "baseline-2",
+        "outcome": "WIN",
+        "netTradingPnl": "5",
+        "settlementCurrency": "USDT",
+        "allocatedReportedPnl": [
+          {
+            "recordId": "record-baseline-2-close",
+            "amount": "5",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-baseline-2-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "allocatedFees": [
+          {
+            "recordId": "record-baseline-2-close",
+            "amount": "0",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-baseline-2-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:baseline-2:EXCLUDED:OUTCOME_NOT_LOSS"
+      },
+      {
+        "reviewUnitId": "baseline-3",
+        "outcome": "WIN",
+        "netTradingPnl": "5",
+        "settlementCurrency": "USDT",
+        "allocatedReportedPnl": [
+          {
+            "recordId": "record-baseline-3-close",
+            "amount": "5",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-baseline-3-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "allocatedFees": [
+          {
+            "recordId": "record-baseline-3-close",
+            "amount": "0",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-baseline-3-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:baseline-3:EXCLUDED:OUTCOME_NOT_LOSS"
+      },
+      {
+        "reviewUnitId": "entry-1",
+        "outcome": "WIN",
+        "netTradingPnl": "4",
+        "settlementCurrency": "USDT",
+        "allocatedReportedPnl": [
+          {
+            "recordId": "record-entry-1-close",
+            "amount": "4",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-entry-1-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "allocatedFees": [
+          {
+            "recordId": "record-entry-1-close",
+            "amount": "0",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-entry-1-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-1:COMPARISON:"
+      },
+      {
+        "reviewUnitId": "entry-2",
+        "outcome": "WIN",
+        "netTradingPnl": "3",
+        "settlementCurrency": "USDT",
+        "allocatedReportedPnl": [
+          {
+            "recordId": "record-entry-2-close",
+            "amount": "3",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-entry-2-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "allocatedFees": [
+          {
+            "recordId": "record-entry-2-close",
+            "amount": "0",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-entry-2-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-2:COMPARISON:"
+      },
+      {
+        "reviewUnitId": "entry-3",
+        "outcome": "WIN",
+        "netTradingPnl": "2",
+        "settlementCurrency": "USDT",
+        "allocatedReportedPnl": [
+          {
+            "recordId": "record-entry-3-close",
+            "amount": "2",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-entry-3-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "allocatedFees": [
+          {
+            "recordId": "record-entry-3-close",
+            "amount": "0",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-entry-3-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-3:COMPARISON:"
+      },
+      {
+        "reviewUnitId": "entry-4",
+        "outcome": "WIN",
+        "netTradingPnl": "1",
+        "settlementCurrency": "USDT",
+        "allocatedReportedPnl": [
+          {
+            "recordId": "record-entry-4-close",
+            "amount": "1",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-entry-4-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "allocatedFees": [
+          {
+            "recordId": "record-entry-4-close",
+            "amount": "0",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-entry-4-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-4:EXCLUDED:OUTCOME_NOT_LOSS"
+      },
+      {
+        "reviewUnitId": "late-1",
+        "outcome": "WIN",
+        "netTradingPnl": "1",
+        "settlementCurrency": "USDT",
+        "allocatedReportedPnl": [
+          {
+            "recordId": "record-late-1-close",
+            "amount": "1",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-late-1-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "allocatedFees": [
+          {
+            "recordId": "record-late-1-close",
+            "amount": "0",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-late-1-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:late-1:EXCLUDED:OUTCOME_NOT_LOSS"
+      },
+      {
+        "reviewUnitId": "loss-1",
+        "outcome": "LOSS",
+        "netTradingPnl": "-10",
+        "settlementCurrency": "USDT",
+        "allocatedReportedPnl": [
+          {
+            "recordId": "record-loss-1-close",
+            "amount": "-10",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-loss-1-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "allocatedFees": [
+          {
+            "recordId": "record-loss-1-close",
+            "amount": "0",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-loss-1-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:loss-1:SUBJECT:"
+      },
+      {
+        "reviewUnitId": "loss-2",
+        "outcome": "LOSS",
+        "netTradingPnl": "-6",
+        "settlementCurrency": "USDT",
+        "allocatedReportedPnl": [
+          {
+            "recordId": "record-loss-2-close",
+            "amount": "-6",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-loss-2-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "allocatedFees": [
+          {
+            "recordId": "record-loss-2-close",
+            "amount": "0",
+            "currency": "USDT"
+          },
+          {
+            "recordId": "record-loss-2-open",
+            "amount": "0",
+            "currency": "USDT"
+          }
+        ],
+        "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:loss-2:SELECTION_BOUNDARY:"
+      }
+    ],
+    "RELATIONS": [
+      {
+        "relationId": "loss-1:ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "lossId": "loss-1",
+        "closedAt": "2025-01-10T01:10:00Z",
+        "candidates": [
+          {
+            "entryId": "entry-1",
+            "role": "SELECTED_EARLIEST",
+            "openedAt": "2025-01-10T01:15:00Z",
+            "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-1:RELATION_CANDIDATE:"
+          }
+        ],
+        "relatedEntryIds": [
+          "entry-1"
+        ],
+        "elapsedMicroseconds": 300000000,
+        "membershipIds": [
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-1:RELATED_ENTRY:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-1:RELATION_CANDIDATE:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:loss-1:SUBJECT:"
+        ]
+      },
+      {
+        "relationId": "loss-2:ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "lossId": "loss-2",
+        "closedAt": "2025-01-10T03:10:00Z",
+        "candidates": [
+          {
+            "entryId": "entry-2",
+            "role": "SELECTED_EARLIEST",
+            "openedAt": "2025-01-10T03:20:00Z",
+            "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-2:RELATION_CANDIDATE:"
+          },
+          {
+            "entryId": "entry-3",
+            "role": "SELECTED_EARLIEST",
+            "openedAt": "2025-01-10T03:20:00Z",
+            "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-3:RELATION_CANDIDATE:"
+          },
+          {
+            "entryId": "entry-4",
+            "role": "LATER_NOT_LINKED",
+            "openedAt": "2025-01-10T03:30:00Z",
+            "membershipId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-4:RELATION_CANDIDATE:"
+          }
+        ],
+        "relatedEntryIds": [
+          "entry-2",
+          "entry-3"
+        ],
+        "elapsedMicroseconds": 600000000,
+        "membershipIds": [
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-2:RELATED_ENTRY:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-2:RELATION_CANDIDATE:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-3:RELATED_ENTRY:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-3:RELATION_CANDIDATE:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:entry-4:RELATION_CANDIDATE:",
+          "ENTRY_WITHIN_WINDOW_AFTER_LOSS:loss-2:SUBJECT:"
+        ]
+      }
+    ]
+  },
+  "counts": {
+    "evidenceMembershipCount": 50,
+    "findingCount": 0,
+    "metricCount": 3,
+    "observationCount": 15,
+    "outcomeClassificationCount": 10,
+    "relationCount": 2
+  },
+  "sectionDigests": [
+    {
+      "sectionType": "EVIDENCE_MEMBERSHIPS",
+      "itemCount": 50,
+      "hashSpecificationVersion": "TRADING_ANALYTICS_RESULT_HASH_V2",
+      "sectionHash": "5def80cf6525b9427960ad6a9216f10e10f4bc3989761112e097fe11c7a952b1"
+    },
+    {
+      "sectionType": "FINDINGS",
+      "itemCount": 0,
+      "hashSpecificationVersion": "TRADING_ANALYTICS_RESULT_HASH_V2",
+      "sectionHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "sectionType": "METRICS",
+      "itemCount": 3,
+      "hashSpecificationVersion": "TRADING_ANALYTICS_RESULT_HASH_V2",
+      "sectionHash": "f3978d699ae028b7f642dc3db6fab0311546d1cfb9aabc02be739c5ae4aeb4fc"
+    },
+    {
+      "sectionType": "OBSERVATIONS",
+      "itemCount": 15,
+      "hashSpecificationVersion": "TRADING_ANALYTICS_RESULT_HASH_V2",
+      "sectionHash": "adce4c25355e5c5a220aa11ab0e0636d7abb5d735b72aaf4fd92fc2462227ce8"
+    },
+    {
+      "sectionType": "OUTCOME_CLASSIFICATIONS",
+      "itemCount": 10,
+      "hashSpecificationVersion": "TRADING_ANALYTICS_RESULT_HASH_V2",
+      "sectionHash": "0ede9e5513cbe45d842535a4cdd4ffe45c06e6192b233b74218c782914c73a74"
+    },
+    {
+      "sectionType": "RELATIONS",
+      "itemCount": 2,
+      "hashSpecificationVersion": "TRADING_ANALYTICS_RESULT_HASH_V2",
+      "sectionHash": "a8a7640e6ad976ba94289029953cb41520c65c639fd0ccd1c674de80682d430b"
+    }
+  ],
+  "evidenceHash": "5def80cf6525b9427960ad6a9216f10e10f4bc3989761112e097fe11c7a952b1",
+  "resultDigestManifest": {
+    "resultHashSpecificationVersion": "TRADING_ANALYTICS_RESULT_HASH_V2",
+    "resultSchemaVersion": "TRADING_ANALYTICS_RESULT_SCHEMA_V2",
+    "inputHash": "fd11891b4aa4086c5b520cf947809ea9d165372aafe6ee99589a3ec45bc69851",
+    "inputHashSpecificationVersion": "TRADING_ANALYTICS_INPUT_HASH_V1",
+    "analysisConfigHash": "cb99a38fd6d1506e6b6d1fc91fafee0b40b13ec946219eac8abeee06ea1ce1af",
+    "targetVersionSet": {
+      "metricDefinitionVersionsByMetricId": {
+        "ENTRY_WITHIN_WINDOW_AFTER_LOSS": "1",
+        "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS": "1",
+        "WIN_LOSS_HOLDING_DURATION_DIFFERENCE": "1"
+      },
+      "findingRuleSetVersion": "TRADING_FINDING_RULES_DISABLED_V1",
+      "analysisConfigVersion": "ANALYSIS_CONFIG_V1",
+      "evidenceSchemaVersion": "TRADING_EVIDENCE_V1",
+      "implementationDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "versionSetHash": "2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "counts": {
+      "evidenceMembershipCount": 50,
+      "findingCount": 0,
+      "metricCount": 3,
+      "observationCount": 15,
+      "outcomeClassificationCount": 10,
+      "relationCount": 2
+    },
+    "sectionDigests": [
+      {
+        "sectionType": "EVIDENCE_MEMBERSHIPS",
+        "itemCount": 50,
+        "hashSpecificationVersion": "TRADING_ANALYTICS_RESULT_HASH_V2",
+        "sectionHash": "5def80cf6525b9427960ad6a9216f10e10f4bc3989761112e097fe11c7a952b1"
+      },
+      {
+        "sectionType": "FINDINGS",
+        "itemCount": 0,
+        "hashSpecificationVersion": "TRADING_ANALYTICS_RESULT_HASH_V2",
+        "sectionHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "sectionType": "METRICS",
+        "itemCount": 3,
+        "hashSpecificationVersion": "TRADING_ANALYTICS_RESULT_HASH_V2",
+        "sectionHash": "f3978d699ae028b7f642dc3db6fab0311546d1cfb9aabc02be739c5ae4aeb4fc"
+      },
+      {
+        "sectionType": "OBSERVATIONS",
+        "itemCount": 15,
+        "hashSpecificationVersion": "TRADING_ANALYTICS_RESULT_HASH_V2",
+        "sectionHash": "adce4c25355e5c5a220aa11ab0e0636d7abb5d735b72aaf4fd92fc2462227ce8"
+      },
+      {
+        "sectionType": "OUTCOME_CLASSIFICATIONS",
+        "itemCount": 10,
+        "hashSpecificationVersion": "TRADING_ANALYTICS_RESULT_HASH_V2",
+        "sectionHash": "0ede9e5513cbe45d842535a4cdd4ffe45c06e6192b233b74218c782914c73a74"
+      },
+      {
+        "sectionType": "RELATIONS",
+        "itemCount": 2,
+        "hashSpecificationVersion": "TRADING_ANALYTICS_RESULT_HASH_V2",
+        "sectionHash": "a8a7640e6ad976ba94289029953cb41520c65c639fd0ccd1c674de80682d430b"
+      }
+    ]
+  },
+  "expectedResultHash": "8ef0b0b6b18a4e8b49ab4b49307c895b6fc599c000a0727fcd26dec17e35ef7c"
+}
