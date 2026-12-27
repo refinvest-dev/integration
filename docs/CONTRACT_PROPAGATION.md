@@ -9,7 +9,7 @@ its files are copied into sibling checkouts. It does not define product rules.
 | --- | --- |
 | `openapi/core-api.yaml` | Core, Web |
 | `openapi/compute-api.yaml` | Core, Compute, Web (`$ref` resolution) |
-| `AI_AGENT.md`, `docs/*.md` | Core |
+| `AI_AGENT.md`, `docs/**/*.md` (subfolders are kept) | Core |
 | Normalization V1 fixtures | Core, Compute |
 | Normalization V2 result vector | Core, Compute, integration |
 | Analytics protocol V1 fixtures | Core, Compute, integration |
@@ -29,6 +29,12 @@ have no copied snapshot. A new file under `openapi/`,
 `docs/`, or `fixtures/` must be classified before propagation proceeds. A
 Context `docs/README.md` or `docs/GIT_WORKFLOW.md` would collide with a
 Core-owned document and is rejected.
+
+A `recursive` map entry also covers subfolders and copies each file to the same
+relative path. Moving a Context document therefore adds the new Core path and
+deletes the old one in the same plan. Other file types below `docs/` remain
+unclassified. The fixture verifiers look up Context documents by file name, so
+names must stay unique below `docs/`.
 
 This classification only determines file copies. OpenAPI or normative document
 changes can require implementation in Core, Compute, or Web even when that

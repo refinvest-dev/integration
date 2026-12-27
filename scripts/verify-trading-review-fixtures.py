@@ -20,6 +20,8 @@ from typing import Any
 
 import jsonschema
 
+from context_docs import find_context_document, link_target_exists
+
 
 POLICY = "BINANCE_USDS_LINEAR_PERPETUAL_ONE_WAY_V1"
 TRADE_HEADERS = ["Uid", "Time", "Symbol", "Side", "Price", "Quantity", "Amount", "Fee", "Realized Profit", "Buyer", "Maker", "Trade ID", "Order ID"]
@@ -122,15 +124,16 @@ def validate_schema(instance: Any, schema: Any, path: Path) -> None:
 
 def validate_context(context_path: Path) -> None:
     required = {
-        "docs/DECISIONS.md": ["ADR-055", "ADR-056", "ADR-057", "ADR-058", "ADR-059"],
-        "docs/DOMAIN.md": [*(f"TR-I{number:02d}" for number in range(1, 14))],
-        "docs/TRADING_RECONSTRUCTION.md": [POLICY, "RECORD_CONFLICT", "UNSUPPORTED_POSITION_MODE", "UNSUPPORTED_POSITION_STATUS", "## O. Scenario Tables"],
-        "docs/TRADING_REVIEW_ACCEPTANCE.md": ["TR-ACC-IMPORT-001", "TR-ACC-RECON-011"],
+        "DECISIONS.md": ["ADR-055", "ADR-056", "ADR-057", "ADR-058", "ADR-059"],
+        "DOMAIN.md": [*(f"TR-I{number:02d}" for number in range(1, 14))],
+        "TRADING_RECONSTRUCTION.md": [POLICY, "RECORD_CONFLICT", "UNSUPPORTED_POSITION_MODE", "UNSUPPORTED_POSITION_STATUS", "## O. Scenario Tables"],
+        "TRADING_REVIEW_ACCEPTANCE.md": ["TR-ACC-IMPORT-001", "TR-ACC-RECON-011"],
     }
-    for relative, tokens in required.items():
-        path = context_path / relative
-        if not path.is_file():
-            fail(f"Context contract file is missing: {path}")
+    for name, tokens in required.items():
+        try:
+            path = find_context_document(context_path / "docs", name)
+        except ValueError as error:
+            fail(str(error))
         text = path.read_text(encoding="utf-8")
         for token in tokens:
             if token not in text:
@@ -144,7 +147,7 @@ def validate_markdown_links(root: Path) -> None:
         if "://" in target or target.startswith("#"):
             continue
         resolved = (readme.parent / target.split("#", 1)[0]).resolve()
-        if not resolved.exists():
+        if not link_target_exists(resolved):
             fail(f"Broken relative Markdown link in {readme}: {target}")
 
 
