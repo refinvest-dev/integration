@@ -5,7 +5,7 @@
 
 - 계약: Context [ADR-102·ADR-105·ADR-106·ADR-107](https://github.com/refinvest-dev/context/blob/1a61f8d6983b/docs/DECISIONS.md)과 `openapi/core-api.yaml`의 분석 operation 8개
 - Core 중계 [core-api#219](https://github.com/refinvest-dev/core-api/pull/219), Go 설정 [trading-review-api#342](https://github.com/refinvest-dev/trading-review-api/pull/342),
-  Compute 결과 V2 [compute-api#143](https://github.com/refinvest-dev/compute-api/pull/143)
+  Compute 결과 V2 [compute-api#143](https://github.com/refinvest-dev/compute-api/pull/143)·재진입 수정 [compute-api#144](https://github.com/refinvest-dev/compute-api/pull/144)
 - 정규화까지의 흐름은 [Go Normalization Worker 서비스 검증](normalization-worker-main-e2e.md)의 하네스를 그대로 쓴다.
 
 이 검증은 임시 schema의 시험이며 운영 활성화가 아니다.
@@ -31,31 +31,45 @@ Compute의 식별 키는 고정한 합성 값이다. 이 값에서는 재진입 
 
 ## 결과
 
-**현재 Compute main으로는 실패한다.** 2026-12-27 로컬 Windows에서 실행했다. Context `1a61f8d`, Core `c6c12f0`, Go `faed141`이다.
+**최신 main으로 시나리오 20개가 모두 통과한다.** 2026-12-27 로컬 Windows에서 실행했다. 계약 검사도 같은 실행에서 통과했다.
+Context `1a61f8d`, Core `c6c12f0`, Go `865fd7d`, Compute `eb34100`, Web `19906ed`, integration `8183f00`이다.
 
 | Compute | 계약 검사 | 결과 |
 | --- | --- | --- |
-| main `61d7dd5` | 생략한 디버그 실행 | **실패** `METRIC_VALUES_ENTRY_WITHIN_WINDOW_AFTER_LOSS`. 재진입 3건이 0건으로 계산됨 |
-| `61d7dd5`에 로컬 수정 1건 | 통과 | 시나리오 20개 통과 |
+| main `eb34100` ([compute-api#144](https://github.com/refinvest-dev/compute-api/pull/144) 병합 뒤) | 통과 | 시나리오 20개 통과 |
+| main `61d7dd5` (병합 전) | 생략한 디버그 실행 | **실패** `METRIC_VALUES_ENTRY_WITHIN_WINDOW_AFTER_LOSS`. 재진입 3건이 0건으로 계산됨 |
 
-원인은 Compute의 [`engine.py:385`](https://github.com/refinvest-dev/compute-api/blob/61d7dd57c57623c73c6499492c3c37c779d15255/src/refinvest/trading_review/analytics/engine.py#L385)다.
-재진입 거래의 첫 할당을 진입으로 읽지만, 발행된 할당은 `allocationId` 순서로 놓인다. 청산 할당이 앞에 오는 재진입은 세지 않고
-그 pair도 빠진다. 오류나 경고 없이 완료된 결과로 저장된다. 같은 거래를 식별 키 8개로 계산하면 재진입이 0~2건으로 달라졌고, 진입 할당을
-`action`으로 찾게 한 로컬 수정에서는 모두 3건이었다. 이 수정은 버리는 clone에만 있으며 compute-api에는 반영되지 않았다.
+### 이 시험이 찾은 Compute 결함
 
-표의 실패 실행은 계약 검사만 생략했다. 같은 commit의 계약 검사는 따로 통과했지만, 그 실행은 아래 PC 문제로 서버 기동에서 멈췄다.
+병합 전 Compute는 재진입 거래의 첫 할당을 진입으로 읽었다
+([`engine.py:385`](https://github.com/refinvest-dev/compute-api/blob/61d7dd57c57623c73c6499492c3c37c779d15255/src/refinvest/trading_review/analytics/engine.py#L385)).
+발행된 할당은 `allocationId` 순서로 놓이므로 청산이 앞에 올 수 있다. 그런 재진입은 세지 않고 그 pair도 빠졌으며, 오류나 경고 없이
+완료된 결과로 저장됐다. 같은 거래를 식별 키 8개로 계산하면 재진입이 0~2건으로 달라졌다. compute-api#144는 진입 할당을 `action`으로 찾는다.
 
-계약 검사는 아직 병합되지 않은 [web#65](https://github.com/refinvest-dev/web/pull/65)와
-[integration#101](https://github.com/refinvest-dev/integration/pull/101)의 commit으로 통과했다. 두 PR이 병합되기 전의 main에서는 이 검사가 실패한다.
+Compute의 회귀 검사에서는 증상 두 가지가 더 드러났다. 이 하네스의 거래에는 없는 경우다.
 
-시험이 결함을 잡는지는 Go API에 하나씩 심어 확인했다. 한도와 같은 거래 수를 거절하는 결함, pair를 거꾸로 돌려주는 결함, pair 조회
+- 30분 안에 더 늦은 거래가 있으면 건너뛴 거래 대신 그 거래를 연결한다. 이때는 개수가 맞아 보일 수 있다.
+- 반전 진입을 같은 시각의 진입으로 분류한다.
+
+병합 전 Compute로 계산해 저장한 결과는 이 수정으로 바뀌지 않는다. 그런 결과가 있으면 재진입과 노출 변화 지표가 틀렸을 수 있다.
+
+### 시험이 결함을 잡는지 확인한 실행
+
+Go API에 결함을 하나씩 심어 확인했다. 한도와 같은 거래 수를 거절하는 결함, pair를 거꾸로 돌려주는 결함, pair 조회
 권한이 다른 operation의 설정에 묶인 결함이 모두 실패로 드러났다. 공용 하네스를 고친 뒤 `normalization-worker`(V1·V2)와
-`import-validate`도 통과했다. 이 실행들은 계약 검사를 생략한 디버그 실행이다.
+`import-validate`도 통과했다. 이 실행들은 compute-api#144 병합 전에 계약 검사를 생략하고 한 디버그 실행이며, 병합 뒤 다시 하지 않았다.
+
+### 실행 환경과 증적
 
 실행한 PC는 IPv4 loopback 소켓 호출이 무작위로 `WinError 10014`를 낸다. 실패한 호출만 반복하도록 Go `net` overlay로 빌드한 binary와
 로컬에서 고친 JDK·Python·`psql` 래퍼를 썼다. 제품 코드는 이 때문에 바꾸지 않았다.
 
-상세 관찰값은 [실행 증적](../evidence/analysis-main/2026-12-27-service-e2e.json)에 있다.
+최신 main 실행은 네 번째에 통과했다. 앞의 세 번은 계약 검사와 첫 시나리오를 통과한 뒤 이 오류로 서버가 시작하지 못해
+`SERVICE_STARTUP_FAILED`로 멈췄고, 제품 검사가 실패한 것은 아니다. 네 번째는 이 오류로 실패한 서버 시작만 더 반복하는 로컬 실행기로 같은
+진입점을 실행했다.
+
+- [최신 main의 통과 증적](../evidence/analysis-main/2026-12-27-service-e2e-merged.json)
+- [병합 전의 실패와 결함 분석 증적](../evidence/analysis-main/2026-12-27-service-e2e.json). 당시 값을 그대로 둔다.
 
 ## 실행
 
