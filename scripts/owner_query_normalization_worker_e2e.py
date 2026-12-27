@@ -33,13 +33,14 @@ def core_scheduler_switch(core_path):
     return SCHEDULER_SWITCH_ENV in text
 
 
-def worker_environment(base, *, database_url, address, settings, api_key):
+def worker_environment(base, *, database_url, address, settings, api_key, mode="normalization",
+                       prefix="TRADING_REVIEW_NORMALIZATION_", connections=8):
     """The Worker process gets only its own mode's keys; nothing of the API process is inherited."""
     env = {k: v for k, v in base.items() if not k.upper().startswith(("TRADING_REVIEW_", "REFINVEST_", "PG"))}
     env.update(TRADING_REVIEW_DATABASE_URL=database_url, TRADING_REVIEW_STARTUP_TIMEOUT="15s",
-               TRADING_REVIEW_DB_MAX_CONNS="8", TRADING_REVIEW_WORKER_MODE="normalization",
+               TRADING_REVIEW_DB_MAX_CONNS=str(connections), TRADING_REVIEW_WORKER_MODE=mode,
                TRADING_REVIEW_WORKER_ADDR=address, REFINVEST_INTERNAL_API_KEY=api_key)
-    env.update({"TRADING_REVIEW_NORMALIZATION_" + name: value for name, value in settings.items()})
+    env.update({prefix + name: value for name, value in settings.items()})
     return env
 
 
