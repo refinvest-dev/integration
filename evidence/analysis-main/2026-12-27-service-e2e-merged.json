@@ -1,0 +1,681 @@
+{
+  "summary": "PASS, 20 scenarios, with the contract check. Every repository is at its main; Compute main includes refinvest-dev/compute-api#144.",
+  "run": {
+    "result": "PASS",
+    "scenarios": {
+      "core_without_the_eight_settings_serves_none_of_the_operations": "PASS",
+      "the_trades_are_imported_and_normalized_with_result_v1_and_v2": "PASS",
+      "missing_csrf_foreign_member_and_absent_revision_admit_nothing": "PASS",
+      "a_revision_of_normalization_result_v1_cannot_be_analysed": "PASS",
+      "a_period_with_more_trades_than_the_limit_is_refused_with_both_numbers": "PASS",
+      "core_relays_an_admission_and_go_creates_one_pending_run": "PASS",
+      "without_the_go_analysis_worker_the_run_waits_and_its_result_is_not_available": "PASS",
+      "the_go_analysis_worker_prepares_the_inputs_and_creates_one_compute_job": "PASS",
+      "compute_calculates_and_go_publishes_and_acknowledges_the_result": "PASS",
+      "review_and_the_three_metrics_have_the_values_worked_out_by_hand": "PASS",
+      "review_units_are_the_nine_trades_of_the_period_and_the_tenth_is_not_found": "PASS",
+      "pairs_have_the_values_worked_out_by_hand_page_by_page": "PASS",
+      "the_same_key_returns_the_run_and_another_request_with_it_conflicts": "PASS",
+      "a_new_key_with_the_same_analysis_joins_the_completed_run": "PASS",
+      "a_second_run_admitted_while_the_workers_run_completes_and_keeps_the_latest_analysis": "PASS",
+      "unauthenticated_reads_are_401_and_another_member_finds_nothing": "PASS",
+      "core_authority_is_decided_for_each_operation_alone": "PASS",
+      "go_caller_permission_is_decided_for_each_operation_alone": "PASS",
+      "an_absent_go_api_is_502_for_every_operation_and_all_recover": "PASS",
+      "workers_stay_ready_and_go_logs_hold_no_credential": "PASS"
+    },
+    "startupAttempts": [
+      {
+        "service": "core-analysis-unselected",
+        "attempt": 1,
+        "result": "WINDOWS_LISTEN_FAILED",
+        "lastProbe": "ConnectTimeout"
+      },
+      {
+        "service": "core-analysis-unselected",
+        "attempt": 2,
+        "result": "READY"
+      },
+      {
+        "service": "go",
+        "attempt": 1,
+        "result": "WINDOWS_LISTEN_FAILED",
+        "lastProbe": "ConnectTimeout"
+      },
+      {
+        "service": "go",
+        "attempt": 2,
+        "result": "WINDOWS_LISTEN_FAILED",
+        "lastProbe": "ConnectTimeout"
+      },
+      {
+        "service": "go",
+        "attempt": 3,
+        "result": "WINDOWS_LISTEN_FAILED",
+        "lastProbe": "ConnectTimeout"
+      },
+      {
+        "service": "go",
+        "attempt": 1,
+        "result": "WINDOWS_LISTEN_FAILED",
+        "lastProbe": "ConnectTimeout"
+      },
+      {
+        "service": "go",
+        "attempt": 2,
+        "result": "READY"
+      },
+      {
+        "service": "core-analysis-selected",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "compute-api",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go-worker",
+        "attempt": 1,
+        "result": "WINDOWS_LISTEN_FAILED",
+        "lastProbe": "ConnectTimeout"
+      },
+      {
+        "service": "go-worker",
+        "attempt": 2,
+        "result": "READY"
+      },
+      {
+        "service": "go-normalization-v1",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go-normalization-v2",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go-analysis-worker",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go-denies-even",
+        "attempt": 1,
+        "result": "WINDOWS_LISTEN_FAILED",
+        "lastProbe": "ConnectTimeout"
+      },
+      {
+        "service": "go-denies-even",
+        "attempt": 2,
+        "result": "WINDOWS_LISTEN_FAILED",
+        "lastProbe": "ConnectTimeout"
+      },
+      {
+        "service": "go-denies-even",
+        "attempt": 3,
+        "result": "READY"
+      },
+      {
+        "service": "go-denies-odd",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go-after-outage",
+        "attempt": 1,
+        "result": "READY"
+      }
+    ],
+    "contractSync": "PASS",
+    "analysisMigrationFiles": [
+      "member-authority-analysis-admit-candidate.sql",
+      "0011_run_identity_guard.sql",
+      "0001_account_deletion_inventory.sql",
+      "0002_session_deletion_inventory.sql",
+      "0003_run_identities_book_deletion_inventory.sql",
+      "0004_run_admission.sql",
+      "0005_run_deletion.sql",
+      "0006_run_list_index.sql",
+      "0007_input_artifacts.sql",
+      "0008_input_grants.sql",
+      "0009_dispatch_submission.sql",
+      "0010_run_runtime_deletion.sql",
+      "0011_run_polling.sql",
+      "0012_result_storage.sql",
+      "0013_run_cancellation_due.sql",
+      "0014_result_receipt.sql",
+      "0015_result_pairs.sql",
+      "0012_latest_analysis_run.sql"
+    ],
+    "coreMode": "ordinary-main-go-analysis",
+    "authorityHop": "Core Main -> Go Main -> local TLS observer -> Core Main",
+    "testInitializer": false,
+    "operationalActivation": false,
+    "pinCatalog": "synthetic release for the executable Compute VersionSet; not an approved release",
+    "versionSetHash": "57ba3901d9aa9cf9264ecefde6d5277d2310bcd0164760f08bcfee591971b2fd",
+    "coreNormalizationScheduler": "refinvest.trading-review.normalization.scheduler-enabled=false",
+    "goWorkerNonDefaultSettings": {
+      "INTERVAL": "500ms",
+      "POLL_INTERVAL": "500ms"
+    },
+    "analyticsVersionSet": "value of the fixed admission vector; not an approved set",
+    "analyticsVersionSetHash": "77d20915f6440914bc08e38b86649ca3e3eef9cb197c1f1086fe8d10d714672d",
+    "maxTradesOfThisRun": 9,
+    "goBinarySha256": "c84c697146c1281b3bddf9b7bdfdcc27444ad3bbdaa89601eeee8d07ff3dc0ad",
+    "harnessSourceSha256": "8d72b9c5c6e1fc82fd16608ca5f3d35fe59ce06f801704392ac655333450376a",
+    "jvmTemporaryDirectoryIsolated": true,
+    "revisions": {
+      "context": "1a61f8d6983b967ccbf98adce839f7e6af9c42e2",
+      "core": "c6c12f0a56c405f27c7e2a0e138c6e94853549ca",
+      "go": "865fd7d9bd612a7450cbe47be406c15db95c489a",
+      "integration": "8183f00d821f7aae7b5dcd12c7c19ec0914a349a",
+      "compute": "eb3410050ceb5143e9812a25bb185440f2d2bd37",
+      "web": "19906ed585df16a421ce7c41e713e482f61ea734"
+    },
+    "sourceDirty": {
+      "context": false,
+      "core": false,
+      "go": false,
+      "integration": false,
+      "compute": false,
+      "web": false
+    },
+    "coreBootJarSha256": "eaaf153419839134a605ac13c58a6cf7a7941d33ff7949dc996022c110e55c03",
+    "goWorkerBinarySha256": "2cbd85ccba3064b0d969ac260303fb084417df9bf4d6535d23221173b2a7ad23",
+    "beanSelections": [
+      {
+        "relay": true,
+        "compute": true,
+        "ImportValidateProxyController": 1,
+        "ImportValidateProxyHeadersFilter": 1,
+        "LegacyTradingImportValidateController": 0,
+        "TradingNormalizationDispatchScheduler": 0,
+        "ComputeDispatchScheduler": 1,
+        "AnalysisProxyHeadersFilter": 0,
+        "AnalysisAdmitProxyController": 0,
+        "AnalysisRunReadProxyController": 0,
+        "AnalysisRunsListProxyController": 0,
+        "AnalysisReviewReadProxyController": 0,
+        "AnalysisMetricReadProxyController": 0,
+        "AnalysisMetricPairsListProxyController": 0,
+        "AnalysisReviewUnitsListProxyController": 0,
+        "AnalysisReviewUnitReadProxyController": 0
+      },
+      {
+        "relay": true,
+        "compute": true,
+        "ImportValidateProxyController": 1,
+        "ImportValidateProxyHeadersFilter": 1,
+        "LegacyTradingImportValidateController": 0,
+        "TradingNormalizationDispatchScheduler": 0,
+        "ComputeDispatchScheduler": 1,
+        "AnalysisProxyHeadersFilter": 1,
+        "AnalysisAdmitProxyController": 1,
+        "AnalysisRunReadProxyController": 1,
+        "AnalysisRunsListProxyController": 1,
+        "AnalysisReviewReadProxyController": 1,
+        "AnalysisMetricReadProxyController": 1,
+        "AnalysisMetricPairsListProxyController": 1,
+        "AnalysisReviewUnitsListProxyController": 1,
+        "AnalysisReviewUnitReadProxyController": 1
+      }
+    ],
+    "contractProblems": {
+      "runTradingAnalysis": [],
+      "pollTradingAnalysisStatus": [],
+      "getTradingReview": [],
+      "getBehaviorMetric": [],
+      "listReviewUnits": [],
+      "getReviewUnit": [],
+      "listExposureChangePairs": [],
+      "listTradingAnalysisRuns": []
+    },
+    "submitted": {
+      "state": {
+        "run": "RUNNING",
+        "stage": "DISPATCHING",
+        "failure": null,
+        "dispatch": "SUBMITTED",
+        "lastFailure": null,
+        "inputsBound": 1,
+        "job": true,
+        "result": null,
+        "ack": null
+      },
+      "job": [
+        {
+          "status": "PENDING",
+          "attempts": 1,
+          "resultHash": null,
+          "payloadSha256": null,
+          "acknowledged": false
+        }
+      ],
+      "publicStatus": "RUNNING",
+      "publicStage": "DISPATCHING"
+    },
+    "completed": {
+      "first": {
+        "state": {
+          "run": "COMPLETED",
+          "stage": "TERMINAL",
+          "failure": null,
+          "dispatch": "PUBLISHED",
+          "lastFailure": null,
+          "inputsBound": 1,
+          "job": true,
+          "result": "PUBLISHED",
+          "ack": "ACKED"
+        },
+        "job": [
+          {
+            "status": "COMPLETED",
+            "attempts": 1,
+            "resultHash": "160c1d4d20df733c6a46ac5a0a37cf2fa33c505a90e820a91748ab85e5043131",
+            "payloadSha256": "157ca92110b6a5d9f89e2746c3eea59659cf9df551248fa17e40c1808f17d00e",
+            "acknowledged": true
+          }
+        ],
+        "inputGrants": {
+          "ledgerRevisionContent": {
+            "issued": 1,
+            "consumed": 1
+          },
+          "reconciliationManifest": {
+            "issued": 1,
+            "consumed": 1
+          }
+        },
+        "stored": {
+          "result_id": "395467577293430784",
+          "status": "PUBLISHED",
+          "payload_sha256": "157ca92110b6a5d9f89e2746c3eea59659cf9df551248fa17e40c1808f17d00e",
+          "result_hash": "160c1d4d20df733c6a46ac5a0a37cf2fa33c505a90e820a91748ab85e5043131",
+          "evidence_hash": "950246c4a8a90ffd8e683337beff8e74b3f4edd6b9134e6ac36440bcca2d11c0"
+        }
+      },
+      "second": {
+        "state": {
+          "run": "COMPLETED",
+          "stage": "TERMINAL",
+          "failure": null,
+          "dispatch": "PUBLISHED",
+          "lastFailure": null,
+          "inputsBound": 1,
+          "job": true,
+          "result": "PUBLISHED",
+          "ack": "ACKED"
+        },
+        "job": [
+          {
+            "status": "COMPLETED",
+            "attempts": 1,
+            "resultHash": "8690d648cd53e119987038f63ce9838968a055121663b1a84d49579be15b2bbe",
+            "payloadSha256": "7fceaaeb14f2c8ac5c0fb7a0a9b2409c169588fd594560493e29b80c1c407e48",
+            "acknowledged": true
+          }
+        ],
+        "inputGrants": {
+          "ledgerRevisionContent": {
+            "issued": 1,
+            "consumed": 1
+          },
+          "reconciliationManifest": {
+            "issued": 1,
+            "consumed": 1
+          }
+        },
+        "stored": {
+          "result_id": "395467614631124992",
+          "status": "PUBLISHED",
+          "payload_sha256": "7fceaaeb14f2c8ac5c0fb7a0a9b2409c169588fd594560493e29b80c1c407e48",
+          "result_hash": "8690d648cd53e119987038f63ce9838968a055121663b1a84d49579be15b2bbe",
+          "evidence_hash": "950246c4a8a90ffd8e683337beff8e74b3f4edd6b9134e6ac36440bcca2d11c0"
+        }
+      }
+    },
+    "metrics": {
+      "ENTRY_WITHIN_WINDOW_AFTER_LOSS": {
+        "differentInstrumentRelatedEntryCount": 0,
+        "differentSymbolCount": 0,
+        "elapsedTimeDistribution": {
+          "count": 3,
+          "maximum": {
+            "denominator": "1",
+            "numerator": "900000000"
+          },
+          "mean": {
+            "denominator": "1",
+            "numerator": "520000000"
+          },
+          "median": {
+            "denominator": "1",
+            "numerator": "600000000"
+          },
+          "minimum": {
+            "denominator": "1",
+            "numerator": "60000000"
+          },
+          "p25": {
+            "denominator": "1",
+            "numerator": "60000000"
+          },
+          "p75": {
+            "denominator": "1",
+            "numerator": "900000000"
+          }
+        },
+        "eligibleLossCount": 4,
+        "entryWithinWindowRate": {
+          "denominator": "4",
+          "numerator": "3"
+        },
+        "lossWithEntryCount": 3,
+        "relatedEntryCount": 3,
+        "sameInstrumentRelatedEntryCount": 3,
+        "sameSymbolCount": 3
+      },
+      "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS": {
+        "absoluteDeltaByCurrency": [
+          {
+            "currency": "USDT",
+            "distribution": {
+              "count": 3,
+              "maximum": {
+                "denominator": "1",
+                "numerator": "200"
+              },
+              "mean": {
+                "denominator": "3",
+                "numerator": "-400"
+              },
+              "median": {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              "minimum": {
+                "denominator": "1",
+                "numerator": "-600"
+              },
+              "p25": {
+                "denominator": "1",
+                "numerator": "-600"
+              },
+              "p75": {
+                "denominator": "1",
+                "numerator": "200"
+              }
+            }
+          }
+        ],
+        "decreasedCount": 1,
+        "equalCount": 1,
+        "increasedCount": 1,
+        "medianNextEntryVsLossEpisodeRatio": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "pairCount": 3,
+        "percentageDeltaDistribution": {
+          "count": 3,
+          "maximum": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "mean": {
+            "denominator": "12",
+            "numerator": "-1"
+          },
+          "median": {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          "minimum": {
+            "denominator": "4",
+            "numerator": "-3"
+          },
+          "p25": {
+            "denominator": "4",
+            "numerator": "-3"
+          },
+          "p75": {
+            "denominator": "2",
+            "numerator": "1"
+          }
+        },
+        "ratioDistribution": {
+          "count": 3,
+          "maximum": {
+            "denominator": "2",
+            "numerator": "3"
+          },
+          "mean": {
+            "denominator": "12",
+            "numerator": "11"
+          },
+          "median": {
+            "denominator": "1",
+            "numerator": "1"
+          },
+          "minimum": {
+            "denominator": "4",
+            "numerator": "1"
+          },
+          "p25": {
+            "denominator": "4",
+            "numerator": "1"
+          },
+          "p75": {
+            "denominator": "2",
+            "numerator": "3"
+          }
+        }
+      },
+      "WIN_LOSS_HOLDING_DURATION_DIFFERENCE": {
+        "breakevenCount": 0,
+        "lossCount": 4,
+        "lossDistribution": {
+          "count": 4,
+          "maximum": {
+            "denominator": "1",
+            "numerator": "3000000000"
+          },
+          "mean": {
+            "denominator": "1",
+            "numerator": "1950000000"
+          },
+          "median": {
+            "denominator": "1",
+            "numerator": "1800000000"
+          },
+          "minimum": {
+            "denominator": "1",
+            "numerator": "1200000000"
+          },
+          "p25": {
+            "denominator": "1",
+            "numerator": "1200000000"
+          },
+          "p75": {
+            "denominator": "1",
+            "numerator": "1800000000"
+          }
+        },
+        "medianDifferenceMicroseconds": {
+          "denominator": "1",
+          "numerator": "1200000000"
+        },
+        "medianRatio": {
+          "denominator": "1",
+          "numerator": "3"
+        },
+        "medianRatioReason": null,
+        "unavailableCount": 0,
+        "winCount": 5,
+        "winDistribution": {
+          "count": 5,
+          "maximum": {
+            "denominator": "1",
+            "numerator": "1800000000"
+          },
+          "mean": {
+            "denominator": "1",
+            "numerator": "960000000"
+          },
+          "median": {
+            "denominator": "1",
+            "numerator": "600000000"
+          },
+          "minimum": {
+            "denominator": "1",
+            "numerator": "600000000"
+          },
+          "p25": {
+            "denominator": "1",
+            "numerator": "600000000"
+          },
+          "p75": {
+            "denominator": "1",
+            "numerator": "1200000000"
+          }
+        }
+      }
+    },
+    "metricDifferences": {
+      "ENTRY_WITHIN_WINDOW_AFTER_LOSS": [],
+      "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS": [],
+      "WIN_LOSS_HOLDING_DURATION_DIFFERENCE": []
+    },
+    "reviewUnitDifferences": [],
+    "firstStoredAllocation": {
+      "I": "CLOSE",
+      "G": "CLOSE",
+      "F": "OPEN",
+      "D": "CLOSE",
+      "E": "CLOSE",
+      "B": "OPEN",
+      "C": "CLOSE",
+      "A": "OPEN",
+      "H": "CLOSE"
+    },
+    "pairs": {
+      "D/E": {
+        "absoluteDelta": "0",
+        "baselineDelta": null,
+        "baselineEpisodeCount": 0,
+        "baselineMedian": null,
+        "baselineRatio": null,
+        "baselineReason": "INSUFFICIENT_PRIOR_BASELINE",
+        "currency": "USDT",
+        "entryId": "episode_9dad856e2a1cd2f236976befb49953daf6692561d65509d99f263c3c9e23b017",
+        "entryNotional": "300",
+        "lossId": "episode_778866dcc5a6a9aa3d4903ab586583bdf91ee7d3574018716dc8fdf91f1bf50f",
+        "lossNotional": "300",
+        "percentageDelta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "ratio": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "sameDirection": true,
+        "sameInstrument": true
+      },
+      "B/C": {
+        "absoluteDelta": "200",
+        "baselineDelta": null,
+        "baselineEpisodeCount": 1,
+        "baselineMedian": null,
+        "baselineRatio": null,
+        "baselineReason": "INSUFFICIENT_PRIOR_BASELINE",
+        "currency": "USDT",
+        "entryId": "episode_ce990e9a4dfd0a57fb7b9808828b0f65dfc42e4a4de60cc1a34adb581031b886",
+        "entryNotional": "600",
+        "lossId": "episode_b88a7f039e25e6da07643652fb45575953c60913cd282e7dbc992fc02e623818",
+        "lossNotional": "400",
+        "percentageDelta": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "ratio": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "sameDirection": true,
+        "sameInstrument": true
+      },
+      "H/I": {
+        "absoluteDelta": "-600",
+        "baselineDelta": {
+          "denominator": "1",
+          "numerator": "-200"
+        },
+        "baselineEpisodeCount": 5,
+        "baselineMedian": {
+          "denominator": "1",
+          "numerator": "400"
+        },
+        "baselineRatio": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "baselineReason": null,
+        "currency": "USDT",
+        "entryId": "episode_1b2d98bb7f9c3fe00ae86c90f30042f619fabd04c9af8ef4b7680e5718d62b28",
+        "entryNotional": "200",
+        "lossId": "episode_e1ba217b4f8fd20f0027602c67f1022fa0b912e15dac77d428f5c5f5c41772e0",
+        "lossNotional": "800",
+        "percentageDelta": {
+          "denominator": "4",
+          "numerator": "-3"
+        },
+        "ratio": {
+          "denominator": "4",
+          "numerator": "1"
+        },
+        "sameDirection": true,
+        "sameInstrument": true
+      }
+    },
+    "pairDifferences": {
+      "B/C": [],
+      "D/E": [],
+      "H/I": []
+    },
+    "goAnalysisWorkerLogProblems": [],
+    "goApiLogProblems": [],
+    "observerStopped": true,
+    "ownedProcessesStopped": true,
+    "ownedSchemaRemoved": true,
+    "termination": "owned process termination; Windows forced exit is not graceful-drain evidence",
+    "ownedRawStorageAndKeysRemoved": [
+      "go-raw",
+      "core-raw",
+      "go-wrapping-key",
+      "core-wrapping-key",
+      "core-own.p12",
+      "core-shared.p12",
+      "grant-secret",
+      "analysis-input",
+      "analysis-input-key",
+      "analysis-grant-secret"
+    ],
+    "computeSchemaRemoved": true
+  },
+  "attempts": {
+    "stoppedBeforeThisRun": 3,
+    "reason": "SERVICE_STARTUP_FAILED. The contract check passed and one scenario passed each time, then a server (Compute API twice, Go Worker once) could not start because of the socket fault below. No product check failed."
+  },
+  "environment": {
+    "os": "Windows, local",
+    "ipv4SocketFault": "This machine fails IPv4 loopback socket calls at random with WinError 10014. The Go binaries were built with a net package overlay, the JDK and Python were patched and psql was wrapped to repeat the failed call only. Product code was not changed for this.",
+    "startAttempts": "A local driver called the ordinary entry point, contract check included, and repeated a server start up to six more rounds when the socket fault was its only failure. run.startupAttempts lists every attempt.",
+    "goBuild": "Go binaries were built from the clean clone with that overlay, not by the harness."
+  },
+  "databaseRoleNote": "Go logs in with the role that created the disposable schema, and that role is a superuser.",
+  "before": "2026-12-27-service-e2e.json records the failure of Compute main 61d7dd5 and the analysis of the defect."
+}
