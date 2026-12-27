@@ -46,7 +46,7 @@ class DraftSnapshotGateTest(unittest.TestCase):
             OWNER, AUTHORITY, "fixtures/" + FIXTURE,
             "scripts/verify-trading-review-owner-query-draft.py",
             "scripts/verify-trading-review-member-authority-draft.py",
-        ] + [path.relative_to(CONTEXT).as_posix() for path in (CONTEXT / "docs").glob("*.md")]
+        ] + [path.relative_to(CONTEXT).as_posix() for path in (CONTEXT / "docs").rglob("*.md")]
         # Copy optional contract helpers from the same pinned Context checkout.
         # Both pre-list Context and later ADR-087/088 snapshots remain supported.
         for helper in ("scripts/account_list_contract.py", "scripts/book_list_contract.py"):

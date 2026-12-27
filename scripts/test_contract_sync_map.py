@@ -239,6 +239,22 @@ class ContractSyncMapTest(unittest.TestCase):
         with self.assertRaisesRegex(ContractSyncError, "collides"):
             expand_map(self.manifest, self.sources | {"docs/README.md"})
 
+    def test_context_document_folders_are_kept_in_core(self):
+        names = {"docs/INDEX.md", "docs/operations/RUNBOOK.md",
+                 "docs/trading-review/import/drafts/IMPORT_DRAFT.md"}
+        original = expand_map(self.manifest, self.sources)
+        mapped = expand_map(self.manifest, self.sources | names)
+        self.assertEqual({r for r in mapped if r.source not in names}, set(original))
+        self.assertEqual(
+            {(r.source, r.repository, r.target, r.mode) for r in mapped if r.source in names},
+            {(name, "coreApi", name, "text") for name in names},
+        )
+
+    def test_nested_non_markdown_contract_file_still_fails_closed(self):
+        for name in ("docs/trading-review/vector.json", "docs/trading-review/NOTE.md.bak"):
+            with self.subTest(name=name), self.assertRaisesRegex(ContractSyncError, "Unclassified"):
+                expand_map(self.manifest, self.sources | {name})
+
     def test_informational_file_does_not_create_replica(self):
         self.assertFalse(self.targets("AGENTS.md"))
         self.assertFalse(self.targets("fixtures/trading-analytics/verify-v1.mjs"))
@@ -364,13 +380,31 @@ class RevisionProvenanceTest(unittest.TestCase):
             run(roots["coreApi"], "commit", "-qm", "sync")
             self.assertEqual(plan(manifest, context, "HEAD", roots)["repositories"], {})
 
-            (context / "docs" / "RULE.md").unlink()
+            manifest["mappings"][0]["recursive"] = True
+            (context / "docs" / "area").mkdir()
+            (context / "docs" / "RULE.md").rename(context / "docs" / "area" / "RULE.md")
+            run(context, "add", "-A")
+            run(context, "commit", "-qm", "move docs")
+            move = plan(manifest, context, "HEAD", roots)
+            self.assertEqual(
+                {(item["action"], item["target"]) for item in move["repositories"]["coreApi"]},
+                {("add", "docs/area/RULE.md"), ("delete", "docs/RULE.md")},
+            )
+            apply_plan(manifest, context, roots, move, "coreApi")
+            self.assertFalse((roots["coreApi"] / "docs" / "RULE.md").exists())
+            self.assertEqual(
+                (roots["coreApi"] / "docs" / "area" / "RULE.md").read_text(), "second\n")
+            run(roots["coreApi"], "add", "-A")
+            run(roots["coreApi"], "commit", "-qm", "sync move")
+            self.assertEqual(plan(manifest, context, "HEAD", roots)["repositories"], {})
+
+            (context / "docs" / "area" / "RULE.md").unlink()
             run(context, "add", "-A")
             run(context, "commit", "-qm", "remove docs")
             deletion = plan(manifest, context, "HEAD", roots)
             self.assertEqual(deletion["repositories"]["coreApi"][0]["action"], "delete")
             apply_plan(manifest, context, roots, deletion, "coreApi")
-            self.assertFalse((roots["coreApi"] / "docs" / "RULE.md").exists())
+            self.assertFalse((roots["coreApi"] / "docs" / "area" / "RULE.md").exists())
 
 
 if __name__ == "__main__":

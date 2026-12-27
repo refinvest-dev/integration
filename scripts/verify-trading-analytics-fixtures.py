@@ -14,6 +14,8 @@ from typing import Any
 
 import jsonschema
 
+from context_docs import find_context_document, link_target_exists
+
 
 POLICY = "BINANCE_USDS_LINEAR_PERPETUAL_ONE_WAY_V1"
 BUNDLE = "TRADING_BEHAVIOR_METRICS_V1"
@@ -101,14 +103,15 @@ def load_json(path: Path, *, canonical: bool = True) -> Any:
 
 def validate_context(context_path: Path) -> None:
     required = {
-        "docs/DECISIONS.md": [*(f"ADR-0{number}" for number in range(55, 61))],
-        "docs/DOMAIN.md": [*(f"TR-I{number:02d}" for number in range(1, 14))],
-        "docs/TRADING_ANALYTICS.md": [BUNDLE, *DEFINITIONS, "0 < elapsed <= reentryWindow"],
+        "DECISIONS.md": [*(f"ADR-0{number}" for number in range(55, 61))],
+        "DOMAIN.md": [*(f"TR-I{number:02d}" for number in range(1, 14))],
+        "TRADING_ANALYTICS.md": [BUNDLE, *DEFINITIONS, "0 < elapsed <= reentryWindow"],
     }
-    for relative, tokens in required.items():
-        path = context_path / relative
-        if not path.is_file():
-            fail(f"Context contract file is missing: {path}")
+    for name, tokens in required.items():
+        try:
+            path = find_context_document(context_path / "docs", name)
+        except ValueError as error:
+            fail(str(error))
         text = path.read_text(encoding="utf-8")
         for token in tokens:
             if token not in text:
@@ -122,7 +125,7 @@ def validate_markdown_links(root: Path) -> None:
         if "://" in target or target.startswith("#"):
             continue
         resolved = (path.parent / target.split("#", 1)[0]).resolve()
-        if not resolved.exists():
+        if not link_target_exists(resolved):
             fail(f"Broken relative Markdown link: {target}")
 
 

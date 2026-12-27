@@ -23,6 +23,8 @@ from zoneinfo import ZoneInfo
 
 import jsonschema
 
+from context_docs import find_context_document, link_target_exists
+
 
 POLICY = "BINANCE_USDS_LINEAR_PERPETUAL_ONE_WAY_V1"
 TRADE_DIALECT = "BINANCE_USDS_TRADE_HISTORY_V1"
@@ -512,22 +514,29 @@ def validate_raw_v3(root: Path, context_path: Path, *, check_links: bool = True)
     if contract["reconstructionPolicyVersion"] != POLICY or contract["sourceDialectVersionsByArtifactRole"] != {"TRADE_HISTORY": TRADE_DIALECT, "POSITION_HISTORY": POSITION_DIALECT}:
         fail("Product V1 identifiers drifted in raw-v3 index")
     for relative, tokens in {
-        "docs/TRADING_REVIEW.md": [TRADE_DIALECT, POSITION_DIALECT, "coverageCompleteness: NOT_PROVEN"],
-        "docs/TRADING_RECONSTRUCTION.md": [POLICY, "## O. Scenario Tables", "POSITION_SUMMARY_MISSING"],
-        "docs/TRADING_REVIEW_ACCEPTANCE.md": ["TR-ACC-RECON-008", "TR-ACC-RECON-012"],
-        "docs/TRADING_VERSIONING.md": ["adapterVersion", "targetVersionSetHash"],
-        "docs/DECISIONS.md": ["ADR-058", "ADR-059"],
+        "TRADING_REVIEW.md": [TRADE_DIALECT, POSITION_DIALECT, "coverageCompleteness: NOT_PROVEN"],
+        "TRADING_RECONSTRUCTION.md": [POLICY, "## O. Scenario Tables", "POSITION_SUMMARY_MISSING"],
+        "TRADING_REVIEW_ACCEPTANCE.md": ["TR-ACC-RECON-008", "TR-ACC-RECON-012"],
+        "TRADING_VERSIONING.md": ["adapterVersion", "targetVersionSetHash"],
+        "DECISIONS.md": ["ADR-058", "ADR-059"],
         "openapi/core-api.yaml": ["ArtifactCoverage", "evidenceSchemaVersion"],
         "openapi/compute-api.yaml": ["InternalArtifactCoverage", "CanonicalPositionSummaryRecord"],
     }.items():
-        text = (context_path / relative).read_text(encoding="utf-8")
+        try:
+            path = (
+                find_context_document(context_path / "docs", relative)
+                if relative.endswith(".md") else context_path / relative
+            )
+        except ValueError as error:
+            fail(str(error))
+        text = path.read_text(encoding="utf-8")
         for token in tokens:
             if token not in text:
                 fail(f"Context contract token {token!r} missing from {relative}")
     if check_links:
         readme = (root / "README.md").read_text(encoding="utf-8")
         for target in re.findall(r"\[[^]]+\]\(([^)]+)\)", readme):
-            if "://" not in target and not target.startswith("#") and not (root / target.split("#", 1)[0]).resolve().exists():
+            if "://" not in target and not target.startswith("#") and not link_target_exists((root / target.split("#", 1)[0]).resolve()):
                 fail(f"Broken README link: {target}")
 
     schemas = {}

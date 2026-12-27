@@ -88,11 +88,12 @@ def expand_map(
         else:
             directory = safe_path(entry["sourceDirectory"])
             files = entry["files"]
+            recursive = entry.get("recursive", False)
             if isinstance(files, str):
                 names = sorted(
                     name for name in source_files
                     if name.startswith(directory + "/")
-                    and "/" not in name[len(directory) + 1:]
+                    and (recursive or "/" not in name[len(directory) + 1:])
                     and fnmatch.fnmatchcase(name[len(directory) + 1:], files)
                 )
             else:
@@ -110,8 +111,13 @@ def expand_map(
                 repository = target["repository"]
                 if repository not in manifest["repositories"]:
                     raise ContractSyncError(f"Unknown target repository: {repository}")
+                # A recursive entry keeps each file's folder below sourceDirectory.
+                relative = (
+                    source[len(directory) + 1:] if entry.get("recursive")
+                    else PurePosixPath(source).name
+                )
                 destination = target.get("path") or (
-                    target["directory"].rstrip("/") + "/" + PurePosixPath(source).name
+                    target["directory"].rstrip("/") + "/" + relative
                 )
                 destination = safe_path(destination)
                 if destination in entry.get("reservedTargets", []):

@@ -183,6 +183,7 @@
     {
       "sourceDirectory": "docs",
       "files": "*.md",
+      "recursive": true,
       "mode": "text",
       "targets": [
         {
