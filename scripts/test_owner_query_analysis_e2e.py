@@ -3,6 +3,7 @@ from decimal import Decimal
 from fractions import Fraction
 import hashlib
 import json
+import importlib
 import importlib.util
 from pathlib import Path
 import re
@@ -93,7 +94,7 @@ class AnalysisModeTest(unittest.TestCase):
         self.assertEqual("8", env["TRADING_REVIEW_DB_MAX_CONNS"])
 
     def test_nullable_becomes_a_null_type(self):
-        convert = scenario_module().json_schema
+        convert = importlib.import_module("owner_query_contract").json_schema
         self.assertEqual({"type": "string"}, convert({"type": "string", "nullable": False}))
         self.assertEqual({"properties": {"a": {"anyOf": [{"$ref": "#/components/schemas/A"}, {"type": "null"}]}}},
                          convert({"properties": {"a": {"$ref": "#/components/schemas/A", "nullable": True}}}))
