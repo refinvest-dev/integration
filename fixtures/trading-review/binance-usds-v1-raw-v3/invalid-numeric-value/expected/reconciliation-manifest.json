@@ -24,7 +24,7 @@
       "venueExportCompletenessAsserted": false
     }
   ],
-  "canonicalRecordSetHash": "9837237fb2ccc166dbae904ac5aed51c87c6016d05a3a903fb8de3073f3490a4",
+  "canonicalRecordSetHash": "a3e219bac5e5a9d7bb25b01bc441977cc663fefd470bf5317824ca017782545d",
   "cashFlowConservationPassed": null,
   "commonAnalyzableInterval": null,
   "evidenceLinks": [],
@@ -34,7 +34,7 @@
     "failureCode": "FILE_FORMAT_INVALID"
   },
   "inputHash": "9c66184be0f0c0804e200efcda9f8ce5c3a084ecb234c64125efdeadd09d82e3",
-  "manifestHash": "2b28e60b21d487fc4e279c92c9cb230cf74a2127fbe240e9e70b8070169c485a",
+  "manifestHash": "68149478ec7b5d3b9236dc3cf40dfab05f5a4591dfd250a1af7581ba0375223f",
   "manifestVersion": "FIXTURE_METADATA_RECONCILIATION_MANIFEST_V3",
   "orderedExecutionKeysByInstrument": {},
   "quantityConservationPassed": null,

@@ -39,7 +39,7 @@
       },
       "rawOrderId": "842200001501",
       "rawTradeId": "832200001501",
-      "recordHash": "0797720bf9c8c7af027e65922a3400605dab96c14b3d09b4809d4440353a3ef1",
+      "recordHash": "2c941ca5efbfee1648989536184a18836d784794b80bc490f4259247be4dbf20",
       "recordId": "unsupported-position-status:trade:832200001501:execution",
       "recordType": "EXECUTION",
       "side": "BUY",
@@ -56,7 +56,7 @@
           "artifactRole": "TRADE_HISTORY",
           "sourceRecordKey": "trade:RV3F22_SYNTH_A:832200001501",
           "sourceRowNumber": 1,
-          "sourceRowSha256": "b4444dc6769bd37a754c80b050282428a00397c9ef1ae6a35d747ca73d195a02"
+          "sourceRowSha256": "9499aaaadc18779730f5e926aff8251955056264f80daeb462215e69857e190d"
         }
       ],
       "venueSymbol": "RV3F22_SYNTH_A"
@@ -65,7 +65,7 @@
       "feeKind": "ZERO",
       "instrumentId": "BINANCE:USDS_FUTURES:RV3F22_SYNTH_A",
       "occurredAt": "2026-01-02T01:00:01.000000Z",
-      "recordHash": "beec4f10770cc58c7c59c2841d00855d2c39bc5c692499ded478fb11959ccc54",
+      "recordHash": "d1e08cc5ceb1d8a69e6d9cfd1ea95cdeedb5f0852be086023eb5ed066d52b746",
       "recordId": "unsupported-position-status:trade:832200001501:fee",
       "recordType": "FEE",
       "sourceAmount": {
@@ -84,7 +84,7 @@
           "artifactRole": "TRADE_HISTORY",
           "sourceRecordKey": "trade:RV3F22_SYNTH_A:832200001501",
           "sourceRowNumber": 1,
-          "sourceRowSha256": "b4444dc6769bd37a754c80b050282428a00397c9ef1ae6a35d747ca73d195a02"
+          "sourceRowSha256": "9499aaaadc18779730f5e926aff8251955056264f80daeb462215e69857e190d"
         }
       ],
       "venueSymbol": "RV3F22_SYNTH_A"
@@ -99,7 +99,7 @@
         },
         "asset": "USDT"
       },
-      "recordHash": "fa3cb84bd69be09daf2bb385e57886c8c1a4f979ae820baf555094b128c1c34b",
+      "recordHash": "9a2a54cca0729b5ce6399000ab5456253886acd89cc0262611579e12ed8826fc",
       "recordId": "unsupported-position-status:trade:832200001501:pnl",
       "recordType": "VENUE_REPORTED_PNL",
       "sourceEvidenceSnapshotIds": [
@@ -111,7 +111,7 @@
           "artifactRole": "TRADE_HISTORY",
           "sourceRecordKey": "trade:RV3F22_SYNTH_A:832200001501",
           "sourceRowNumber": 1,
-          "sourceRowSha256": "b4444dc6769bd37a754c80b050282428a00397c9ef1ae6a35d747ca73d195a02"
+          "sourceRowSha256": "9499aaaadc18779730f5e926aff8251955056264f80daeb462215e69857e190d"
         }
       ],
       "venueSymbol": "RV3F22_SYNTH_A"
@@ -130,7 +130,7 @@
       },
       "rawOrderId": "842200001502",
       "rawTradeId": "832200001502",
-      "recordHash": "691394219ff200fea16d43748a8e5946f66d66b99530b96041ea3ed113760e0b",
+      "recordHash": "17b80499af9d579ff6d079bda424e10e0905fc354eada3876b833ffd27d636d5",
       "recordId": "unsupported-position-status:trade:832200001502:execution",
       "recordType": "EXECUTION",
       "side": "SELL",
@@ -147,7 +147,7 @@
           "artifactRole": "TRADE_HISTORY",
           "sourceRecordKey": "trade:RV3F22_SYNTH_A:832200001502",
           "sourceRowNumber": 2,
-          "sourceRowSha256": "cf15cc4839b59037090fa730e6b866709917ab68475257cd66518e58187c1bbb"
+          "sourceRowSha256": "eee8d6eed47df59ac50cbb8db85ea37b7e40c8d3b55f3e8b81049ec3332db7f2"
         }
       ],
       "venueSymbol": "RV3F22_SYNTH_A"
@@ -156,7 +156,7 @@
       "feeKind": "ZERO",
       "instrumentId": "BINANCE:USDS_FUTURES:RV3F22_SYNTH_A",
       "occurredAt": "2026-01-02T01:05:01.000000Z",
-      "recordHash": "befb1e131b068e2c074e9f6885c26047637a2b967c5fb7f355b0a86c2b0d72e0",
+      "recordHash": "4d0ae3cd4dcb4314323d000491932aaa148653a4df40843149ec8b6a530ea83c",
       "recordId": "unsupported-position-status:trade:832200001502:fee",
       "recordType": "FEE",
       "sourceAmount": {
@@ -175,7 +175,7 @@
           "artifactRole": "TRADE_HISTORY",
           "sourceRecordKey": "trade:RV3F22_SYNTH_A:832200001502",
           "sourceRowNumber": 2,
-          "sourceRowSha256": "cf15cc4839b59037090fa730e6b866709917ab68475257cd66518e58187c1bbb"
+          "sourceRowSha256": "eee8d6eed47df59ac50cbb8db85ea37b7e40c8d3b55f3e8b81049ec3332db7f2"
         }
       ],
       "venueSymbol": "RV3F22_SYNTH_A"
@@ -190,7 +190,7 @@
         },
         "asset": "USDT"
       },
-      "recordHash": "507b64b2edfc984df78c882faf7d626e96b06b9c91a6072f917d9f967856bba2",
+      "recordHash": "fd29a2ee917a0a9cedb562b7e7eaa11924d3c1b0b871a2158b9624a50c30500c",
       "recordId": "unsupported-position-status:trade:832200001502:pnl",
       "recordType": "VENUE_REPORTED_PNL",
       "sourceEvidenceSnapshotIds": [
@@ -202,7 +202,7 @@
           "artifactRole": "TRADE_HISTORY",
           "sourceRecordKey": "trade:RV3F22_SYNTH_A:832200001502",
           "sourceRowNumber": 2,
-          "sourceRowSha256": "cf15cc4839b59037090fa730e6b866709917ab68475257cd66518e58187c1bbb"
+          "sourceRowSha256": "eee8d6eed47df59ac50cbb8db85ea37b7e40c8d3b55f3e8b81049ec3332db7f2"
         }
       ],
       "venueSymbol": "RV3F22_SYNTH_A"
@@ -236,7 +236,7 @@
         "unscaled": "1"
       },
       "openedAt": "2026-01-02T01:00:00.000000Z",
-      "recordHash": "b143d89ef0ac9af8cf746995ab01fc66ec7fb96283562b493e747bc40c6910e7",
+      "recordHash": "f8571f41d3b7980014e4f7d5d813bfd8bd4a3a39f2a90eaf402fa73fc7e34ac4",
       "recordId": "unsupported-position-status:position:1:summary",
       "recordType": "VENUE_POSITION_SUMMARY",
       "sourceEvidenceSnapshotIds": [
@@ -247,7 +247,7 @@
           "artifactRole": "POSITION_HISTORY",
           "sourceRecordKey": "position:position-history:1",
           "sourceRowNumber": 1,
-          "sourceRowSha256": "1e1d244f7d82b6f606906ced5425900c92de8e59e1d3a766ca6eeb159684d929"
+          "sourceRowSha256": "e48261ed5580be4cdc7370ac94357320d7d73b82aa55d4376434766fc2ceb554"
         }
       ],
       "sourceStatus": "OPEN",
@@ -261,7 +261,7 @@
       "dialect": "BINANCE_USDS_TRADE_HISTORY_V1",
       "evidenceKind": "RETAINED_SNAPSHOT",
       "id": "evidence:unsupported-position-status:trade_history:1",
-      "sourceRowHash": "b4444dc6769bd37a754c80b050282428a00397c9ef1ae6a35d747ca73d195a02",
+      "sourceRowHash": "9499aaaadc18779730f5e926aff8251955056264f80daeb462215e69857e190d",
       "sourceRowNumber": 1
     },
     {
@@ -269,7 +269,7 @@
       "dialect": "BINANCE_USDS_TRADE_HISTORY_V1",
       "evidenceKind": "RETAINED_SNAPSHOT",
       "id": "evidence:unsupported-position-status:trade_history:2",
-      "sourceRowHash": "cf15cc4839b59037090fa730e6b866709917ab68475257cd66518e58187c1bbb",
+      "sourceRowHash": "eee8d6eed47df59ac50cbb8db85ea37b7e40c8d3b55f3e8b81049ec3332db7f2",
       "sourceRowNumber": 2
     },
     {
@@ -277,7 +277,7 @@
       "dialect": "BINANCE_USDS_POSITION_HISTORY_V1",
       "evidenceKind": "RETAINED_SNAPSHOT",
       "id": "evidence:unsupported-position-status:position_history:1",
-      "sourceRowHash": "1e1d244f7d82b6f606906ced5425900c92de8e59e1d3a766ca6eeb159684d929",
+      "sourceRowHash": "e48261ed5580be4cdc7370ac94357320d7d73b82aa55d4376434766fc2ceb554",
       "sourceRowNumber": 1
     }
   ]

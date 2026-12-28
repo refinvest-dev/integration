@@ -39,7 +39,7 @@
       },
       "rawOrderId": "840900000901",
       "rawTradeId": "830900000901",
-      "recordHash": "c4329a87dc09583adef639c214557aed873ff31835dc539881e0b4f126cc96e5",
+      "recordHash": "7fa1983152de2ce6e914cffc025bc56e6c8d69bdea97b71d9ba2704c550123dd",
       "recordId": "left-censored:trade:830900000901:execution",
       "recordType": "EXECUTION",
       "side": "BUY",
@@ -56,7 +56,7 @@
           "artifactRole": "TRADE_HISTORY",
           "sourceRecordKey": "trade:RV3F09_SYNTH_A:830900000901",
           "sourceRowNumber": 1,
-          "sourceRowSha256": "b2a57544824e07e640d731eddf0a76d6cddc4f925c0e02c45b81e14ef15ce283"
+          "sourceRowSha256": "e7c631716fc0520d46dd305f9fed044b9ddae877c6db12fe3d02b91c029be3f7"
         }
       ],
       "venueSymbol": "RV3F09_SYNTH_A"
@@ -65,7 +65,7 @@
       "feeKind": "ZERO",
       "instrumentId": "BINANCE:USDS_FUTURES:RV3F09_SYNTH_A",
       "occurredAt": "2026-01-02T01:00:01.000000Z",
-      "recordHash": "ede64bc0500113acdc9cf14977469c66bd4e1664e785fe45d6e11927643e6a42",
+      "recordHash": "2bc3daf465cb6ec59d5d6d48ffca65934106258c050f0dfd9994c2483056606c",
       "recordId": "left-censored:trade:830900000901:fee",
       "recordType": "FEE",
       "sourceAmount": {
@@ -84,7 +84,7 @@
           "artifactRole": "TRADE_HISTORY",
           "sourceRecordKey": "trade:RV3F09_SYNTH_A:830900000901",
           "sourceRowNumber": 1,
-          "sourceRowSha256": "b2a57544824e07e640d731eddf0a76d6cddc4f925c0e02c45b81e14ef15ce283"
+          "sourceRowSha256": "e7c631716fc0520d46dd305f9fed044b9ddae877c6db12fe3d02b91c029be3f7"
         }
       ],
       "venueSymbol": "RV3F09_SYNTH_A"
@@ -99,7 +99,7 @@
         },
         "asset": "USDT"
       },
-      "recordHash": "18178c4fd2143b6220fb0d44a0bc5ec78f105b1389fa4dfc66d462290930d812",
+      "recordHash": "8e35d86f3f8b25c0a4938c1f606581c6a1d1abd80c61dbf5ea50b09f31d88ac1",
       "recordId": "left-censored:trade:830900000901:pnl",
       "recordType": "VENUE_REPORTED_PNL",
       "sourceEvidenceSnapshotIds": [
@@ -111,7 +111,7 @@
           "artifactRole": "TRADE_HISTORY",
           "sourceRecordKey": "trade:RV3F09_SYNTH_A:830900000901",
           "sourceRowNumber": 1,
-          "sourceRowSha256": "b2a57544824e07e640d731eddf0a76d6cddc4f925c0e02c45b81e14ef15ce283"
+          "sourceRowSha256": "e7c631716fc0520d46dd305f9fed044b9ddae877c6db12fe3d02b91c029be3f7"
         }
       ],
       "venueSymbol": "RV3F09_SYNTH_A"
@@ -145,7 +145,7 @@
         "unscaled": "2"
       },
       "openedAt": "2026-01-02T00:50:00.000000Z",
-      "recordHash": "fa07992159f89579f0d54ce45d34245601c7929b565c90593f2a334821d8154f",
+      "recordHash": "aa2fc01267a4f94b80896dd2d7ded62a64689942186a5b3647d423689e124efd",
       "recordId": "left-censored:position:1:summary",
       "recordType": "VENUE_POSITION_SUMMARY",
       "sourceEvidenceSnapshotIds": [
@@ -156,7 +156,7 @@
           "artifactRole": "POSITION_HISTORY",
           "sourceRecordKey": "position:position-history:1",
           "sourceRowNumber": 1,
-          "sourceRowSha256": "8e669f962534697da28a302b485fac38473e35bc634089c146de70d8db5e88a0"
+          "sourceRowSha256": "2aca3640ed7cc44c22a38a11c0d8b4f00b3ba68f1099819fb6524cc364ce2c68"
         }
       ],
       "sourceStatus": "CLOSED",
@@ -170,7 +170,7 @@
       "dialect": "BINANCE_USDS_TRADE_HISTORY_V1",
       "evidenceKind": "RETAINED_SNAPSHOT",
       "id": "evidence:left-censored:trade_history:1",
-      "sourceRowHash": "b2a57544824e07e640d731eddf0a76d6cddc4f925c0e02c45b81e14ef15ce283",
+      "sourceRowHash": "e7c631716fc0520d46dd305f9fed044b9ddae877c6db12fe3d02b91c029be3f7",
       "sourceRowNumber": 1
     },
     {
@@ -178,7 +178,7 @@
       "dialect": "BINANCE_USDS_POSITION_HISTORY_V1",
       "evidenceKind": "RETAINED_SNAPSHOT",
       "id": "evidence:left-censored:position_history:1",
-      "sourceRowHash": "8e669f962534697da28a302b485fac38473e35bc634089c146de70d8db5e88a0",
+      "sourceRowHash": "2aca3640ed7cc44c22a38a11c0d8b4f00b3ba68f1099819fb6524cc364ce2c68",
       "sourceRowNumber": 1
     }
   ]
