@@ -35,8 +35,8 @@ class RawArtifactDeletionModeTest(unittest.TestCase):
                           "deleteAccountAllowed=True", "deleteBookAllowed=True",
                           "account_delete_allowed=true", "book_delete_allowed=true"):
             self.assertNotIn(forbidden, source)
-        # The Raw-only Worker rejects the legacy Revision and JVM temp roots.
-        self.assertIn('for name in ("REVISION_ROOT", "CORE_TEMP_ROOTS")', source)
+        # The Raw-only Worker uses neither the legacy Revision and JVM temp roots nor the Analysis inputs.
+        self.assertIn('for name in ("REVISION_ROOT", "ANALYSIS_INPUT_ROOT", "CORE_TEMP_ROOTS")', source)
 
 
 if __name__ == "__main__":

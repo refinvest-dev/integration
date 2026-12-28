@@ -70,9 +70,9 @@ COMMIT;""")
         self.sibling.write_bytes(b"fixture")
 
     def worker_launch(self, mode, prefix):
-        # The Raw-only mode rejects the legacy Revision and Core JVM temp roots.
+        # The Raw-only mode uses neither the legacy Revision and Core JVM temp roots nor the Analysis inputs.
         argv, env, ready = super().worker_launch(mode, prefix)
-        for name in ("REVISION_ROOT", "CORE_TEMP_ROOTS"):
+        for name in ("REVISION_ROOT", "ANALYSIS_INPUT_ROOT", "CORE_TEMP_ROOTS"):
             env.pop(prefix + name)
         return argv, env, ready
 

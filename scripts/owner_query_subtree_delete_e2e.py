@@ -75,6 +75,7 @@ COMMIT;""")
         workspaces = core / "workspaces"
         revisions = self.directory / "revisions"
         for path in (core / "staging", core / "objects", workspaces / "control", workspaces / "data", revisions,
+                     self.directory / "analysis-input",
                      native / "objects", native / "go-upload-staging", native / "go-upload-discard", native / "go-upload-locks"):
             path.mkdir(parents=True)
         (native / "go-upload-storage-id").write_text(STORAGE_ID, encoding="ascii")
@@ -91,6 +92,7 @@ COMMIT;""")
         storage_and_compute = {
             "CORE_RAW_ROOT": str(core), "GO_RAW_ROOT": str(native), "STORAGE_ID": STORAGE_ID,
             "CORE_WORKSPACE_ROOT": str(workspaces), "REVISION_ROOT": str(revisions),
+            "ANALYSIS_INPUT_ROOT": str(self.directory / "analysis-input"),
             "CORE_TEMP_ROOTS": str(self.directory / "jvm-tmp"), "COMPUTE_ORIGIN": self.origin,
             "COMPUTE_CA_FILE": str(self.directory / "root-ca.pem"), "POLL_INTERVAL": "100ms",
         }

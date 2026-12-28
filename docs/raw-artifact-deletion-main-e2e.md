@@ -23,7 +23,7 @@ Python이 필요하다. 사용자 checkout을 바꾸지 않으려면 검증할 c
 하네스는 계약 동기화 검사 뒤 분리된 Record·Compute schema, 합성 키와 원본 파일을 준비하고 Core·Go API·Go Raw-only Worker·
 Python Compute를 각각 실행한다. 종료 시 자신이 만든 프로세스와 schema를 정리한다. 실행별 로그와 `evidence.json`은
 `.integration-data/owner-query-service/` 아래에 남는다. 이 모드는 `account-delete`와 같은 Core·Go Worker 빌드와
-Compute 실행 방식을 쓰며 Raw-only의 `TRADING_REVIEW_RAW_ARTIFACT_DELETE_*` 설정에는 Revision 저장소·Core JVM temp root를
+Compute 실행 방식을 쓰며 Raw-only의 `TRADING_REVIEW_RAW_ARTIFACT_DELETE_*` 설정에는 Revision 저장소·분석 입력·Core JVM temp root를
 넘기지 않는다(Go가 거절한다).
 
 Windows 실행 주의: 일부 셸이 설정하는 `NoDefaultCurrentDirectoryInExePath=1`은 하네스의 `cmd /c gradlew.bat`을
