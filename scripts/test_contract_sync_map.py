@@ -242,8 +242,9 @@ class ContractSyncMapTest(unittest.TestCase):
     def test_context_document_folders_are_kept_in_core(self):
         names = {"docs/INDEX.md", "docs/operations/RUNBOOK.md",
                  "docs/trading-review/import/drafts/IMPORT_DRAFT.md"}
-        original = expand_map(self.manifest, self.sources)
-        mapped = expand_map(self.manifest, self.sources | names)
+        before = self.sources - names
+        original = expand_map(self.manifest, before)
+        mapped = expand_map(self.manifest, before | names)
         self.assertEqual({r for r in mapped if r.source not in names}, set(original))
         self.assertEqual(
             {(r.source, r.repository, r.target, r.mode) for r in mapped if r.source in names},
