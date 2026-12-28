@@ -1,6 +1,6 @@
 # Trading Review Go integration 준비
 
-설계 정본은 context의 [서비스 경계](https://github.com/refinvest-dev/context/blob/main/docs/TRADING_REVIEW_SERVICE_BOUNDARY.md)/ADR-072,
+설계 정본은 context의 [서비스 경계](https://github.com/refinvest-dev/context/blob/main/docs/trading-review/TRADING_REVIEW_SERVICE_BOUNDARY.md)/ADR-072,
 Go 구현 설계는 [ARCHITECTURE.md](https://github.com/refinvest-dev/trading-review-api/blob/main/ARCHITECTURE.md)다.
 로컬 checkout 경로는 integration 저장소 루트 기준 `../context`, `../trading-review-api/trading-review-api`다.
 이 문서는 integration 후속 작업만 소유한다. 현재 Go 서버/검증 자동화가 구현됐다는 의미가 아니다.
