@@ -1,0 +1,1094 @@
+{
+  "summary": "PASS, 27 scenarios, with the contract check. Context, Core, Go, Compute and Web are at their mains; Core includes refinvest-dev/core-api#221.",
+  "run": {
+    "result": "PASS",
+    "scenarios": {
+      "core_without_the_nine_settings_serves_none_of_the_operations": "PASS",
+      "the_trades_are_imported_and_normalized_with_result_v1_and_v2": "PASS",
+      "missing_csrf_foreign_member_and_absent_revision_admit_nothing": "PASS",
+      "a_revision_of_normalization_result_v1_cannot_be_analysed": "PASS",
+      "a_period_with_more_trades_than_the_limit_is_refused_with_both_numbers": "PASS",
+      "core_relays_an_admission_and_go_creates_one_pending_run": "PASS",
+      "without_the_go_analysis_worker_the_run_waits_and_its_result_is_not_available": "PASS",
+      "the_go_analysis_worker_prepares_the_inputs_and_creates_one_compute_job": "PASS",
+      "compute_calculates_and_go_publishes_and_acknowledges_the_result": "PASS",
+      "review_and_the_three_metrics_have_the_values_worked_out_by_hand": "PASS",
+      "review_units_are_the_nine_trades_of_the_period_and_the_tenth_is_not_found": "PASS",
+      "pairs_have_the_values_worked_out_by_hand_page_by_page": "PASS",
+      "evidence_leads_each_of_the_nine_trades_to_its_own_uploaded_rows": "PASS",
+      "evidence_pages_hold_whole_allocations_and_repeat_the_values_around_them": "PASS",
+      "evidence_names_every_role_the_filtered_lists_give_the_trade": "PASS",
+      "evidence_of_the_trade_outside_the_period_is_not_found": "PASS",
+      "the_same_key_returns_the_run_and_another_request_with_it_conflicts": "PASS",
+      "a_new_key_with_the_same_analysis_joins_the_completed_run": "PASS",
+      "a_second_run_admitted_while_the_workers_run_completes_and_keeps_the_latest_analysis": "PASS",
+      "unauthenticated_reads_are_401_and_another_member_finds_nothing": "PASS",
+      "core_authority_is_decided_for_each_operation_alone": "PASS",
+      "go_caller_permission_is_decided_for_each_operation_alone": "PASS",
+      "an_absent_go_api_is_502_for_every_operation_and_all_recover": "PASS",
+      "evidence_survives_the_deletion_of_the_uploaded_file_and_says_it_is_gone": "PASS",
+      "a_member_blocked_during_reads_gets_whole_pages_before_and_none_after": "PASS",
+      "a_book_deleted_during_reads_gives_whole_pages_before_and_none_after": "PASS",
+      "workers_stay_ready_and_go_logs_hold_no_credential": "PASS"
+    },
+    "startupAttempts": [
+      {
+        "service": "core-analysis-unselected",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "core-analysis-selected",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "compute-api",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go-worker",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go-normalization-v1",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go-normalization-v2",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go-analysis-worker",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go-denies-even",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go-denies-odd",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go-after-outage",
+        "attempt": 1,
+        "result": "READY"
+      },
+      {
+        "service": "go-raw-deletion-worker",
+        "attempt": 1,
+        "result": "READY"
+      }
+    ],
+    "contractSync": "PASS",
+    "analysisMigrationFiles": [
+      "member-authority-analysis-admit-candidate.sql",
+      "0011_run_identity_guard.sql",
+      "0001_account_deletion_inventory.sql",
+      "0002_session_deletion_inventory.sql",
+      "0003_run_identities_book_deletion_inventory.sql",
+      "0004_run_admission.sql",
+      "0005_run_deletion.sql",
+      "0006_run_list_index.sql",
+      "0007_input_artifacts.sql",
+      "0008_input_grants.sql",
+      "0009_dispatch_submission.sql",
+      "0010_run_runtime_deletion.sql",
+      "0011_run_polling.sql",
+      "0012_result_storage.sql",
+      "0013_run_cancellation_due.sql",
+      "0014_result_receipt.sql",
+      "0015_result_pairs.sql",
+      "0012_latest_analysis_run.sql",
+      "member-authority-source-artifact-delete-candidate.sql",
+      "member-authority-book-delete-candidate.sql",
+      "0002_book_deletion_parents.sql",
+      "0008_raw_artifact_deletion_details.sql",
+      "0009_raw_deletion_normalization_inventory.sql",
+      "0010_import_session_deletion.sql",
+      "reprocessing.sql"
+    ],
+    "coreMode": "ordinary-main-go-analysis",
+    "authorityHop": "Core Main -> Go Main -> local TLS observer -> Core Main",
+    "testInitializer": false,
+    "operationalActivation": false,
+    "pinCatalog": "synthetic release for the executable Compute VersionSet; not an approved release",
+    "versionSetHash": "57ba3901d9aa9cf9264ecefde6d5277d2310bcd0164760f08bcfee591971b2fd",
+    "coreNormalizationScheduler": "refinvest.trading-review.normalization.scheduler-enabled=false",
+    "goWorkerNonDefaultSettings": {
+      "INTERVAL": "500ms",
+      "POLL_INTERVAL": "500ms"
+    },
+    "analyticsVersionSet": "value of the fixed admission vector; not an approved set",
+    "analyticsVersionSetHash": "77d20915f6440914bc08e38b86649ca3e3eef9cb197c1f1086fe8d10d714672d",
+    "maxTradesOfThisRun": 9,
+    "goBinarySha256": "cbe5b6f1bba63225029f54331dda52aef0365f6eaf1f858924f239ccd304eda3",
+    "harnessSourceSha256": "8d72b9c5c6e1fc82fd16608ca5f3d35fe59ce06f801704392ac655333450376a",
+    "jvmTemporaryDirectoryIsolated": true,
+    "revisions": {
+      "context": "68949b5b618f9c099c7c771ccca16185e26dcd7c",
+      "core": "843e4784d57fa2e957211789f2182560bb0b752f",
+      "go": "4958dbb3805244dfbd3a8b84dd69a39b91dc5c1d",
+      "integration": "7d8d8d6ec2742afa0b390a2e43f611fbee3470b4",
+      "compute": "4deca52ce4abf038a39031413fe7c63a57e4d173",
+      "web": "96fc27fed171cda3487ace6177f5ab628cfaeeaf"
+    },
+    "sourceDirty": {
+      "context": false,
+      "core": false,
+      "go": false,
+      "integration": false,
+      "compute": false,
+      "web": false
+    },
+    "coreBootJarSha256": "a7e2d5c8d6e3d04d3f1ed0746a758fa905410c2249fa0531ac5f7d8dd4c2d5f5",
+    "goWorkerBinarySha256": "f63d9dec2b924dcc22d1ef3805063caf0840aa432a6c7e05e80bea0e443bd2f6",
+    "beanSelections": [
+      {
+        "relay": true,
+        "compute": true,
+        "ImportValidateProxyController": 1,
+        "ImportValidateProxyHeadersFilter": 1,
+        "LegacyTradingImportValidateController": 0,
+        "TradingNormalizationDispatchScheduler": 0,
+        "ComputeDispatchScheduler": 1,
+        "AnalysisProxyHeadersFilter": 0,
+        "AnalysisAdmitProxyController": 0,
+        "AnalysisRunReadProxyController": 0,
+        "AnalysisRunsListProxyController": 0,
+        "AnalysisReviewReadProxyController": 0,
+        "AnalysisMetricReadProxyController": 0,
+        "AnalysisMetricPairsListProxyController": 0,
+        "AnalysisReviewUnitsListProxyController": 0,
+        "AnalysisReviewUnitReadProxyController": 0,
+        "AnalysisReviewUnitEvidenceReadProxyController": 0
+      },
+      {
+        "relay": true,
+        "compute": true,
+        "ImportValidateProxyController": 1,
+        "ImportValidateProxyHeadersFilter": 1,
+        "LegacyTradingImportValidateController": 0,
+        "TradingNormalizationDispatchScheduler": 0,
+        "ComputeDispatchScheduler": 1,
+        "AnalysisProxyHeadersFilter": 1,
+        "AnalysisAdmitProxyController": 1,
+        "AnalysisRunReadProxyController": 1,
+        "AnalysisRunsListProxyController": 1,
+        "AnalysisReviewReadProxyController": 1,
+        "AnalysisMetricReadProxyController": 1,
+        "AnalysisMetricPairsListProxyController": 1,
+        "AnalysisReviewUnitsListProxyController": 1,
+        "AnalysisReviewUnitReadProxyController": 1,
+        "AnalysisReviewUnitEvidenceReadProxyController": 1
+      }
+    ],
+    "contractProblems": {
+      "runTradingAnalysis": [],
+      "pollTradingAnalysisStatus": [],
+      "getTradingReview": [],
+      "getBehaviorMetric": [],
+      "listReviewUnits": [],
+      "getReviewUnit": [],
+      "listExposureChangePairs": [],
+      "getReviewUnitEvidence": [],
+      "listTradingAnalysisRuns": []
+    },
+    "submitted": {
+      "state": {
+        "run": "RUNNING",
+        "stage": "DISPATCHING",
+        "failure": null,
+        "dispatch": "SUBMITTED",
+        "lastFailure": null,
+        "inputsBound": 1,
+        "job": true,
+        "result": null,
+        "ack": null
+      },
+      "job": [
+        {
+          "status": "PENDING",
+          "attempts": 1,
+          "resultHash": null,
+          "payloadSha256": null,
+          "acknowledged": false
+        }
+      ],
+      "publicStatus": "RUNNING",
+      "publicStage": "DISPATCHING"
+    },
+    "completed": {
+      "first": {
+        "state": {
+          "run": "COMPLETED",
+          "stage": "TERMINAL",
+          "failure": null,
+          "dispatch": "PUBLISHED",
+          "lastFailure": null,
+          "inputsBound": 1,
+          "job": true,
+          "result": "PUBLISHED",
+          "ack": "ACKED"
+        },
+        "job": [
+          {
+            "status": "COMPLETED",
+            "attempts": 1,
+            "resultHash": "3de970fa224df8580a22ffd72efdade22f7e70431e2f976d7d83627856042859",
+            "payloadSha256": "e6f13168a12bd1c8c6e66f91d5cb29423825dfeb40c1053fd52f8a374e582aeb",
+            "acknowledged": true
+          }
+        ],
+        "inputGrants": {
+          "ledgerRevisionContent": {
+            "issued": 1,
+            "consumed": 1
+          },
+          "reconciliationManifest": {
+            "issued": 1,
+            "consumed": 1
+          }
+        },
+        "stored": {
+          "result_id": "395857918215479296",
+          "status": "PUBLISHED",
+          "payload_sha256": "e6f13168a12bd1c8c6e66f91d5cb29423825dfeb40c1053fd52f8a374e582aeb",
+          "result_hash": "3de970fa224df8580a22ffd72efdade22f7e70431e2f976d7d83627856042859",
+          "evidence_hash": "87a22857a8ef55e948808a3a00602330150524d61b243906aa4bdf03f471d34c"
+        }
+      },
+      "second": {
+        "state": {
+          "run": "COMPLETED",
+          "stage": "TERMINAL",
+          "failure": null,
+          "dispatch": "PUBLISHED",
+          "lastFailure": null,
+          "inputsBound": 1,
+          "job": true,
+          "result": "PUBLISHED",
+          "ack": "ACKED"
+        },
+        "job": [
+          {
+            "status": "COMPLETED",
+            "attempts": 1,
+            "resultHash": "98024673f9bd3a06147e60d1bba3fda54fccacac32771ef1213e29af7e7bc533",
+            "payloadSha256": "b6db95e837aa54a0b9c7f101d6048c60a3db035f832097b09f8d11db120651fc",
+            "acknowledged": true
+          }
+        ],
+        "inputGrants": {
+          "ledgerRevisionContent": {
+            "issued": 1,
+            "consumed": 1
+          },
+          "reconciliationManifest": {
+            "issued": 1,
+            "consumed": 1
+          }
+        },
+        "stored": {
+          "result_id": "395857962645741568",
+          "status": "PUBLISHED",
+          "payload_sha256": "b6db95e837aa54a0b9c7f101d6048c60a3db035f832097b09f8d11db120651fc",
+          "result_hash": "98024673f9bd3a06147e60d1bba3fda54fccacac32771ef1213e29af7e7bc533",
+          "evidence_hash": "87a22857a8ef55e948808a3a00602330150524d61b243906aa4bdf03f471d34c"
+        }
+      }
+    },
+    "metrics": {
+      "ENTRY_WITHIN_WINDOW_AFTER_LOSS": {
+        "differentInstrumentRelatedEntryCount": 0,
+        "differentSymbolCount": 0,
+        "elapsedTimeDistribution": {
+          "count": 3,
+          "maximum": {
+            "denominator": "1",
+            "numerator": "900000000"
+          },
+          "mean": {
+            "denominator": "1",
+            "numerator": "520000000"
+          },
+          "median": {
+            "denominator": "1",
+            "numerator": "600000000"
+          },
+          "minimum": {
+            "denominator": "1",
+            "numerator": "60000000"
+          },
+          "p25": {
+            "denominator": "1",
+            "numerator": "60000000"
+          },
+          "p75": {
+            "denominator": "1",
+            "numerator": "900000000"
+          }
+        },
+        "eligibleLossCount": 4,
+        "entryWithinWindowRate": {
+          "denominator": "4",
+          "numerator": "3"
+        },
+        "lossWithEntryCount": 3,
+        "relatedEntryCount": 3,
+        "sameInstrumentRelatedEntryCount": 3,
+        "sameSymbolCount": 3
+      },
+      "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS": {
+        "absoluteDeltaByCurrency": [
+          {
+            "currency": "USDT",
+            "distribution": {
+              "count": 3,
+              "maximum": {
+                "denominator": "1",
+                "numerator": "200"
+              },
+              "mean": {
+                "denominator": "3",
+                "numerator": "-400"
+              },
+              "median": {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              "minimum": {
+                "denominator": "1",
+                "numerator": "-600"
+              },
+              "p25": {
+                "denominator": "1",
+                "numerator": "-600"
+              },
+              "p75": {
+                "denominator": "1",
+                "numerator": "200"
+              }
+            }
+          }
+        ],
+        "decreasedCount": 1,
+        "equalCount": 1,
+        "increasedCount": 1,
+        "medianNextEntryVsLossEpisodeRatio": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "pairCount": 3,
+        "percentageDeltaDistribution": {
+          "count": 3,
+          "maximum": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "mean": {
+            "denominator": "12",
+            "numerator": "-1"
+          },
+          "median": {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          "minimum": {
+            "denominator": "4",
+            "numerator": "-3"
+          },
+          "p25": {
+            "denominator": "4",
+            "numerator": "-3"
+          },
+          "p75": {
+            "denominator": "2",
+            "numerator": "1"
+          }
+        },
+        "ratioDistribution": {
+          "count": 3,
+          "maximum": {
+            "denominator": "2",
+            "numerator": "3"
+          },
+          "mean": {
+            "denominator": "12",
+            "numerator": "11"
+          },
+          "median": {
+            "denominator": "1",
+            "numerator": "1"
+          },
+          "minimum": {
+            "denominator": "4",
+            "numerator": "1"
+          },
+          "p25": {
+            "denominator": "4",
+            "numerator": "1"
+          },
+          "p75": {
+            "denominator": "2",
+            "numerator": "3"
+          }
+        }
+      },
+      "WIN_LOSS_HOLDING_DURATION_DIFFERENCE": {
+        "breakevenCount": 0,
+        "lossCount": 4,
+        "lossDistribution": {
+          "count": 4,
+          "maximum": {
+            "denominator": "1",
+            "numerator": "3000000000"
+          },
+          "mean": {
+            "denominator": "1",
+            "numerator": "1950000000"
+          },
+          "median": {
+            "denominator": "1",
+            "numerator": "1800000000"
+          },
+          "minimum": {
+            "denominator": "1",
+            "numerator": "1200000000"
+          },
+          "p25": {
+            "denominator": "1",
+            "numerator": "1200000000"
+          },
+          "p75": {
+            "denominator": "1",
+            "numerator": "1800000000"
+          }
+        },
+        "medianDifferenceMicroseconds": {
+          "denominator": "1",
+          "numerator": "1200000000"
+        },
+        "medianRatio": {
+          "denominator": "1",
+          "numerator": "3"
+        },
+        "medianRatioReason": null,
+        "unavailableCount": 0,
+        "winCount": 5,
+        "winDistribution": {
+          "count": 5,
+          "maximum": {
+            "denominator": "1",
+            "numerator": "1800000000"
+          },
+          "mean": {
+            "denominator": "1",
+            "numerator": "960000000"
+          },
+          "median": {
+            "denominator": "1",
+            "numerator": "600000000"
+          },
+          "minimum": {
+            "denominator": "1",
+            "numerator": "600000000"
+          },
+          "p25": {
+            "denominator": "1",
+            "numerator": "600000000"
+          },
+          "p75": {
+            "denominator": "1",
+            "numerator": "1200000000"
+          }
+        }
+      }
+    },
+    "metricDifferences": {
+      "ENTRY_WITHIN_WINDOW_AFTER_LOSS": [],
+      "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS": [],
+      "WIN_LOSS_HOLDING_DURATION_DIFFERENCE": []
+    },
+    "reviewUnitDifferences": [],
+    "firstStoredAllocation": {
+      "I": "CLOSE",
+      "G": "CLOSE",
+      "F": "OPEN",
+      "D": "CLOSE",
+      "E": "CLOSE",
+      "B": "OPEN",
+      "C": "CLOSE",
+      "A": "OPEN",
+      "H": "CLOSE"
+    },
+    "pairs": {
+      "D/E": {
+        "absoluteDelta": "0",
+        "baselineDelta": null,
+        "baselineEpisodeCount": 0,
+        "baselineMedian": null,
+        "baselineRatio": null,
+        "baselineReason": "INSUFFICIENT_PRIOR_BASELINE",
+        "currency": "USDT",
+        "entryId": "episode_9dad856e2a1cd2f236976befb49953daf6692561d65509d99f263c3c9e23b017",
+        "entryNotional": "300",
+        "lossId": "episode_778866dcc5a6a9aa3d4903ab586583bdf91ee7d3574018716dc8fdf91f1bf50f",
+        "lossNotional": "300",
+        "percentageDelta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "ratio": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "sameDirection": true,
+        "sameInstrument": true
+      },
+      "B/C": {
+        "absoluteDelta": "200",
+        "baselineDelta": null,
+        "baselineEpisodeCount": 1,
+        "baselineMedian": null,
+        "baselineRatio": null,
+        "baselineReason": "INSUFFICIENT_PRIOR_BASELINE",
+        "currency": "USDT",
+        "entryId": "episode_ce990e9a4dfd0a57fb7b9808828b0f65dfc42e4a4de60cc1a34adb581031b886",
+        "entryNotional": "600",
+        "lossId": "episode_b88a7f039e25e6da07643652fb45575953c60913cd282e7dbc992fc02e623818",
+        "lossNotional": "400",
+        "percentageDelta": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "ratio": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "sameDirection": true,
+        "sameInstrument": true
+      },
+      "H/I": {
+        "absoluteDelta": "-600",
+        "baselineDelta": {
+          "denominator": "1",
+          "numerator": "-200"
+        },
+        "baselineEpisodeCount": 5,
+        "baselineMedian": {
+          "denominator": "1",
+          "numerator": "400"
+        },
+        "baselineRatio": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "baselineReason": null,
+        "currency": "USDT",
+        "entryId": "episode_1b2d98bb7f9c3fe00ae86c90f30042f619fabd04c9af8ef4b7680e5718d62b28",
+        "entryNotional": "200",
+        "lossId": "episode_e1ba217b4f8fd20f0027602c67f1022fa0b912e15dac77d428f5c5f5c41772e0",
+        "lossNotional": "800",
+        "percentageDelta": {
+          "denominator": "4",
+          "numerator": "-3"
+        },
+        "ratio": {
+          "denominator": "4",
+          "numerator": "1"
+        },
+        "sameDirection": true,
+        "sameInstrument": true
+      }
+    },
+    "pairDifferences": {
+      "B/C": [],
+      "D/E": [],
+      "H/I": []
+    },
+    "evidenceDifferences": [
+      [],
+      [],
+      []
+    ],
+    "sourceRowHashOf": [
+      "CSV_LINE"
+    ],
+    "evidenceExample": {
+      "analysisRunId": "395857849974149120",
+      "reviewUnitId": "episode_1b2d98bb7f9c3fe00ae86c90f30042f619fabd04c9af8ef4b7680e5718d62b28",
+      "ledgerRevisionId": "a149a882-5d07-4033-87d1-0f9d21f89235",
+      "evidenceSchemaVersion": "TRADING_REVIEW_EVIDENCE_V1",
+      "memberships": [
+        {
+          "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+          "role": "COMPARISON",
+          "exclusionReason": null
+        },
+        {
+          "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+          "role": "EXCLUDED",
+          "exclusionReason": "OUTCOME_NOT_LOSS"
+        },
+        {
+          "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+          "role": "RELATED_ENTRY",
+          "exclusionReason": null
+        },
+        {
+          "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+          "role": "RELATION_CANDIDATE",
+          "exclusionReason": null
+        },
+        {
+          "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+          "role": "COMPARISON",
+          "exclusionReason": null
+        },
+        {
+          "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+          "role": "EXCLUDED",
+          "exclusionReason": "OUTCOME_NOT_LOSS"
+        },
+        {
+          "metricId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+          "role": "SUBJECT",
+          "exclusionReason": null
+        }
+      ],
+      "directEvidence": [
+        {
+          "tradingRecord": {
+            "recordId": "position_summary_ef884d1f496c112c25e4fc1ee0890aca75534636af0ebac5fa7e4a69a6701bbd",
+            "recordType": "VENUE_POSITION_SUMMARY",
+            "occurredAt": null,
+            "openedAt": "2026-01-02T07:31:00Z",
+            "closedAt": "2026-01-02T07:41:00Z",
+            "price": null,
+            "sourceEvidenceSnapshotId": "source_evidence_7c6407b98f6d5e7e984719b9733438aff272894958d4c0649df7d5a3f2efc9c5"
+          },
+          "sourceEvidence": {
+            "id": "source_evidence_7c6407b98f6d5e7e984719b9733438aff272894958d4c0649df7d5a3f2efc9c5",
+            "artifactId": "395857812242190336",
+            "artifactRole": "POSITION_HISTORY",
+            "sourceRowNumber": 9,
+            "sourceRowHash": "6172388f26cecbb9b9d2969aa7ef33b8f8d6076c070221732088df848c924c24",
+            "dialect": "BINANCE_USDS_POSITION_HISTORY_V1",
+            "evidenceKind": "RETAINED_SNAPSHOT",
+            "rawAvailability": "AVAILABLE",
+            "rawReparseAvailable": true,
+            "maskingPolicyVersion": "SOURCE_EVIDENCE_MASK_V1",
+            "maskedTradeId": null,
+            "maskedOrderId": null,
+            "allowlistedFields": [
+              {
+                "name": "Avg. Close Price",
+                "value": "101.00"
+              },
+              {
+                "name": "Closed",
+                "value": "2026-01-02 16:41:00"
+              },
+              {
+                "name": "Closed Vol.",
+                "value": "2"
+              },
+              {
+                "name": "Closing PNL",
+                "value": "2.00"
+              },
+              {
+                "name": "Entry Price",
+                "value": "100.00"
+              },
+              {
+                "name": "Margin Mode",
+                "value": "Isolated"
+              },
+              {
+                "name": "Max Open Interest",
+                "value": "2"
+              },
+              {
+                "name": "Opened",
+                "value": "2026-01-02 16:31:00"
+              },
+              {
+                "name": "Position Side",
+                "value": "Long"
+              },
+              {
+                "name": "Status",
+                "value": "Closed"
+              },
+              {
+                "name": "Symbol",
+                "value": "RV3F38_SYNTH_A"
+              }
+            ],
+            "capturedAt": "2026-12-28T08:37:39.983957Z"
+          }
+        }
+      ],
+      "total": 2,
+      "items": [
+        {
+          "allocationId": "allocation_21a43d8b5aa766b2e02c52a17ee1c02b07cd390548eae62d43719d59e3ca0d4c",
+          "allocation": {
+            "tradingRecordId": "execution_bf84275d104f6ce8eab0b681c4a3ddda006fd43f7e9665b6c62e1b88bf6b373d",
+            "action": "CLOSE",
+            "allocatedQuantity": {
+              "value": "2",
+              "sourceScale": 0
+            },
+            "allocatedFee": {
+              "amount": "0.1",
+              "currency": "USDT",
+              "sourceScale": 2
+            },
+            "allocatedReportedPnl": {
+              "amount": "2",
+              "currency": "USDT",
+              "sourceScale": 2
+            }
+          },
+          "records": [
+            {
+              "recordId": "execution_bf84275d104f6ce8eab0b681c4a3ddda006fd43f7e9665b6c62e1b88bf6b373d",
+              "recordType": "EXECUTION",
+              "occurredAt": "2026-01-02T07:41:00Z",
+              "openedAt": null,
+              "closedAt": null,
+              "price": {
+                "value": "101",
+                "sourceScale": 2
+              },
+              "sourceEvidenceSnapshotId": "source_evidence_81c89e73f25834c73025beac014e6f4333d324f5f49faac48b6bc4bf47992856"
+            },
+            {
+              "recordId": "fee_bab93ed471c76fbe77a48b0163a6d8fae9d7e798b704b80481748a004d17975c",
+              "recordType": "FEE",
+              "occurredAt": "2026-01-02T07:41:00Z",
+              "openedAt": null,
+              "closedAt": null,
+              "price": null,
+              "sourceEvidenceSnapshotId": "source_evidence_81c89e73f25834c73025beac014e6f4333d324f5f49faac48b6bc4bf47992856"
+            },
+            {
+              "recordId": "pnl_077a0d2c3249a8df6aeba109aec915091d4f3f3430fc7240955ee6995f1e58d9",
+              "recordType": "VENUE_REPORTED_PNL",
+              "occurredAt": "2026-01-02T07:41:00Z",
+              "openedAt": null,
+              "closedAt": null,
+              "price": null,
+              "sourceEvidenceSnapshotId": "source_evidence_81c89e73f25834c73025beac014e6f4333d324f5f49faac48b6bc4bf47992856"
+            }
+          ],
+          "sourceEvidence": [
+            {
+              "id": "source_evidence_81c89e73f25834c73025beac014e6f4333d324f5f49faac48b6bc4bf47992856",
+              "artifactId": "395857811743068160",
+              "artifactRole": "TRADE_HISTORY",
+              "sourceRowNumber": 18,
+              "sourceRowHash": "efe256628e2a5f601f7ea6d4fbc8b13b1c1be9daae05b9a20870a2651995871c",
+              "dialect": "BINANCE_USDS_TRADE_HISTORY_V1",
+              "evidenceKind": "RETAINED_SNAPSHOT",
+              "rawAvailability": "AVAILABLE",
+              "rawReparseAvailable": true,
+              "maskingPolicyVersion": "SOURCE_EVIDENCE_MASK_V1",
+              "maskedTradeId": "tra_1c6402b34db9691ca643040a",
+              "maskedOrderId": "ord_ab5531077b9bc08ea0940d77",
+              "allowlistedFields": [
+                {
+                  "name": "Amount",
+                  "value": "202.00"
+                },
+                {
+                  "name": "Buyer",
+                  "value": "false"
+                },
+                {
+                  "name": "Fee",
+                  "value": "0.10USDT"
+                },
+                {
+                  "name": "Maker",
+                  "value": "false"
+                },
+                {
+                  "name": "Price",
+                  "value": "101.00"
+                },
+                {
+                  "name": "Quantity",
+                  "value": "2"
+                },
+                {
+                  "name": "Realized Profit",
+                  "value": "2.00"
+                },
+                {
+                  "name": "Side",
+                  "value": "SELL"
+                },
+                {
+                  "name": "Symbol",
+                  "value": "RV3F38_SYNTH_A"
+                },
+                {
+                  "name": "Time",
+                  "value": "2026-01-02 16:41:00"
+                }
+              ],
+              "capturedAt": "2026-12-28T08:37:39.983957Z"
+            }
+          ]
+        },
+        {
+          "allocationId": "allocation_a3ea83f565d257f55bc281445ce563bbeb282365c7a0d6f09c417d438ada3db8",
+          "allocation": {
+            "tradingRecordId": "execution_624c8be12301f1433110aa09f1c904c5c9a5beca829eb53c2fe0e0c4b4970373",
+            "action": "OPEN",
+            "allocatedQuantity": {
+              "value": "2",
+              "sourceScale": 0
+            },
+            "allocatedFee": {
+              "amount": "0.1",
+              "currency": "USDT",
+              "sourceScale": 2
+            },
+            "allocatedReportedPnl": {
+              "amount": "0",
+              "currency": "USDT",
+              "sourceScale": 0
+            }
+          },
+          "records": [
+            {
+              "recordId": "execution_624c8be12301f1433110aa09f1c904c5c9a5beca829eb53c2fe0e0c4b4970373",
+              "recordType": "EXECUTION",
+              "occurredAt": "2026-01-02T07:31:00Z",
+              "openedAt": null,
+              "closedAt": null,
+              "price": {
+                "value": "100",
+                "sourceScale": 2
+              },
+              "sourceEvidenceSnapshotId": "source_evidence_7fedb6e21e132f6018f6a6aeeadf7518a41a289fcf91b6041c15478b7916b9dc"
+            },
+            {
+              "recordId": "fee_e2d5337f2f3d016eaac3f9c8b3f345bfdecce633efb529ba0e91f07970c1fc7b",
+              "recordType": "FEE",
+              "occurredAt": "2026-01-02T07:31:00Z",
+              "openedAt": null,
+              "closedAt": null,
+              "price": null,
+              "sourceEvidenceSnapshotId": "source_evidence_7fedb6e21e132f6018f6a6aeeadf7518a41a289fcf91b6041c15478b7916b9dc"
+            },
+            {
+              "recordId": "pnl_65c4493d4df4c5af5f8a00aa6a9602f9cf6aba1709eebe5eb3f48b25a9dfe8c3",
+              "recordType": "VENUE_REPORTED_PNL",
+              "occurredAt": "2026-01-02T07:31:00Z",
+              "openedAt": null,
+              "closedAt": null,
+              "price": null,
+              "sourceEvidenceSnapshotId": "source_evidence_7fedb6e21e132f6018f6a6aeeadf7518a41a289fcf91b6041c15478b7916b9dc"
+            }
+          ],
+          "sourceEvidence": [
+            {
+              "id": "source_evidence_7fedb6e21e132f6018f6a6aeeadf7518a41a289fcf91b6041c15478b7916b9dc",
+              "artifactId": "395857811743068160",
+              "artifactRole": "TRADE_HISTORY",
+              "sourceRowNumber": 17,
+              "sourceRowHash": "5f843b12cabb3842fff4e868a87a8662fd5aa2c5732b5d9be0e7c8e08425f48f",
+              "dialect": "BINANCE_USDS_TRADE_HISTORY_V1",
+              "evidenceKind": "RETAINED_SNAPSHOT",
+              "rawAvailability": "AVAILABLE",
+              "rawReparseAvailable": true,
+              "maskingPolicyVersion": "SOURCE_EVIDENCE_MASK_V1",
+              "maskedTradeId": "tra_9da86a2c00c8c78ed0544e73",
+              "maskedOrderId": "ord_55fe0f51f9f540ddba8e8a87",
+              "allowlistedFields": [
+                {
+                  "name": "Amount",
+                  "value": "200.00"
+                },
+                {
+                  "name": "Buyer",
+                  "value": "true"
+                },
+                {
+                  "name": "Fee",
+                  "value": "0.10USDT"
+                },
+                {
+                  "name": "Maker",
+                  "value": "false"
+                },
+                {
+                  "name": "Price",
+                  "value": "100.00"
+                },
+                {
+                  "name": "Quantity",
+                  "value": "2"
+                },
+                {
+                  "name": "Realized Profit",
+                  "value": "0"
+                },
+                {
+                  "name": "Side",
+                  "value": "BUY"
+                },
+                {
+                  "name": "Symbol",
+                  "value": "RV3F38_SYNTH_A"
+                },
+                {
+                  "name": "Time",
+                  "value": "2026-01-02 16:31:00"
+                }
+              ],
+              "capturedAt": "2026-12-28T08:37:39.983957Z"
+            }
+          ]
+        }
+      ]
+    },
+    "rawDeletion": {
+      "state": "COMPLETED",
+      "requestedScope": "RAW_ONLY",
+      "objectPurgeStatus": "COMPLETED"
+    },
+    "readsDuring": {
+      "MEMBER_BLOCK": {
+        "answers": {
+          "403 MEMBER_ACCESS_DENIED": 12,
+          "PAGE": 11
+        },
+        "overlapping": 6,
+        "afterwards": 10
+      },
+      "BOOK_DELETION": {
+        "answers": {
+          "410 RESOURCE_DELETED": 12,
+          "PAGE": 14
+        },
+        "overlapping": 10,
+        "afterwards": 9
+      }
+    },
+    "goAnalysisWorkerLogProblems": [],
+    "goApiLogProblems": [],
+    "observerStopped": true,
+    "ownedProcessesStopped": true,
+    "ownedSchemaRemoved": true,
+    "termination": "owned process termination; Windows forced exit is not graceful-drain evidence",
+    "ownedRawStorageAndKeysRemoved": [
+      "go-raw",
+      "core-raw",
+      "go-wrapping-key",
+      "core-wrapping-key",
+      "core-own.p12",
+      "core-shared.p12",
+      "grant-secret",
+      "analysis-input",
+      "analysis-input-key",
+      "analysis-grant-secret"
+    ],
+    "computeSchemaRemoved": true
+  },
+  "attempts": [
+    "The contract-checked run on the committed harness passed the first time. Debug runs without the contract check came before it: they stopped at the socket fault or at tables the harness did not install yet, and the last one passed."
+  ],
+  "environment": {
+    "os": "Windows, local",
+    "ipv4SocketFault": "This machine fails IPv4 loopback socket calls with WinError 10014: some at random, and listen every time with a queue of about fifty or more. The Go binaries were built with a net package overlay, the JDK and Python were patched and psql was wrapped to repeat the failed call and to listen with a queue of 16. Product code was not changed for this.",
+    "startAttempts": "A local driver called the ordinary entry point, contract check included. It may repeat a server start after that fault, which this run did not need: run.startupAttempts lists every attempt.",
+    "goBuild": "Go binaries were built from the clean clone with that overlay, not by the harness."
+  },
+  "databaseRoleNote": "Go logs in with the role that created the disposable schema, and that role is a superuser.",
+  "defectCheck": {
+    "summary": "15 Go API binaries, each with one deliberate defect, in one environment and without the contract check. Every one failed. Afterwards the unchanged binary passed the read-only evidence scenarios again.",
+    "firstFailure": {
+      "rownumber": {
+        "defect": "every row number is one too high",
+        "code": "EVIDENCE_DIFFERS_FROM_THE_UPLOADED_ROWS"
+      },
+      "hash": {
+        "defect": "the row hash is rotated",
+        "code": "EVIDENCE_DIFFERS_FROM_THE_UPLOADED_ROWS"
+      },
+      "field": {
+        "defect": "the first kept column is dropped",
+        "code": "EVIDENCE_DIFFERS_FROM_THE_UPLOADED_ROWS"
+      },
+      "alias": {
+        "defect": "the trade alias holds the order alias",
+        "code": "PUBLIC_STATUS_502_EXPECTED_200"
+      },
+      "total": {
+        "defect": "total counts the page",
+        "code": "EVIDENCE_PAGE"
+      },
+      "offset": {
+        "defect": "every page is the first",
+        "code": "EVIDENCE_DEPENDS_ON_THE_PAGE_SIZE"
+      },
+      "order": {
+        "defect": "allocations are reversed",
+        "code": "PUBLIC_STATUS_502_EXPECTED_200"
+      },
+      "direct": {
+        "defect": "the position evidence is left out",
+        "code": "EVIDENCE_DIFFERS_FROM_THE_UPLOADED_ROWS"
+      },
+      "fee": {
+        "defect": "the fee is null",
+        "code": "EVIDENCE_DIFFERS_FROM_THE_UPLOADED_ROWS"
+      },
+      "membership": {
+        "defect": "PRIOR_BASELINE is left out",
+        "code": "EVIDENCE_MEMBERSHIPS_G"
+      },
+      "outside": {
+        "defect": "a trade outside the period is served",
+        "code": "PUBLIC_STATUS_502_EXPECTED_404"
+      },
+      "authority": {
+        "defect": "a granted authority is kept",
+        "code": "ANSWERS_DURING_MEMBER_BLOCK"
+      },
+      "reparse": {
+        "defect": "a file waiting for deletion can be read again",
+        "code": "EVIDENCE_DIFFERS_FROM_THE_UPLOADED_ROWS"
+      },
+      "rawstate": {
+        "defect": "a deleted file is available",
+        "code": "EVIDENCE_DIFFERS_FROM_THE_UPLOADED_ROWS"
+      },
+      "guard": {
+        "defect": "the deletion of the Book is ignored",
+        "code": "ANSWERS_DURING_BOOK_DELETION"
+      }
+    }
+  },
+  "before": "2026-12-27-service-e2e-merged.json records the run before the evidence read was added."
+}
