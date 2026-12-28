@@ -1,0 +1,662 @@
+{
+  "result": "PASS",
+  "schema": "tnorm_3ebe98d1f488",
+  "scenarios": {
+    "core_without_the_two_settings_serves_neither_read": "PASS",
+    "a_book_without_revisions_has_an_empty_first_page": "PASS",
+    "the_published_revision_is_read_alone_and_in_the_list_of_its_book": "PASS",
+    "pages_of_any_size_give_the_revisions_newest_first_and_equal_to_the_single_reads": "PASS",
+    "another_spelling_of_an_id_a_query_or_a_body_is_refused_before_go": "PASS",
+    "unauthenticated_reads_are_401_and_another_member_finds_nothing": "PASS",
+    "core_authority_is_decided_for_each_read_alone": "PASS",
+    "go_caller_permission_is_decided_for_each_read_alone": "PASS",
+    "an_absent_go_api_is_502_for_both_reads_and_both_recover": "PASS",
+    "a_page_over_the_limit_is_503_and_smaller_pages_and_single_reads_still_work": "PASS",
+    "a_hundred_revisions_near_the_report_limit_are_relayed_whole_alone_and_twice_at_once": "PASS",
+    "a_member_blocked_during_reads_gets_whole_pages_before_and_none_after": "PASS",
+    "a_book_deleted_during_reads_gives_whole_pages_before_and_none_after": "PASS",
+    "the_trace_continues_and_go_logs_hold_no_credential": "PASS"
+  },
+  "startupAttempts": [
+    {
+      "service": "core-ledger-unselected",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "core-ledger-selected",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "compute-api",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-worker",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-denies-ledger-revision-get-proxy",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-denies-ledger-revision-list-proxy",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-after-outage",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-small-limit",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-after-small-limit",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "processes": [
+    {
+      "name": "contract-sync",
+      "pid": 65324
+    },
+    {
+      "name": "core-ledger-unselected-1",
+      "pid": 21648
+    },
+    {
+      "name": "go-2",
+      "pid": 69900
+    },
+    {
+      "name": "core-ledger-selected-3",
+      "pid": 44064
+    },
+    {
+      "name": "compute-api-4",
+      "pid": 45784
+    },
+    {
+      "name": "compute-worker-1",
+      "pid": 86448
+    },
+    {
+      "name": "go-worker-6",
+      "pid": 30880
+    },
+    {
+      "name": "go-denies-ledger-revision-get-proxy-7",
+      "pid": 60844
+    },
+    {
+      "name": "go-denies-ledger-revision-list-proxy-8",
+      "pid": 82276
+    },
+    {
+      "name": "go-after-outage-9",
+      "pid": 78404
+    },
+    {
+      "name": "go-small-limit-10",
+      "pid": 47520
+    },
+    {
+      "name": "go-after-small-limit-11",
+      "pid": 62692
+    }
+  ],
+  "phase": "SCENARIOS",
+  "contractSync": "PASS",
+  "migrationFiles": [
+    "V1__trading_account_book.sql",
+    "V2__trading_import_artifacts.sql",
+    "V3__trading_normalization_dispatch.sql",
+    "V4__trading_normalization_input_identity.sql",
+    "V5__trading_normalization_publication.sql",
+    "V6__trading_result_delivery_policy.sql",
+    "V7__trading_result_stage_order.sql",
+    "V8__trading_analytics_input_supplement.sql",
+    "V9__trading_normalization_result_pin.sql",
+    "V10__trading_normalization_transition.sql",
+    "V11__backtest_capacity_reservations.sql",
+    "V12__refresh_session_family_fence.sql",
+    "V13__trading_deletion_checkpoints.sql",
+    "V14__trading_deletion_execution_leases.sql",
+    "V15__trading_raw_retention_retry.sql",
+    "V16__trading_raw_policy_clocks.sql",
+    "V17__trading_deletion_count_snapshot.sql",
+    "V18__subscription_schema.sql",
+    "V19__authentication_schema.sql",
+    "V20__strategy_schema.sql",
+    "V21__backtest_schema.sql",
+    "V22__trading_evidence_record_rows.sql",
+    "V23__trading_ledger_member_record_index.sql"
+  ],
+  "computeMigrationFiles": [
+    "0001_create_compute_backtest_jobs.sql",
+    "0002_create_compute_dataset_snapshots.sql",
+    "0003_add_backtest_worker_runtime.sql",
+    "0004_add_snapshot_calendar_provenance.sql",
+    "0005_add_backtest_completed_results.sql",
+    "0006_add_backtest_idempotency.sql",
+    "0007_add_backtest_terminal_retention.sql",
+    "0008_add_snapshot_source_artifacts.sql",
+    "0009_create_binance_btcusdt_archive_revisions.sql",
+    "0010_create_trading_review_normalization_jobs.sql",
+    "0011_trading_review_grant_renewal.sql",
+    "0012_trading_normalization_input_identity.sql",
+    "0013_trading_normalization_result_integrity.sql",
+    "0014_lock_trading_normalization_result_integrity.sql",
+    "0015_pin_trading_result_delivery_policy.sql",
+    "0016_create_trading_analytics_jobs.sql",
+    "0017_pin_trading_normalization_result_pair.sql",
+    "0018_trading_normalization_runtime_deletion.sql",
+    "0019_trading_analytics_runtime_deletion.sql"
+  ],
+  "ledgerSqlFiles": [
+    "member-authority-book-delete-candidate.sql",
+    "0002_book_deletion_parents.sql",
+    "0004_account_deletion_worksets.sql",
+    "0005_account_book_dependency_proofs.sql",
+    "0006_account_internal_book_primary.sql",
+    "0007_account_deletion_retained_book_scope.sql",
+    "0008_raw_artifact_deletion_details.sql",
+    "0009_raw_deletion_normalization_inventory.sql",
+    "0010_import_session_deletion.sql",
+    "0011_run_identity_guard.sql",
+    "0012_latest_analysis_run.sql",
+    "0001_account_deletion_inventory.sql",
+    "0002_session_deletion_inventory.sql",
+    "0003_run_identities_book_deletion_inventory.sql",
+    "0004_run_admission.sql",
+    "0005_run_deletion.sql",
+    "0006_run_list_index.sql",
+    "0007_input_artifacts.sql",
+    "0008_input_grants.sql",
+    "0009_dispatch_submission.sql",
+    "0010_run_runtime_deletion.sql",
+    "0011_run_polling.sql",
+    "0012_result_storage.sql",
+    "0013_run_cancellation_due.sql",
+    "0014_result_receipt.sql",
+    "0015_result_pairs.sql",
+    "reprocessing.sql"
+  ],
+  "coreMode": "ordinary-main-go-ledger-revision",
+  "authorityHop": "Core Main -> Go Main -> local TLS observer -> Core Main",
+  "testInitializer": false,
+  "operationalActivation": false,
+  "pinCatalog": "synthetic release for the executable Compute VersionSet; not an approved release",
+  "versionSetHash": "57ba3901d9aa9cf9264ecefde6d5277d2310bcd0164760f08bcfee591971b2fd",
+  "coreNormalizationScheduler": "refinvest.trading-review.normalization.scheduler-enabled=false",
+  "goWorkerNonDefaultSettings": {
+    "INTERVAL": "500ms",
+    "POLL_INTERVAL": "500ms"
+  },
+  "resultVersionPin": {
+    "resultSchemaVersion": "TRADING_NORMALIZATION_RESULT_V1",
+    "resultHashSpecificationVersion": "TRADING_NORMALIZATION_RESULT_HASH_V1"
+  },
+  "measuredSettings": {
+    "pageBytes": 134217728,
+    "coreStagingBytes": 268435456,
+    "goRequestTimeout": "29s",
+    "coreRequestTimeout": "PT30S",
+    "coreMaxInFlight": 16
+  },
+  "goBinarySha256": "a1e323209bbd00de538afb6a8b7c2cb158607d56d9af1579a53b1d8b06363e5a",
+  "harnessSourceSha256": "66c4395093391327185b60eabf78713843c945b7028d4754c940a5dc0cb19aef",
+  "jvmTemporaryDirectoryIsolated": true,
+  "revisions": {
+    "context": "8c7c05f00d4cddd7538d24d0c4764dea01ae859f",
+    "core": "613af46d6f5c89bbfaf321783e7394cbcd7d8f37",
+    "go": "bade73fe88e9afde69189aff3f00d7b8fcf0ed62",
+    "integration": "fed9f6ef54502c346728fedf5fa683a46676991e",
+    "compute": "4deca52ce4abf038a39031413fe7c63a57e4d173",
+    "web": "96fc27fed171cda3487ace6177f5ab628cfaeeaf"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "go": false,
+    "integration": false,
+    "compute": false,
+    "web": false
+  },
+  "coreBootJarSha256": "1f60b64ffcd1f762361aec4dde27ebc9e3047a36ad67fbf3c5f37f073cb59c48",
+  "harnessSources": {
+    "owner_query_e2e.py": "66c4395093391327185b60eabf78713843c945b7028d4754c940a5dc0cb19aef",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "d41f28309e177fb4dce4762f4279bc3351a25facfb1a5d6a806383b85faf4c08",
+    "owner_query_import_validate_e2e.py": "c14727fb599131773de1295bdddde36b08cf2f23afa642625a3667df2953ebc5",
+    "book_normalization_deletion_e2e.py": "21ece18af395bd3286fa8acd64ee28023b61bd838bb41d3488e6d9fb5170e035",
+    "trading_normalization_runtime_config.py": "09791e9779098b21648867214395f2b5e54a0957e006ffdfcd51147dd65d8527",
+    "fixtures/RawFixtureKeystore.java": "a44d6c6b7cadea1ae9f3a6ffc759fd8d97363672d5e842b584bc04b2a014776d",
+    "fixtures/import-create-native.sql": "dedc336d58c8d1ccf0078acb66f4e6ed768910ff5b8cc4b7568c89fe0d2a112c",
+    "owner_query_normalization_worker_e2e.py": "536dba03e7a8f48646e0732120d2404c737891ab25f84d7517ea14b8061050f9",
+    "owner_query_ledger_revision_e2e.py": "01c053e86c42ff6e79ded4f609a12cf5476b476020082c50189b4e246c181648",
+    "owner_query_contract.py": "5b642a75c143c165ea43ebeb4251568cbc3ea2dad942a42d15e2d3435c5460dd",
+    "trading_deletion_migrations.py": "0d066927484e249bf295efbba077f3735d5fbaf6a6b843664b57bedc45441ffb"
+  },
+  "goWorkerBinarySha256": "fda1313b4e32672cb37c97b9cd929f719e7d8476e27eadcd45b5b853a60696ce",
+  "beanSelections": [
+    {
+      "relay": true,
+      "compute": true,
+      "ImportValidateProxyController": 1,
+      "ImportValidateProxyHeadersFilter": 1,
+      "LegacyTradingImportValidateController": 0,
+      "TradingNormalizationDispatchScheduler": 0,
+      "ComputeDispatchScheduler": 1,
+      "LedgerRevisionProxyHeadersFilter": 0,
+      "LedgerRevisionGetProxyController": 0,
+      "LedgerRevisionListProxyController": 0
+    },
+    {
+      "relay": true,
+      "compute": true,
+      "ImportValidateProxyController": 1,
+      "ImportValidateProxyHeadersFilter": 1,
+      "LegacyTradingImportValidateController": 0,
+      "TradingNormalizationDispatchScheduler": 0,
+      "ComputeDispatchScheduler": 1,
+      "LedgerRevisionProxyHeadersFilter": 1,
+      "LedgerRevisionGetProxyController": 1,
+      "LedgerRevisionListProxyController": 1
+    }
+  ],
+  "contractProblems": {
+    "listLedgerRevisions": [],
+    "getLedgerRevision": []
+  },
+  "processed": {
+    "live": {
+      "conclusion": "PROCESSED",
+      "final": {
+        "session": "ACCEPTED",
+        "sessionFailure": null,
+        "revision": true,
+        "run": "PUBLISHED",
+        "runAttempt": 1,
+        "runFailure": null,
+        "computeJob": true,
+        "dispatch": "PUBLISHED",
+        "dispatchAttempts": 5,
+        "dispatchFailure": null,
+        "ack": "ACKNOWLEDGED"
+      },
+      "timeline": [
+        {
+          "afterMs": 172,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "DISPATCH_PENDING",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": false,
+          "dispatch": "PENDING",
+          "dispatchAttempts": 0,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 672,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 1,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 1078,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 2,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 1610,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 3,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 2047,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 4,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 2797,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "RESULT_READY",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "RESULT_READY",
+          "dispatchAttempts": 5,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 3719,
+          "session": "ACCEPTED",
+          "sessionFailure": null,
+          "revision": true,
+          "run": "PUBLISHED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "PUBLISHED",
+          "dispatchAttempts": 5,
+          "dispatchFailure": null,
+          "ack": "ACKNOWLEDGED"
+        }
+      ],
+      "audit": [
+        [
+          "VALIDATION_ADMITTED",
+          null
+        ],
+        [
+          "COMPUTE_SUBMITTED",
+          null
+        ],
+        [
+          "RESULT_READY",
+          null
+        ],
+        [
+          "LEDGER_PUBLISHED",
+          null
+        ]
+      ],
+      "computeJobs": [
+        {
+          "status": "COMPLETED",
+          "attempt_count": 1
+        }
+      ],
+      "coreLogProblems": [
+        "2026-12-29T02:19:57.862+09:00  WARN 44064 --- [refinvest] [           main] o.s.aop.framework.CglibAopProxy          : Public final method [public final kotlin.Pair com.refinvest.core.tradingreview.application.TradingAnalyticsInputBuilder.inputIdentity(com.refinvest.core.tradingreview.application.PreparedAnalyticsInput,java.lang.String,java.lang.String)] cannot get proxied via CGLIB, consider remo",
+        "2026-12-29T02:19:58.887+09:00  WARN 44064 --- [refinvest] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning"
+      ],
+      "grants": {
+        "POSITION_HISTORY": {
+          "issued": 1,
+          "consumed": 1
+        },
+        "TRADE_HISTORY": {
+          "issued": 1,
+          "consumed": 1
+        }
+      },
+      "computeAcknowledgements": [
+        {
+          "disposition": "PERSISTED",
+          "acknowledged": true
+        }
+      ],
+      "tradingRecords": 13,
+      "computeResultPairs": [
+        [
+          "TRADING_NORMALIZATION_RESULT_V1",
+          "TRADING_NORMALIZATION_RESULT_HASH_V1"
+        ]
+      ],
+      "publishedResult": {
+        "run": [
+          "TRADING_NORMALIZATION_RESULT_V1",
+          "TRADING_NORMALIZATION_RESULT_HASH_V1"
+        ],
+        "dispatches": [
+          [
+            "TRADING_NORMALIZATION_RESULT_V1",
+            "TRADING_NORMALIZATION_RESULT_HASH_V1"
+          ]
+        ],
+        "revision": [
+          "TRADING_NORMALIZATION_RESULT_V1",
+          "TRADING_NORMALIZATION_RESULT_HASH_V1"
+        ],
+        "declaredReviewUnits": 1,
+        "reviewUnits": 1,
+        "supplementRows": 0,
+        "reviewUnitsWithoutSupplement": 1,
+        "supplementSections": 0
+      }
+    }
+  },
+  "revision": {
+    "id": "1266408f-4af0-4ffc-939c-a378eedbf930",
+    "tradingBookId": "403",
+    "revisionNumber": 1,
+    "inputSetHash": "2930dede2ba02ecc8085b041572105187315400944a3d0912428a87806312d93",
+    "hashSpecificationVersion": "TRADING_INPUT_SET_HASH_V1",
+    "sourceArtifacts": [
+      {
+        "artifactId": "395989313785057280",
+        "role": "TRADE_HISTORY",
+        "sha256": "a032b12fe449065e332d6f435f6e352bafbcc86bb6c251c9bd072f08a20de8b4"
+      },
+      {
+        "artifactId": "395989314292568064",
+        "role": "POSITION_HISTORY",
+        "sha256": "1e30176a401c13d805c63c27c6b595f3c085d52234b2bd2d5402d0610ceac714"
+      }
+    ],
+    "sourceTimezone": "Asia/Seoul",
+    "reviewTimezone": "UTC",
+    "declaredPositionMode": "ONE_WAY",
+    "productDeclaration": {
+      "venue": "BINANCE",
+      "productFamily": "LINEAR_PERPETUAL",
+      "positionMode": "ONE_WAY",
+      "settlementAsset": "USDT"
+    },
+    "contentHash": "6b93e3a1bbd3f7e774bcde46edd99469aa38195838b6f356b67b6a00afc9e651",
+    "sourceImportSessionIds": [
+      "395989313193660416"
+    ],
+    "coverage": {
+      "startInclusive": "2026-01-02T01:00:01Z",
+      "endExclusive": "2026-01-02T01:03:02Z"
+    },
+    "coverageCompleteness": "COMPLETE",
+    "canonicalRecordCount": 13,
+    "episodeCount": 1,
+    "instrumentDescriptors": [
+      {
+        "instrumentId": "BINANCE:USDS_FUTURES:RV3F38_SYNTH_A",
+        "venue": "BINANCE",
+        "venueSymbol": "RV3F38_SYNTH_A",
+        "productFamily": "LINEAR_PERPETUAL",
+        "settlementAsset": "USDT",
+        "contractMultiplier": "1",
+        "instrumentTermsVersion": "INTEGRATION_SYNTHETIC_TERMS_V1"
+      }
+    ],
+    "normalizerVersionSet": {
+      "adapterVersion": "BINANCE_USDS_CSV_ADAPTER_V1",
+      "versionSetHash": "34db84893d583ffe9f2f7865c027cff59345f4f902a541d64eb6e3da96c43164",
+      "normalizerVersion": "BINANCE_USDS_TRADING_NORMALIZER_V1",
+      "implementationDigest": "sha256:7bf0a1e5e954c98e437f072c650beca8d48b56464d13a05cf4c6039c041d6e88",
+      "canonicalSchemaVersion": "CANONICAL_TRADING_RECORD_V1",
+      "sourceDialectVersionsByArtifactRole": {
+        "TRADE_HISTORY": "BINANCE_USDS_TRADE_HISTORY_V1",
+        "POSITION_HISTORY": "BINANCE_USDS_POSITION_HISTORY_V1"
+      }
+    },
+    "reconstructionVersionSet": {
+      "versionSetHash": "ffa38c546d74d47f1899c72bc437bfe676f03bcd85d61ef3ba19403771908c8b",
+      "implementationDigest": "sha256:7bf0a1e5e954c98e437f072c650beca8d48b56464d13a05cf4c6039c041d6e88",
+      "evidenceSchemaVersion": "TRADING_REVIEW_EVIDENCE_V1",
+      "reconciliationVersion": "BINANCE_USDS_LINEAR_PERPETUAL_ONE_WAY_V1",
+      "reviewUnitSchemaVersion": "FUTURES_POSITION_EPISODE_V1",
+      "reconstructionPolicyVersion": "BINANCE_USDS_LINEAR_PERPETUAL_ONE_WAY_V1",
+      "instrumentTermsVersionByInstrument": {
+        "BINANCE:USDS_FUTURES:RV3F38_SYNTH_A": "INTEGRATION_SYNTHETIC_TERMS_V1"
+      }
+    },
+    "dataPolicyVersion": "TRADING_DATA_POLICY_V1",
+    "reconciliationManifestHash": "09a634fb26e112650d648d483486e5828f68dc82a1b9cfa3c527f3394a49c595",
+    "capability": [
+      "CLOSED_OUTCOME",
+      "FEES",
+      "INITIAL_EXPOSURE",
+      "MAX_EXPOSURE",
+      "POSITION_INCREASES",
+      "POSITION_MODE_OBSERVED_COMPATIBLE",
+      "POSITION_MODE_USER_DECLARED",
+      "STABLE_EPISODE_TIME",
+      "VENUE_POSITION_SUMMARY",
+      "VENUE_REPORTED_PNL"
+    ],
+    "qualitySummary": {
+      "capability": [
+        "CLOSED_OUTCOME",
+        "FEES",
+        "INITIAL_EXPOSURE",
+        "MAX_EXPOSURE",
+        "POSITION_INCREASES",
+        "POSITION_MODE_OBSERVED_COMPATIBLE",
+        "POSITION_MODE_USER_DECLARED",
+        "STABLE_EPISODE_TIME",
+        "VENUE_POSITION_SUMMARY",
+        "VENUE_REPORTED_PNL"
+      ],
+      "qualityStatus": "ACCEPTABLE",
+      "validationIssues": [],
+      "excludedReasonCounts": {},
+      "rowCountsByArtifactRole": {
+        "TRADE_HISTORY": 4,
+        "POSITION_HISTORY": 1
+      },
+      "ignoredNonTradingRowCounts": {
+        "TRADE_HISTORY": 0,
+        "POSITION_HISTORY": 0
+      },
+      "reconciliationStatusCounts": {
+        "EXACT": 1
+      }
+    },
+    "parentLedgerRevisionIds": [],
+    "lineage": null,
+    "createdAt": "2026-12-28T17:20:13.118083Z",
+    "publishedAt": "2026-12-28T17:20:13.118083Z"
+  },
+  "revisionDifferences": [],
+  "largeReads": {
+    "validationIssuesPerRevision": 15000,
+    "single": {
+      "bytes": 948376,
+      "sha256": "d4e36bfb855f2bbb1090f53ed8bf4e05e2630869782c98e7d131869fd931dde4",
+      "firstByteSeconds": 0.33,
+      "seconds": 0.36
+    },
+    "page": {
+      "bytes": 94837743,
+      "sha256": "cf6cc6af9b00cca70dc91fd69c859e3d0fe8d225de70241eb127dd0698056498",
+      "firstByteSeconds": 14.86,
+      "seconds": 17.62
+    },
+    "twoPagesAtOnce": [
+      {
+        "bytes": 94837743,
+        "sha256": "cf6cc6af9b00cca70dc91fd69c859e3d0fe8d225de70241eb127dd0698056498",
+        "firstByteSeconds": 14.53,
+        "seconds": 16.84
+      },
+      {
+        "bytes": 94837743,
+        "sha256": "cf6cc6af9b00cca70dc91fd69c859e3d0fe8d225de70241eb127dd0698056498",
+        "firstByteSeconds": 14.06,
+        "seconds": 16.19
+      }
+    ]
+  },
+  "readsDuring": {
+    "MEMBER_BLOCK": {
+      "answers": {
+        "403 MEMBER_ACCESS_DENIED": 13,
+        "PAGE": 15
+      },
+      "overlapping": 11,
+      "afterwards": 9
+    },
+    "BOOK_DELETION": {
+      "answers": {
+        "410 RESOURCE_DELETED": 11,
+        "PAGE": 18
+      },
+      "overlapping": 13,
+      "afterwards": 8
+    }
+  },
+  "goApiLogProblems": [],
+  "coreLogProblems": [
+    "2026-12-29T02:19:57.862+09:00  WARN 44064 --- [refinvest] [           main] o.s.aop.framework.CglibAopProxy          : Public final method [public final kotlin.Pair com.refinvest.core.tradingreview.application.TradingAnalyticsInputBuilder.inputIdentity(com.refinvest.core.tradingreview.application.PreparedAnalyticsInput,java.lang.String,java.lang.String)] cannot get proxied via CGLIB, consider remo",
+    "2026-12-29T02:19:58.887+09:00  WARN 44064 --- [refinvest] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning"
+  ],
+  "authorityHops": 114,
+  "observerStopped": true,
+  "ownedProcessesStopped": true,
+  "ownedSchemaRemoved": true,
+  "termination": "owned process termination; Windows forced exit is not graceful-drain evidence",
+  "ownedRawStorageAndKeysRemoved": [
+    "go-raw",
+    "core-raw",
+    "go-wrapping-key",
+    "core-wrapping-key",
+    "core-own.p12",
+    "core-shared.p12",
+    "grant-secret"
+  ],
+  "computeSchemaRemoved": true
+}
