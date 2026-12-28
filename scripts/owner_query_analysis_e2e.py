@@ -545,12 +545,6 @@ FROM (SELECT role, count(*) issued, count(consumed_at) consumed FROM trading_ana
                 "EVIDENCE_ROWS_OF_THE_PERIOD")
         aliases = [row[name] for row in retained for name in ("maskedTradeId", "maskedOrderId") if row[name]]
         require(len(set(aliases)) == len(aliases) == 4 * len(labels), "MASKED_IDS_ARE_NOT_ONE_TO_ONE")
-        # Context defines one of the two hashes. Which one is sent is recorded, and it must be the same for every row.
-        by_number = {(role, row.number): row for role in rows for row in rows[role]}
-        kinds = {kind for row in retained for kind, value in fixture.row_hashes(
-            by_number[row["artifactRole"], row["sourceRowNumber"]], row["dialect"]).items() if value == row["sourceRowHash"]}
-        self.evidence["sourceRowHashOf"] = sorted(kinds)
-        require(len(kinds) == 1, "SOURCE_ROW_HASH_DEFINITION")
         self.evidence["evidenceExample"] = found[self.identifiers["unit"]]
         self.mark("evidence_leads_each_of_the_nine_trades_to_its_own_uploaded_rows")
 

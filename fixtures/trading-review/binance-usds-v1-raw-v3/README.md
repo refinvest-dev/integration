@@ -10,7 +10,7 @@
 
 ## Privacy and provenance
 
-실제 Binance CSV, 실제 UID/Trade ID/Order ID/symbol/가격/수량/PnL, 실제 경로와 hash를 포함하지 않는다. 실제 표본에서는 aggregate 관찰 결과(BOM, comma, CRLF, no quote observed, exact-second timestamp, lowercase boolean, source-order scrambling, same-order fills, Unicode symbol, 독립 coverage, gross Closing PNL)만 가져왔다. 모든 값은 `RAW_V3_SYNTHETIC_Fxx` namespace에서 손으로 확정한 합성값이다. source row number는 header를 제외한 1-based physical data row이며, exact row byte hash를 evidence에 고정한다.
+실제 Binance CSV, 실제 UID/Trade ID/Order ID/symbol/가격/수량/PnL, 실제 경로와 hash를 포함하지 않는다. 실제 표본에서는 aggregate 관찰 결과(BOM, comma, CRLF, no quote observed, exact-second timestamp, lowercase boolean, source-order scrambling, same-order fills, Unicode symbol, 독립 coverage, gross Closing PNL)만 가져왔다. 모든 값은 `RAW_V3_SYNTHETIC_Fxx` namespace에서 손으로 확정한 합성값이다. source row number는 header를 제외한 1-based physical data row이며, 그 행의 byte를 끝의 CRLF까지 그대로 SHA-256한 값(`sourceRowHash`, `sourceRowSha256`)을 evidence에 고정한다. 정의는 Context ADR-109와 Data Lifecycle 5.2를 따른다.
 
 ## Physical contract
 
@@ -79,7 +79,7 @@ Expected 파일은 SUT 출력으로 승인하거나 reconstruction을 실행해 
 .\scripts\verify-trading-analytics-fixtures.ps1
 ```
 
-raw-v3 검증은 BOM 제거, CRLF→LF, header case, seconds 제거, Trade ID 중복/비숫자, source row hash, coverage, manifest hash, Unicode normalization, Closing PNL fee 차감, evidence link 제거를 임시 복사본에서 손상시켜 모두 거절되는지도 확인한다.
+raw-v3 검증은 BOM 제거, CRLF→LF, header case, seconds 제거, Trade ID 중복/비숫자, source row hash(줄바꿈을 뺀 값 포함), coverage, manifest hash, Unicode normalization, Closing PNL fee 차감, evidence link 제거를 임시 복사본에서 손상시켜 모두 거절되는지도 확인한다.
 
 ## Expected change procedure
 

@@ -32,7 +32,7 @@
       "dialect": "BINANCE_USDS_TRADE_HISTORY_V1",
       "evidenceKind": "RETAINED_SNAPSHOT",
       "id": "evidence:unsupported-source-schema:trade_history:1",
-      "sourceRowHash": "36f7390b944686c1c707194191f076d9eef6d9d0d44601111cc2669afd39cc51",
+      "sourceRowHash": "614fc9d693160b94ee9fff9c094447d07ebe412daa85192d10fa9c12daf128cd",
       "sourceRowNumber": 1
     }
   ]

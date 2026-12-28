@@ -24,7 +24,7 @@
       "venueExportCompletenessAsserted": false
     }
   ],
-  "canonicalRecordSetHash": "19e50e4525b09cdbf0543bf0d5627f56671220d0a3e48b758272d83f412f0e5c",
+  "canonicalRecordSetHash": "3c0b6b5f3b2d55ff534497c4f00ecb6ac61a982c84f08046dfcae121ff6f214e",
   "cashFlowConservationPassed": null,
   "commonAnalyzableInterval": {
     "endInclusive": "2026-01-02T01:10:00.000000Z",
@@ -37,7 +37,7 @@
     "failureCode": "UNSUPPORTED_POSITION_MODE"
   },
   "inputHash": "2812853ebd7fe9e1664ac88a091d1564cf4614de7b4b4b9b54b606ddd664bd27",
-  "manifestHash": "dc7247402dee3b5eb60a7c379ec8cc1cfd2c73a7ec7c09a6957ca60668d14a4f",
+  "manifestHash": "9827c61da4c1ec9ff01076e77f7654b1a179b38535000c739d7f0d96eaaddc8f",
   "manifestVersion": "FIXTURE_METADATA_RECONCILIATION_MANIFEST_V3",
   "orderedExecutionKeysByInstrument": {},
   "quantityConservationPassed": null,

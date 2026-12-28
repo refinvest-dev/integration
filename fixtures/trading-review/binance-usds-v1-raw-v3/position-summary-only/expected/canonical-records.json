@@ -54,7 +54,7 @@
         "unscaled": "1"
       },
       "openedAt": "2026-01-02T01:00:00.000000Z",
-      "recordHash": "7e2d610d858b93ea55e67d2093e4c764911184053762891b49dbd488a709619b",
+      "recordHash": "9f9a91319536a59d1b3f1a2d96f37717b3fb266320ccf32951ddc03c5944e30c",
       "recordId": "position-summary-only:position:1:summary",
       "recordType": "VENUE_POSITION_SUMMARY",
       "sourceEvidenceSnapshotIds": [
@@ -65,7 +65,7 @@
           "artifactRole": "POSITION_HISTORY",
           "sourceRecordKey": "position:position-history:1",
           "sourceRowNumber": 1,
-          "sourceRowSha256": "16f76c3eeb1e44373ede9f2ee98bbb07fc04ab0a0fe8c7304ac6804aa6a9515e"
+          "sourceRowSha256": "70340ef9503715e8728f51532757e4a7d9cc5c036fe9536d2318dd226acad5ff"
         }
       ],
       "sourceStatus": "CLOSED",
@@ -79,7 +79,7 @@
       "dialect": "BINANCE_USDS_POSITION_HISTORY_V1",
       "evidenceKind": "RETAINED_SNAPSHOT",
       "id": "evidence:position-summary-only:position_history:1",
-      "sourceRowHash": "16f76c3eeb1e44373ede9f2ee98bbb07fc04ab0a0fe8c7304ac6804aa6a9515e",
+      "sourceRowHash": "70340ef9503715e8728f51532757e4a7d9cc5c036fe9536d2318dd226acad5ff",
       "sourceRowNumber": 1
     }
   ]

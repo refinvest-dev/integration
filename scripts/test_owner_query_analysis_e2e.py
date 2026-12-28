@@ -2,6 +2,7 @@
 from decimal import Decimal
 from fractions import Fraction
 import hashlib
+import json
 import importlib.util
 from pathlib import Path
 import re
@@ -124,7 +125,7 @@ def public_evidence(label):
     def snapshot(action, role):
         row, fill = rows[action], role == "TRADE_HISTORY"
         return {"id": action, "artifactId": ARTIFACTS[role], "artifactRole": role, "sourceRowNumber": row.number,
-                "sourceRowHash": fixture.row_hashes(row, "D")["DECODED_CELLS"], "dialect": "D",
+                "sourceRowHash": fixture.row_hash(row), "dialect": "D",
                 "evidenceKind": "RETAINED_SNAPSHOT", "rawAvailability": "AVAILABLE", "rawReparseAvailable": True,
                 "maskedTradeId": "tra_1" if fill else None, "maskedOrderId": "ord_1" if fill else None,
                 "allowlistedFields": [{"name": name, "value": value} for name, value in row.cells.items()
@@ -163,11 +164,19 @@ class EvidenceTest(unittest.TestCase):
         self.assertTrue(rows["CLOSE"].line.startswith(b"883800000001,2026-01-02 12:30:00,SYM,BUY,"))
         self.assertTrue(rows["CLOSE"].line.endswith(b"\r\n"))
 
-    def test_the_two_row_hashes_differ_and_the_first_is_the_defined_one(self):
-        row = fixture.SourceRow(1, {"A": "x", "B": "가"}, "x,가\r\n".encode())
-        defined = '{"cells":[{"header":"A","index":0,"value":"x"},{"header":"B","index":1,"value":"가"}],"dialect":"D"}'
-        self.assertEqual({"DECODED_CELLS": hashlib.sha256(defined.encode()).hexdigest(),
-                          "CSV_LINE": hashlib.sha256("x,가\r\n".encode()).hexdigest()}, fixture.row_hashes(row, "D"))
+    def test_the_row_hash_is_of_the_line_with_its_ending(self):
+        rows = fixture.source_rows("\ufeffA,B\r\nx,가\r\ny,z".encode())
+        self.assertEqual([hashlib.sha256(line.encode()).hexdigest() for line in ("x,가\r\n", "y,z")],
+                         [fixture.row_hash(row) for row in rows])
+
+    def test_a_hash_of_the_cells_or_of_the_line_without_its_ending_is_refused(self):
+        line = fixture.rows_of("D", FILES)["CLOSE"]
+        cells = [{"index": index, "header": header, "value": value} for index, (header, value) in enumerate(line.cells.items())]
+        decoded = json.dumps({"dialect": "D", "cells": cells}, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        for other in (decoded.encode(), line.line.rstrip(b"\r\n")):
+            changed = hashlib.sha256(other).hexdigest()
+            self.assertEqual(["D.CLOSE.sourceRowHash"], self.differences(
+                lambda evidence: evidence["items"][0]["sourceEvidence"][0].update(sourceRowHash=changed)))
 
     def test_each_changed_value_is_named(self):
         row = lambda evidence: evidence["items"][0]["sourceEvidence"][0]

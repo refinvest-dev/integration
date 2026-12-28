@@ -12,7 +12,6 @@ from decimal import Decimal
 from fractions import Fraction
 import hashlib
 import io
-import json
 import re
 from typing import NamedTuple
 
@@ -160,12 +159,9 @@ def source_rows(content):
             for number, (cells, line) in enumerate(zip(rows, lines, strict=True), 1)]
 
 
-def row_hashes(row, dialect):
-    """The hash of a row by what was hashed: its decoded cells, as Context 5.2 defines it, or the line in the file."""
-    cells = [{"index": index, "header": header, "value": value} for index, (header, value) in enumerate(row.cells.items())]
-    canonical = json.dumps({"dialect": dialect, "cells": cells}, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    return {"DECODED_CELLS": hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
-            "CSV_LINE": hashlib.sha256(row.line).hexdigest()}
+def row_hash(row):
+    """Context ADR-109: the bytes of the row as they are in the file, its line ending included."""
+    return hashlib.sha256(row.line).hexdigest()
 
 
 def exact(value):
@@ -235,7 +231,7 @@ def snapshot_differences(snapshot, row, role, artifact, raw):
         "artifact": (snapshot["artifactId"], snapshot["artifactRole"]) == (artifact, role),
         "raw": (snapshot["rawAvailability"], snapshot["rawReparseAvailable"]) == raw,
         "evidenceKind": snapshot["evidenceKind"] == "RETAINED_SNAPSHOT",
-        "sourceRowHash": snapshot["sourceRowHash"] in row_hashes(row, snapshot["dialect"]).values(),
+        "sourceRowHash": snapshot["sourceRowHash"] == row_hash(row),
         "maskedTradeId": alias("maskedTradeId", "tra"),
         "maskedOrderId": alias("maskedOrderId", "ord"),
     }

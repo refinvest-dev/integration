@@ -25,7 +25,7 @@
           "artifactRole": "TRADE_HISTORY",
           "sourceRecordKey": "trade:RV3F24_SYNTH_A:832400002401",
           "sourceRowNumber": 1,
-          "sourceRowSha256": "0fdad7265b59c8576982f2319bf90ddc8b4ed51c72a414527c55555510f7111c"
+          "sourceRowSha256": "cdb538facf5068ee2ba882a651fe4cd0b2c2bc80a8984f2c27a06e220114b6b1"
         }
       ]
     },
@@ -54,7 +54,7 @@
           "artifactRole": "TRADE_HISTORY",
           "sourceRecordKey": "trade:RV3F24_SYNTH_A:832400002402",
           "sourceRowNumber": 2,
-          "sourceRowSha256": "b51b6feb878fbbe5e4d770e2944ebadac1cfeaac39d26f371db5936720a3df40"
+          "sourceRowSha256": "955e3deba93ac6c1330541d5f9c995b5fd97d13c14400780c8a6f4691279b063"
         }
       ]
     }
@@ -83,7 +83,7 @@
       "venueExportCompletenessAsserted": false
     }
   ],
-  "canonicalRecordSetHash": "ad0a81cd52ad4a1b7224c3cc55eb625eca5083501ed0b8a3b931561d865b8ad4",
+  "canonicalRecordSetHash": "e76611d5fe69c7695e4c852a193d80aad85a585492dfbe294476025330fe3e8d",
   "cashFlowConservationPassed": true,
   "commonAnalyzableInterval": {
     "endInclusive": "2026-01-02T01:01:01.000000Z",
@@ -121,7 +121,7 @@
     "failureCode": null
   },
   "inputHash": "545fb4916bf06fb5fa9c29807c3089f81a83c92eb91cfac5b409dac69b971a05",
-  "manifestHash": "91d17146e3c35d34788c32c3c9e7011275fa06082916ff2ff8b196fad3054999",
+  "manifestHash": "d27cd630d6858ce836523fac82929c22afde118c9e636196609e15e3dff78c4b",
   "manifestVersion": "FIXTURE_METADATA_RECONCILIATION_MANIFEST_V3",
   "orderedExecutionKeysByInstrument": {
     "BINANCE:USDS_FUTURES:RV3F24_SYNTH_A": [
@@ -160,7 +160,7 @@
               "artifactRole": "TRADE_HISTORY",
               "sourceRecordKey": "trade:RV3F24_SYNTH_A:832400002401",
               "sourceRowNumber": 1,
-              "sourceRowSha256": "0fdad7265b59c8576982f2319bf90ddc8b4ed51c72a414527c55555510f7111c"
+              "sourceRowSha256": "cdb538facf5068ee2ba882a651fe4cd0b2c2bc80a8984f2c27a06e220114b6b1"
             }
           ]
         },
@@ -189,7 +189,7 @@
               "artifactRole": "TRADE_HISTORY",
               "sourceRecordKey": "trade:RV3F24_SYNTH_A:832400002402",
               "sourceRowNumber": 2,
-              "sourceRowSha256": "b51b6feb878fbbe5e4d770e2944ebadac1cfeaac39d26f371db5936720a3df40"
+              "sourceRowSha256": "955e3deba93ac6c1330541d5f9c995b5fd97d13c14400780c8a6f4691279b063"
             }
           ]
         }
@@ -275,19 +275,19 @@
           "artifactRole": "TRADE_HISTORY",
           "sourceRecordKey": "trade:RV3F24_SYNTH_A:832400002401",
           "sourceRowNumber": 1,
-          "sourceRowSha256": "0fdad7265b59c8576982f2319bf90ddc8b4ed51c72a414527c55555510f7111c"
+          "sourceRowSha256": "cdb538facf5068ee2ba882a651fe4cd0b2c2bc80a8984f2c27a06e220114b6b1"
         },
         {
           "artifactRole": "TRADE_HISTORY",
           "sourceRecordKey": "trade:RV3F24_SYNTH_A:832400002402",
           "sourceRowNumber": 2,
-          "sourceRowSha256": "b51b6feb878fbbe5e4d770e2944ebadac1cfeaac39d26f371db5936720a3df40"
+          "sourceRowSha256": "955e3deba93ac6c1330541d5f9c995b5fd97d13c14400780c8a6f4691279b063"
         },
         {
           "artifactRole": "POSITION_HISTORY",
           "sourceRecordKey": "position:position-history:1",
           "sourceRowNumber": 1,
-          "sourceRowSha256": "2c2f65b295930027d52926500d8b31d58ede7b085f34c92bee2353650c592e97"
+          "sourceRowSha256": "7882f52d40b2d8c73001b5eff3ff6f9eb322d09831abe2084abdcd18995c6ff5"
         }
       ],
       "tradingFee": {
@@ -332,7 +332,7 @@
           "artifactRole": "POSITION_HISTORY",
           "sourceRecordKey": "position:position-history:1",
           "sourceRowNumber": 1,
-          "sourceRowSha256": "2c2f65b295930027d52926500d8b31d58ede7b085f34c92bee2353650c592e97"
+          "sourceRowSha256": "7882f52d40b2d8c73001b5eff3ff6f9eb322d09831abe2084abdcd18995c6ff5"
         }
       ],
       "status": "WITHIN_ROUNDING_TOLERANCE",

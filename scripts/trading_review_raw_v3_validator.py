@@ -119,8 +119,8 @@ def read_raw_csv(path: Path) -> tuple[list[str], list[dict[str, str]], list[byte
         text = body.decode("utf-8")
     except UnicodeDecodeError as error:
         fail(f"CSV is not valid UTF-8: {path}: {error}")
-    lines = body.split(b"\r\n")
-    data_row_bytes = lines[1:-1]
+    # A row hash covers the line ending of the row (Context ADR-109).
+    data_row_bytes = body.splitlines(keepends=True)[1:]
     try:
         reader = csv.DictReader(io.StringIO(text, newline=""))
         headers = reader.fieldnames or []
@@ -625,23 +625,50 @@ def tamper_self_test_raw_v3(root: Path, context_path: Path) -> list[str]:
             path.write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
         return apply
 
+    def bare_row_hash(snapshot: dict[str, Any]) -> str:
+        name = {"TRADE_HISTORY": "trade-history.csv", "POSITION_HISTORY": "position-history.csv"}[snapshot["artifactRole"]]
+        rows = read_raw_csv(root / "raw-byte-dialect" / name)[2]
+        return digest(rows[snapshot["sourceRowNumber"] - 1].removesuffix(b"\r\n"))
+
+    # Any change breaks some checksum in the end, so each mutation must be refused for its own reason.
+    reasons = {
+        "bom-removed": "CSV UTF-8 BOM missing",
+        "crlf-to-lf": "CSV final CRLF missing",
+        "header-case": "Trade exact header mismatch",
+        "timestamp-seconds-removed": "Trade timestamp is not exact second precision",
+        "trade-id-duplicate": "Unexpected duplicate Trade ID",
+        "unicode-normalized": "Pinned instrument descriptor lookup mismatch",
+        "source-row-hash": "Canonical record hash mismatch",
+        "source-row-hash-without-line-ending": "Source evidence row hash mismatch",
+        "artifact-coverage": "Artifact coverage mismatch",
+        "manifest-hash": "Reconciliation manifest hash mismatch",
+        "closing-pnl-netted": "Canonical record hash mismatch",
+        "evidence-link-removed": "Expected evidence link missing",
+    }
+
     cases.extend([
         ("source-row-hash", mutate_json("raw-byte-dialect/expected/canonical-records.json", lambda value: value["records"][0]["sourceProvenance"][0].__setitem__("sourceRowSha256", "0" * 64))),
+        ("source-row-hash-without-line-ending", mutate_json("raw-byte-dialect/expected/canonical-records.json", lambda value: value["sourceEvidenceSnapshots"][0].__setitem__("sourceRowHash", bare_row_hash(value["sourceEvidenceSnapshots"][0])))),
         ("artifact-coverage", mutate_json("raw-byte-dialect/expected/quality-report.json", lambda value: value["artifactCoverages"][0].__setitem__("rowCount", 99))),
         ("manifest-hash", mutate_json("raw-byte-dialect/expected/reconciliation-manifest.json", lambda value: value.__setitem__("manifestHash", "0" * 64))),
         ("closing-pnl-netted", mutate_json("closing-pnl-excludes-fee/expected/canonical-records.json", lambda value: next(record for record in value["records"] if record["recordType"] == "VENUE_POSITION_SUMMARY")["closingPnl"].__setitem__("amount", {"scale": 2, "unscaled": "196"}))),
         ("evidence-link-removed", mutate_json("raw-byte-dialect/expected/reconciliation-manifest.json", lambda value: value["evidenceLinks"].pop())),
     ])
 
+    preserved = load_json(root / "fixture-index.json")["preservedV1"]["path"]
     passed = []
     for label, mutate in cases:
         with tempfile.TemporaryDirectory(prefix=f"refinvest-raw-v3-{label}-") as temp:
             copied = Path(temp) / root.name
             shutil.copytree(root, copied)
+            # The package pins the older set beside it. Without it every mutation is refused for its absence.
+            shutil.copytree(root / preserved, copied / preserved)
             mutate(copied)
             try:
                 validate_raw_v3(copied, context_path, check_links=False)
-            except RawV3ValidationFailure:
+            except RawV3ValidationFailure as error:
+                if not str(error).startswith(reasons[label]):
+                    fail(f"Corruption self-test {label} failed for another reason: {error}")
                 passed.append(label)
                 continue
             fail(f"Corruption self-test accepted mutation: {label}")

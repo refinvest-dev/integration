@@ -25,7 +25,7 @@
           "artifactRole": "TRADE_HISTORY",
           "sourceRecordKey": "trade:RV3F10_SYNTH_A:831000001001",
           "sourceRowNumber": 1,
-          "sourceRowSha256": "0f46c93fcaa96711dec49a73422caa6f981576dcc29244ff4e34efdf51406468"
+          "sourceRowSha256": "ff22265a797c64b296e132d7244ca31a5938932788fce0d5519b502c3abfba55"
         }
       ]
     }
@@ -54,7 +54,7 @@
       "venueExportCompletenessAsserted": false
     }
   ],
-  "canonicalRecordSetHash": "11c9ed979d2ce49271400984c7b672bce5eb15e0c0ae6683fe0a770242825c64",
+  "canonicalRecordSetHash": "8056d1c6ea7b2345022ed7d847aa754e6bb53fbeadf4268f24d8f68134da0440",
   "cashFlowConservationPassed": true,
   "commonAnalyzableInterval": null,
   "evidenceLinks": [
@@ -77,7 +77,7 @@
     "failureCode": null
   },
   "inputHash": "6e81771d12492b1a7fdf4c7d27a05c99e2c537a672229cdf87408dd59725f04e",
-  "manifestHash": "54dce5c41c75ec55ed9be0eb1d980a2b1cb60cd377f93b044129c056fb230393",
+  "manifestHash": "f3bbde749117e29bfe7b8b7338e36eb66d34f1eadcbbf5cc8ac7a4ae61996b7e",
   "manifestVersion": "FIXTURE_METADATA_RECONCILIATION_MANIFEST_V3",
   "orderedExecutionKeysByInstrument": {
     "BINANCE:USDS_FUTURES:RV3F10_SYNTH_A": [
@@ -115,7 +115,7 @@
               "artifactRole": "TRADE_HISTORY",
               "sourceRecordKey": "trade:RV3F10_SYNTH_A:831000001001",
               "sourceRowNumber": 1,
-              "sourceRowSha256": "0f46c93fcaa96711dec49a73422caa6f981576dcc29244ff4e34efdf51406468"
+              "sourceRowSha256": "ff22265a797c64b296e132d7244ca31a5938932788fce0d5519b502c3abfba55"
             }
           ]
         }
@@ -188,7 +188,7 @@
           "artifactRole": "TRADE_HISTORY",
           "sourceRecordKey": "trade:RV3F10_SYNTH_A:831000001001",
           "sourceRowNumber": 1,
-          "sourceRowSha256": "0f46c93fcaa96711dec49a73422caa6f981576dcc29244ff4e34efdf51406468"
+          "sourceRowSha256": "ff22265a797c64b296e132d7244ca31a5938932788fce0d5519b502c3abfba55"
         }
       ],
       "tradingFee": {
