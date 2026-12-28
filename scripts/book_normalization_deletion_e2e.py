@@ -23,6 +23,7 @@ from psycopg import connect, sql
 from owner_query_e2e import (
     BOOK, MEMBER, AcceptanceFailure, ServiceAcceptance, free_port, identities, private_write, require,
 )
+from trading_deletion_migrations import deletion_migrations, relative_names
 
 RUN_ID = "00000000-0000-0000-0000-000000000301"
 ATTEMPT = "00000000-0000-0000-0000-000000000401"
@@ -37,6 +38,15 @@ class BookNormalizationAcceptance(ServiceAcceptance):
     contract_sync_include_web = False
     source_repositories = ("context", "core", "compute", "go", "integration")
     compute_schema = None
+
+    def __init__(self, args):
+        # Read before anything is built or started, so that a moved Go file ends the run at once.
+        try:
+            self.go_migrations = deletion_migrations(args.go_path)
+        except ValueError as error:
+            raise AcceptanceFailure(str(error)) from None
+        super().__init__(args)
+        self.evidence["goMigrationFiles"] = relative_names(args.go_path, self.go_migrations)
 
     def database_url(self, parameters):
         user = quote(self.values["POSTGRES_USER"], safe="")
@@ -78,12 +88,7 @@ class BookNormalizationAcceptance(ServiceAcceptance):
         self.checkpoint("RECORD_FIXTURE")
         super().initialize()
         core = self.args.core_path / "auth/adapter/persistence/src/main/resources/sql/member-authority-book-delete-candidate.sql"
-        inventory = self.args.go_path / "engineering/sql/book-deletion-inventory"
-        ddl = [core, *(inventory / name for name in ("record-run-guard.sql", "analysis.sql", "reprocessing.sql"))]
-        # The older pinned Go revisions predate the retained Book parent relation.
-        book_parents = self.args.go_path / "migrations/tradingrecord/0002_book_deletion_parents.sql"
-        if book_parents.is_file():
-            ddl.append(book_parents)
+        ddl = [core, *self.go_migrations]
         self.sql("BEGIN;\n" + "\n".join(p.read_text(encoding="utf-8-sig") for p in ddl) + f"""
 UPDATE auth_authority_callers SET book_delete_allowed=true WHERE caller_id='core-api';
 INSERT INTO trading_import_sessions

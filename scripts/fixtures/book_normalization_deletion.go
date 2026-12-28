@@ -13,8 +13,8 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/refinvest-dev/trading-review-api/internal/bootstrap"
-	"github.com/refinvest-dev/trading-review-api/internal/modules/tradingrecord"
 	"github.com/refinvest-dev/trading-review-api/internal/modules/tradingrecord/contract/bookdelete"
+	recorddeletion "github.com/refinvest-dev/trading-review-api/internal/modules/tradingrecord/deletion"
 	"github.com/refinvest-dev/trading-review-api/internal/platform/database"
 )
 
@@ -117,7 +117,7 @@ func step(ctx context.Context, pool *pgxpool.Pool, runner *database.Runner) erro
 	if err != nil || !roots.AppendCertsFromPEM(ca) {
 		return errors.New("fixture trust unavailable")
 	}
-	execute, closeCompute, err := bootstrap.PrepareBookNormalizationWorker(pool, runner, tradingrecord.NormalizationDeletionOptions{
+	execute, closeCompute, err := bootstrap.PrepareBookNormalizationWorker(pool, runner, recorddeletion.NormalizationOptions{
 		Origin: os.Getenv("FIXTURE_COMPUTE_ORIGIN"), RootCAs: roots, Timeout: 5 * time.Second,
 		Credential: func(context.Context) (string, error) { return os.Getenv("REFINVEST_INTERNAL_API_KEY"), nil },
 	})

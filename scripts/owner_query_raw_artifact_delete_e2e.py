@@ -12,10 +12,6 @@ from owner_query_subtree_delete_e2e import ARTIFACT, NODE, OTHER_MEMBER, Subtree
 SIBLING_ARTIFACT = "9007199254741101"
 SIBLING_LOCATOR = "objects/00000000-0000-4000-8000-000000000203"
 INTERNAL_PREFIX = "/internal/trading-review/v1/"
-RAW_ONLY_MIGRATIONS = (
-    "tradingrecord/0008_raw_artifact_deletion_details.sql",
-    "tradingrecord/0009_raw_deletion_normalization_inventory.sql",
-)
 CHECKPOINTS = "COMPUTE_RUNTIME,RAW_KEYS,RAW_OBJECTS,TEMPORARY_COPIES"
 EXPECTED_COUNTS = {
     "accounts": 0, "books": 0, "importSessions": 0, "artifacts": 1,
@@ -38,12 +34,10 @@ class RawArtifactDeletionAcceptance(SubtreeDeletionAcceptance):
 
     def initialize(self):
         super().initialize()
-        go_migrations = self.args.go_path / "migrations"
         auth = self.args.core_path / "auth/adapter/persistence/src/main/resources/sql"
-        files = [*(go_migrations / name for name in RAW_ONLY_MIGRATIONS),
-                 auth / "member-authority-source-artifact-delete-candidate.sql"]
+        permission = auth / "member-authority-source-artifact-delete-candidate.sql"
         # Only the dedicated permission is granted; every other write/read permission stays at its default.
-        self.sql("BEGIN;\n" + "\n".join(path.read_text(encoding="utf-8-sig") for path in files) + f"""
+        self.sql("BEGIN;\n" + permission.read_text(encoding="utf-8-sig") + f"""
 UPDATE auth_authority_callers SET artifact_delete_allowed=true, book_delete_allowed=false WHERE caller_id='core-api';
 -- Core stores numeric artifact IDs and roles in the Run input; without them Go cannot prove the Run depends on the artifact.
 UPDATE trading_normalization_runs
@@ -58,7 +52,6 @@ INSERT INTO trading_source_artifacts (
     '{SIBLING_LOCATOR}',decode('040506','hex'),'fixture','UPLOADED','ACTIVE',now(),now()+interval '1 hour'
 );
 COMMIT;""")
-        self.evidence["rawDeletionMigrations"] = list(RAW_ONLY_MIGRATIONS)
 
     def configure(self):
         super().configure()
@@ -77,9 +70,9 @@ COMMIT;""")
         self.sibling.write_bytes(b"fixture")
 
     def worker_launch(self, mode, prefix):
-        # The Raw-only mode rejects the legacy Revision and Core JVM temp roots.
+        # The Raw-only mode uses neither the legacy Revision and Core JVM temp roots nor the Analysis inputs.
         argv, env, ready = super().worker_launch(mode, prefix)
-        for name in ("REVISION_ROOT", "CORE_TEMP_ROOTS"):
+        for name in ("REVISION_ROOT", "ANALYSIS_INPUT_ROOT", "CORE_TEMP_ROOTS"):
             env.pop(prefix + name)
         return argv, env, ready
 
