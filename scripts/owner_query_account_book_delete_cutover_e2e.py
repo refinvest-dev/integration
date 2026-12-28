@@ -7,7 +7,6 @@ from pathlib import Path
 import time
 
 from owner_query_account_book_cutover_e2e import ACCOUNTS, BOOKS, GO_WRITER, AccountBookCutoverAcceptance
-from owner_query_account_delete_e2e import ACCOUNT_MIGRATIONS
 from owner_query_e2e import ACCOUNT, BOOK, MEMBER, AcceptanceFailure, private_write, require
 from owner_query_subtree_delete_e2e import COMPONENTS, SubtreeDeletionAcceptance
 from trading_deletion_handoff_inventory import inspect_inventory
@@ -70,16 +69,10 @@ COMMIT;
 
     def install_go_schema(self):
         super().install_go_schema()
-        go = self.args.go_path
-        inv = go / "engineering/sql/book-deletion-inventory"
         auth = self.args.core_path / "auth/adapter/persistence/src/main/resources/sql"
         sources = [
             *(auth / f"member-authority-{resource}-delete-candidate.sql" for resource in ("account", "book")),
-            *(inv / name for name in ("record-run-guard.sql", "analysis.sql", "reprocessing.sql")),
-            *(go / "migrations" / name for name in (
-                "tradingrecord/0001_raw_upload_candidates.sql", "tradingrecord/0002_book_deletion_parents.sql",
-                *ACCOUNT_MIGRATIONS,
-            )),
+            *self.go_migrations,
         ]
         ddl = "\n".join(source.read_text(encoding="utf-8-sig") for source in sources)
         self.sql(f"""

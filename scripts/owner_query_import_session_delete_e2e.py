@@ -31,17 +31,6 @@ RUNS = {
                    "revision": "00000000-0000-0000-0000-000000000503", "number": 1,
                    "artifact": "9007199254741302", "hash": "d"},
 }
-SESSION_MIGRATIONS = (
-    "tradingrecord/0004_account_deletion_worksets.sql",
-    "tradingrecord/0005_account_book_dependency_proofs.sql",
-    "tradingrecord/0006_account_internal_book_primary.sql",
-    "tradingrecord/0007_account_deletion_retained_book_scope.sql",
-    "tradingrecord/0008_raw_artifact_deletion_details.sql",
-    "tradingrecord/0009_raw_deletion_normalization_inventory.sql",
-    "tradingrecord/0010_import_session_deletion.sql",
-    "analysis/0001_account_deletion_inventory.sql",
-    "analysis/0002_session_deletion_inventory.sql",
-)
 OTHER_PERMISSION_COLUMNS = (
     "book_list_allowed", "account_create_allowed", "book_create_allowed", "import_create_allowed",
     "import_session_get_allowed", "import_session_list_allowed", "account_delete_allowed",
@@ -71,11 +60,9 @@ class ImportSessionDeletionAcceptance(SubtreeDeletionAcceptance):
 
     def initialize(self):
         super().initialize()
-        go_migrations = self.args.go_path / "migrations"
         auth = self.args.core_path / "auth/adapter/persistence/src/main/resources/sql"
-        files = [*(go_migrations / name for name in SESSION_MIGRATIONS),
-                 auth / "member-authority-import-session-delete-candidate.sql"]
-        self.sql("BEGIN;\n" + "\n".join(path.read_text(encoding="utf-8-sig") for path in files) + f"""
+        permission = auth / "member-authority-import-session-delete-candidate.sql"
+        self.sql("BEGIN;\n" + permission.read_text(encoding="utf-8-sig") + f"""
 -- Only the dedicated permission is granted; every other write/read permission is off.
 UPDATE auth_authority_callers SET import_session_delete_allowed=true, book_delete_allowed=false
 WHERE caller_id='core-api';
@@ -96,7 +83,6 @@ VALUES (repeat('f',64),{ARTIFACT},'{RUN_ID}',{SESSION_ID},'TRADE_HISTORY',repeat
     {SOURCE_GENERATION},now()+interval '1 hour',now());
 {self.ledger_sql()}
 COMMIT;""")
-        self.evidence["sessionDeletionMigrations"] = list(SESSION_MIGRATIONS)
 
     def published_sessions_sql(self):
         statements = []

@@ -14,13 +14,6 @@ EXPECTED_COUNTS = {
     "ledgerRevisions": 0, "analysisRuns": 0, "reprocessingRuns": 0,
     "snapshotStatus": "REQUEST_TIME_SNAPSHOT",
 }
-ACCOUNT_MIGRATIONS = (
-    "tradingrecord/0004_account_deletion_worksets.sql",
-    "tradingrecord/0005_account_book_dependency_proofs.sql",
-    "tradingrecord/0006_account_internal_book_primary.sql",
-    "tradingrecord/0007_account_deletion_retained_book_scope.sql",
-    "analysis/0001_account_deletion_inventory.sql",
-)
 
 
 class AccountDeletionAcceptance(SubtreeDeletionAcceptance):
@@ -32,11 +25,9 @@ class AccountDeletionAcceptance(SubtreeDeletionAcceptance):
 
     def initialize(self):
         super().initialize()
-        go_migrations = self.args.go_path / "migrations"
         auth = self.args.core_path / "auth/adapter/persistence/src/main/resources/sql"
-        files = [*(go_migrations / name for name in ACCOUNT_MIGRATIONS),
-                 auth / "member-authority-account-delete-candidate.sql"]
-        self.sql("BEGIN;\n" + "\n".join(path.read_text(encoding="utf-8-sig") for path in files) + f"""
+        permission = auth / "member-authority-account-delete-candidate.sql"
+        self.sql("BEGIN;\n" + permission.read_text(encoding="utf-8-sig") + f"""
 UPDATE auth_authority_callers SET account_delete_allowed=true, book_delete_allowed=false WHERE caller_id='core-api';
 INSERT INTO trading_books
     (id,account_id,owner_member_id,venue,display_name,product_family,position_mode,
@@ -44,7 +35,6 @@ INSERT INTO trading_books
 VALUES ({SECOND_BOOK},{ACCOUNT},{MEMBER},'BINANCE','second Account Book',
         'LINEAR_PERPETUAL','ONE_WAY','USDT','UTC','ACTIVE',now(),now());
 COMMIT;""")
-        self.evidence["accountDeletionMigrations"] = list(ACCOUNT_MIGRATIONS)
 
     def configure(self):
         super().configure()

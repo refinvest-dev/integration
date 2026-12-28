@@ -16,6 +16,9 @@ Integration root에서 Compute 개발 가상환경의 Python과 Go가 준비된 
 
 Go 실행기는 임시 overlay로 빌드한다. Go checkout의 파일 추가 없이 실제 모듈의 접수·lease·Worker capability를 사용한다.
 Python Compute는 loopback HTTPS에서 실행한다. 양쪽 DB는 Core의 canonical SQL과 Compute migration을 적용하고,
+Go 테이블은 고정한 Go checkout의 `migrations/tradingrecord`, `migrations/analysis`와 재처리 SQL 후보를
+[`trading_deletion_migrations.py`](../scripts/trading_deletion_migrations.py)가 찾아 번호순으로 적용한다. Book·Account·ImportSession·Raw-only
+삭제와 삭제 전환 하네스도 같은 목록을 쓴다. 파일이 옮겨지거나 빠지면 빌드와 기동 전에 멈춘다.
 합성 Account·Book·Run과 테스트 소유 child를 사용한다. 로컬 기록과 임시 TLS 자료는
 `.integration-data/book-normalization-deletion/`에 남는다.
 

@@ -28,10 +28,8 @@ class SubtreeDeletionAcceptance(MainServiceAcceptance, BookNormalizationAcceptan
 
     def initialize(self):
         super().initialize()
-        journal = self.args.go_path / "migrations/tradingrecord/0001_raw_upload_candidates.sql"
         self.sql(f"""
 BEGIN;
-{journal.read_text(encoding="utf-8-sig")}
 CREATE TABLE trading_review_snowflake_nodes (
   node_id smallint PRIMARY KEY CHECK(node_id BETWEEN 0 AND 1023),
   last_millisecond bigint NOT NULL CHECK(last_millisecond BETWEEN -1 AND 2199023255551),
@@ -57,7 +55,8 @@ COMMIT;""")
                                         cwd=self.args.go_path, stdout=log, stderr=subprocess.STDOUT, timeout=300)
             require(result.returncode == 0, "GO_WORKER_BUILD_FAILED")
         self.evidence["goWorkerBinarySha256"] = hashlib.sha256(self.args.go_worker_binary.read_bytes()).hexdigest()
-        for name in (Path(__file__).name, self.scenario_source, "book_normalization_deletion_e2e.py"):
+        for name in (Path(__file__).name, self.scenario_source, "book_normalization_deletion_e2e.py",
+                     "trading_deletion_migrations.py"):
             self.evidence["harnessSources"][name] = hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
 
     def start_services(self):
