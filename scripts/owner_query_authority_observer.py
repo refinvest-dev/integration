@@ -8,6 +8,8 @@ from urllib.parse import urlsplit
 
 PATH = "/internal/trading-review/v1/delegations/check"
 BODY_LIMIT = 8192
+# Well above what any scenario set asks; a run that reaches it is refused with 503.
+RECORD_LIMIT = 2048
 
 
 def checked_target(origin):
@@ -48,7 +50,7 @@ class AuthorityObserver:
                 if len(body) != int(length):
                     return
                 with observer.lock:
-                    if len(observer.records) >= 256:
+                    if len(observer.records) >= RECORD_LIMIT:
                         self.send_error(503)
                         return
                     observer.records.append({"parent": self.headers.get("traceparent", ""),

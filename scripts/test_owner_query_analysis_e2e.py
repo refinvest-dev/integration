@@ -1,6 +1,7 @@
 """Analysis mode wiring and its trades; no JVM, DB, network or third-party package is needed."""
 from decimal import Decimal
 from fractions import Fraction
+import hashlib
 import importlib.util
 from pathlib import Path
 import re
@@ -60,9 +61,9 @@ class AnalysisModeTest(unittest.TestCase):
 
     def test_operations_have_a_setting_column_permission_and_controller_of_their_own(self):
         operations = list(scenario_module().OPERATIONS.values())
-        self.assertEqual(8, len(operations))
+        self.assertEqual(9, len(operations))
         for field in ("path", "setting", "column", "permission", "controller"):
-            self.assertEqual(8, len({getattr(operation, field) for operation in operations}), field)
+            self.assertEqual(9, len({getattr(operation, field) for operation in operations}), field)
 
     def test_worker_environment_uses_only_the_prefix_of_its_mode(self):
         module = scenario_module()
@@ -106,7 +107,106 @@ class AnalysisModeTest(unittest.TestCase):
     def test_scenario_writes_only_authority_columns_and_the_worker_node(self):
         source = read("owner_query_analysis_e2e.py")
         written = re.findall(r"\b(?:INSERT INTO|UPDATE|DELETE FROM|ALTER TABLE) (\w+)", source)
-        self.assertEqual({"trading_review_snowflake_nodes", "auth_authority_callers"}, set(written))
+        # The Member block is undone; both deletions go through the public API.
+        self.assertEqual({"trading_review_snowflake_nodes", "auth_authority_callers", "auth_member_access"}, set(written))
+
+
+FILES = fixture.import_files("SYM")
+ARTIFACTS = {"TRADE_HISTORY": "11", "POSITION_HISTORY": "12"}
+KEPT = {role: ("AVAILABLE", True) for role in ARTIFACTS}
+
+
+def public_evidence(label):
+    """The evidence of a trade as the contract shows it."""
+    trade, rows = fixture.TRADES[label], fixture.rows_of(label, FILES)
+    utc = lambda text: fixture.instant(text).isoformat().replace("+00:00", "Z")
+
+    def snapshot(action, role):
+        row, fill = rows[action], role == "TRADE_HISTORY"
+        return {"id": action, "artifactId": ARTIFACTS[role], "artifactRole": role, "sourceRowNumber": row.number,
+                "sourceRowHash": fixture.row_hashes(row, "D")["DECODED_CELLS"], "dialect": "D",
+                "evidenceKind": "RETAINED_SNAPSHOT", "rawAvailability": "AVAILABLE", "rawReparseAvailable": True,
+                "maskedTradeId": "tra_1" if fill else None, "maskedOrderId": "ord_1" if fill else None,
+                "allowlistedFields": [{"name": name, "value": value} for name, value in row.cells.items()
+                                      if name not in fixture.WITHHELD]}
+
+    def item(action, price, time, pnl):
+        records = [{"recordId": action + kind, "recordType": kind, "occurredAt": utc(time), "sourceEvidenceSnapshotId": action,
+                    "price": {"value": str(price)} if kind == "EXECUTION" else None}
+                   for kind in ("EXECUTION", "FEE", "VENUE_REPORTED_PNL")]
+        return {"allocation": {"tradingRecordId": action + "EXECUTION", "action": action,
+                               "allocatedQuantity": {"value": str(trade.quantity)}, "allocatedFee": {"amount": "0.10"},
+                               "allocatedReportedPnl": {"amount": str(pnl)}},
+                "records": records, "sourceEvidence": [snapshot(action, "TRADE_HISTORY")]}
+
+    return {"items": [item("CLOSE", trade.exit, trade.closed, trade.closing_pnl), item("OPEN", trade.entry, trade.opened, 0)],
+            "directEvidence": [{"tradingRecord": {"recordType": "VENUE_POSITION_SUMMARY", "openedAt": utc(trade.opened),
+                                                  "closedAt": utc(trade.closed), "sourceEvidenceSnapshotId": "POSITION"},
+                                "sourceEvidence": snapshot("POSITION", "POSITION_HISTORY")}]}
+
+
+class EvidenceTest(unittest.TestCase):
+    def differences(self, change=lambda evidence: None, label="D", raw=KEPT):
+        evidence = public_evidence(label)
+        change(evidence)
+        return fixture.evidence_differences(label, evidence, FILES, ARTIFACTS, raw)
+
+    def test_evidence_of_every_trade_matches_its_own_rows_and_no_other(self):
+        for label in fixture.TRADES:
+            self.assertEqual([], self.differences(label=label), label)
+        self.assertTrue(fixture.evidence_differences("C", public_evidence("B"), FILES, ARTIFACTS, KEPT))
+
+    def test_rows_are_counted_after_the_header(self):
+        rows = fixture.rows_of("D", FILES)
+        self.assertEqual({"OPEN": 7, "CLOSE": 8, "POSITION": 4}, {name: row.number for name, row in rows.items()})
+        self.assertEqual("833800001007", rows["CLOSE"].cells["Trade ID"])
+        self.assertTrue(rows["CLOSE"].line.startswith(b"883800000001,2026-01-02 12:30:00,SYM,BUY,"))
+        self.assertTrue(rows["CLOSE"].line.endswith(b"\r\n"))
+
+    def test_the_two_row_hashes_differ_and_the_first_is_the_defined_one(self):
+        row = fixture.SourceRow(1, {"A": "x", "B": "가"}, "x,가\r\n".encode())
+        defined = '{"cells":[{"header":"A","index":0,"value":"x"},{"header":"B","index":1,"value":"가"}],"dialect":"D"}'
+        self.assertEqual({"DECODED_CELLS": hashlib.sha256(defined.encode()).hexdigest(),
+                          "CSV_LINE": hashlib.sha256("x,가\r\n".encode()).hexdigest()}, fixture.row_hashes(row, "D"))
+
+    def test_each_changed_value_is_named(self):
+        row = lambda evidence: evidence["items"][0]["sourceEvidence"][0]
+        direct = lambda evidence: evidence["directEvidence"][0]
+        cases = {
+            "D.CLOSE.sourceRowNumber": lambda e: row(e).update(sourceRowNumber=9),
+            "D.CLOSE.sourceRowHash": lambda e: row(e).update(sourceRowHash="0" * 64),
+            "D.CLOSE.artifact": lambda e: row(e).update(artifactId="12"),
+            "D.CLOSE.maskedTradeId": lambda e: row(e).update(maskedTradeId="833800001007"),
+            "D.CLOSE.maskedOrderId": lambda e: row(e).update(maskedOrderId=None),
+            "D.CLOSE.allowlistedFields": lambda e: row(e)["allowlistedFields"].append({"name": "Uid", "value": fixture.UID}),
+            "D.CLOSE.raw": lambda e: row(e).update(rawReparseAvailable=False),
+            "D.CLOSE.price": lambda e: e["items"][0]["records"][0].update(price={"value": "102.01"}),
+            "D.CLOSE.occurredAt": lambda e: e["items"][0]["records"][1].update(occurredAt="2026-01-02T03:30:01Z"),
+            "D.CLOSE.recordTypes": lambda e: e["items"][0]["records"].reverse(),
+            "D.CLOSE.quantity": lambda e: e["items"][0]["allocation"].update(allocatedQuantity={"value": "2"}),
+            "D.OPEN.fee": lambda e: e["items"][1]["allocation"].update(allocatedFee=None),
+            "D.CLOSE.fee": lambda e: e["items"][0]["allocation"].update(allocatedFee={"amount": "0.1001"}),
+            "D.OPEN.reportedPnl": lambda e: e["items"][1]["allocation"].update(allocatedReportedPnl={"amount": "-6"}),
+            "D.CLOSE.sourceRow": lambda e: e["items"][0]["records"][2].update(sourceEvidenceSnapshotId="OPEN"),
+            "D.POSITION.sourceRowNumber": lambda e: direct(e)["sourceEvidence"].update(sourceRowNumber=5),
+            "D.POSITION.closedAt": lambda e: direct(e)["tradingRecord"].update(closedAt="2026-01-02T03:00:00Z"),
+            "D.POSITION.recordType": lambda e: direct(e)["tradingRecord"].update(recordType="FEE"),
+            "D.directEvidence": lambda e: e["directEvidence"].clear(),
+            "D.actions": lambda e: e["items"].pop(),
+        }
+        for name, change in cases.items():
+            self.assertIn(name, self.differences(change), name)
+
+    def test_the_state_of_each_file_is_compared_alone_and_can_be_left_out(self):
+        deleted = {**KEPT, "TRADE_HISTORY": ("DELETED", False)}
+        self.assertEqual(["D.CLOSE.raw", "D.OPEN.raw"], self.differences(raw=deleted))
+        before, after = public_evidence("D"), public_evidence("D")
+        for item in after["items"]:
+            item["sourceEvidence"][0].update(rawAvailability="DELETED", rawReparseAvailable=False)
+        self.assertNotEqual(before, after)
+        self.assertEqual(fixture.without_raw_state(before), fixture.without_raw_state(after))
+        after["items"][0]["sourceEvidence"][0]["sourceRowNumber"] = 9
+        self.assertNotEqual(fixture.without_raw_state(before), fixture.without_raw_state(after))
 
 
 class TradesTest(unittest.TestCase):

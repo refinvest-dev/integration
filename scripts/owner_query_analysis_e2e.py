@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import threading
 import time
 from typing import NamedTuple
 
@@ -45,6 +46,7 @@ class Operation(NamedTuple):
     controller: str
 
 
+EVIDENCE = "getReviewUnitEvidence"
 OPERATIONS = {operation.operation_id: operation for operation in (
     Operation("runTradingAnalysis", "POST", "/ledger-revisions/{revision}/analyses", "analysis-admit-proxy",
               "analysis_admit_allowed", "admitAnalysisAllowed", "AnalysisAdmitProxyController"),
@@ -64,9 +66,15 @@ OPERATIONS = {operation.operation_id: operation for operation in (
     Operation("getReviewUnit", "GET", "/trading-analysis-runs/{run}/review-units/{unit}",
               "analysis-review-unit-read-proxy", "analysis_review_unit_read_allowed", "getAnalysisUnitAllowed",
               "AnalysisReviewUnitReadProxyController"),
+    Operation(EVIDENCE, "GET", "/trading-analysis-runs/{run}/review-units/{unit}/evidence",
+              "analysis-review-unit-evidence-read-proxy", "analysis_review_unit_evidence_read_allowed",
+              "getAnalysisUnitEvidenceAllowed", "AnalysisReviewUnitEvidenceReadProxyController"),
 )}
 ADMIT = "runTradingAnalysis"
-RESULT_READS = ("getTradingReview", "getBehaviorMetric", "listExposureChangePairs", "listReviewUnits", "getReviewUnit")
+RESULT_READS = ("getTradingReview", "getBehaviorMetric", "listExposureChangePairs", "listReviewUnits", "getReviewUnit",
+                EVIDENCE)
+ROLES = ("SUBJECT", "COMPARISON", "EXCLUDED", "RELATION_CANDIDATE", "RELATED_ENTRY", "PRIOR_BASELINE",
+         "SELECTION_BOUNDARY")
 
 
 def analysis_config(period=fixture.PERIOD, timezone="UTC"):
@@ -124,11 +132,21 @@ class AnalysisAcceptance(NormalizationWorkerAcceptance):
         # The Record guard precedes the Run catalog that uses it; the pointer of the latest analysis comes last.
         files = [auth / "member-authority-analysis-admit-candidate.sql",
                  go / "tradingrecord/0011_run_identity_guard.sql", *analysis,
-                 go / "tradingrecord/0012_latest_analysis_run.sql"]
+                 go / "tradingrecord/0012_latest_analysis_run.sql",
+                 # The two public deletions that change what the evidence may show.
+                 auth / "member-authority-source-artifact-delete-candidate.sql",
+                 auth / "member-authority-book-delete-candidate.sql",
+                 go / "tradingrecord/0002_book_deletion_parents.sql",
+                 go / "tradingrecord/0008_raw_artifact_deletion_details.sql",
+                 go / "tradingrecord/0009_raw_deletion_normalization_inventory.sql",
+                 go / "tradingrecord/0010_import_session_deletion.sql",
+                 # Not a migration of Go yet: the deletion of a Book also lists the runs of a later reprocessing.
+                 self.args.go_path / "engineering/sql/book-deletion-inventory/reprocessing.sql"]
         columns = ",".join(f"{operation.column}=TRUE" for operation in OPERATIONS.values())
         self.sql("BEGIN;\n" + "\n".join(path.read_text(encoding="utf-8-sig") for path in files) + f"""
 INSERT INTO trading_review_snowflake_nodes VALUES ({RESULT_NODE},-1,0);
-UPDATE auth_authority_callers SET {columns},revision=revision+1 WHERE caller_id='core-api';
+UPDATE auth_authority_callers SET {columns},artifact_delete_allowed=TRUE,book_delete_allowed=TRUE,
+    revision=revision+1 WHERE caller_id='core-api';
 COMMIT;""")
         self.evidence["analysisMigrationFiles"] = [path.name for path in files]
 
@@ -147,10 +165,12 @@ COMMIT;""")
                            TRADING_REVIEW_ANALYSIS_MAX_TRADES=str(MAX_TRADES))
         self.go_config.update(
             analysisReadEnabled=True, analysisAdmissionEnabled=True, analysisInputGrantsEnabled=True,
+            importArtifactDeleteEnabled=True, bookDeleteEnabled=True,
             analysisInputGrantSettings={"root": str(self.input_root), "keyFile": str(self.input_key),
                                         "keyVersion": KEY_VERSION, "secretFile": str(self.input_secret),
                                         "baseURL": self.go_origin, "maxConcurrent": 2, "downloadTimeout": "5s"})
-        self.go_config["callers"][0].update({operation.permission: True for operation in OPERATIONS.values()})
+        self.go_config["callers"][0].update({operation.permission: True for operation in OPERATIONS.values()},
+                                            deleteArtifactAllowed=True, deleteBookAllowed=True)
         private_write(self.directory / "go-runtime.json", self.go_config)
         self.analysis_port = free_port()
         self.analysis_worker_settings = {
@@ -158,6 +178,15 @@ COMMIT;""")
             "KEY_VERSION": KEY_VERSION, "GRANT_SECRET_FILE": str(self.input_secret), "GRANT_BASE_URL": self.go_origin,
             "COMPUTE_ORIGIN": self.compute_origin, "COMPUTE_CA_FILE": str(self.directory / "root-ca.pem"),
             "SNOWFLAKE_NODE": str(RESULT_NODE), **WORKER_INTERVALS}
+        for name in ("staging", "objects", "workspaces/control", "workspaces/data"):
+            (self.core_raw / name).mkdir(parents=True, exist_ok=True)
+        self.raw_worker_settings = {
+            "CORE_RAW_ROOT": str(self.core_raw), "GO_RAW_ROOT": str(self.go_raw),
+            "STORAGE_ID": self.go_config["importArtifactUploadSettings"]["storageId"],
+            "CORE_WORKSPACE_ROOT": str(self.core_raw / "workspaces"), "COMPUTE_ORIGIN": self.compute_origin,
+            "COMPUTE_CA_FILE": str(self.directory / "root-ca.pem"), "POLL_INTERVAL": "500ms"}
+        self.core_settings.update({"trading-review.import-artifact-delete-proxy.enabled": True,
+                                   "trading-review.book-delete-proxy.enabled": True})
         self.schemas = self.contract_schemas()
         self.evidence.update(
             coreMode="ordinary-main-go-analysis",
@@ -204,6 +233,14 @@ COMMIT;""")
         self.analytics_worker = self.start_compute_worker(
             "compute-analytics-worker",
             "from refinvest.app.trading_analytics_worker import trading_analytics_worker_main; trading_analytics_worker_main()")
+
+    def start_raw_deletion_worker(self):
+        port = free_port()
+        env = worker_environment(self.go_env, database_url=self.go_env["TRADING_REVIEW_DATABASE_URL"],
+                                 address=f"127.0.0.1:{port}", settings=self.raw_worker_settings, api_key=self.api_key,
+                                 mode="raw-artifact-deletion", prefix="TRADING_REVIEW_RAW_ARTIFACT_DELETE_")
+        self.raw_worker = self.start("go-raw-deletion-worker", [str(self.args.go_worker_binary)], env,
+                                     f"http://127.0.0.1:{port}/readyz")
 
     # -- public requests ------------------------------------------------------------------------------------
 
@@ -283,20 +320,20 @@ FROM (SELECT role, count(*) issued, count(consumed_at) consumed FROM trading_ana
     # -- scenarios ------------------------------------------------------------------------------------------
 
     def unselected(self):
-        """Go serves the eight operations, but this Core does not relay them."""
+        """Go serves the nine operations, but this Core does not relay them."""
         hops = len(self.observations())
         for name, operation in OPERATIONS.items():
             request = {"key": "fixture.analysis.unselected", "json": {"analysisConfig": analysis_config()}} if name == ADMIT else {}
             self.public(operation.method, self.path(name), 404, **request)
         require(len(self.observations()) == hops, "UNSELECTED_RELAY_REACHED_GO")
-        self.mark("core_without_the_eight_settings_serves_none_of_the_operations")
+        self.mark("core_without_the_nine_settings_serves_none_of_the_operations")
 
     def imported(self, label, version):
         """Import the trades into a Book of their own and publish them with the given normalization result version."""
         self.result_version = version
         self.go_config["importValidateSettings"]["resultVersionPin"] = RESULT_VERSION_PINS[version]
         self.restart_go("go-normalization-" + version.lower())
-        session, _ = self.new_session(label)
+        session, self.artifacts = self.new_session(label)
         self.validate(session, "fixture.validate." + label)
         self.processed(label, label, session, "fixture.validate." + label)
         units = self.evidence["processed"][label]["publishedResult"]["reviewUnits"]
@@ -319,7 +356,7 @@ FROM (SELECT role, count(*) issued, count(consumed_at) consumed FROM trading_ana
         require(self.analysis_rows() == before, "REFUSED_ADMISSION_WROTE_ROWS")
 
     def not_available(self, run):
-        """The five result reads of a Run in progress."""
+        """The six result reads of a Run in progress."""
         for name in RESULT_READS:
             body = self.call(name, 409, run=run).json()
             require(set(body) == {"code", "message", "traceId", "retryable"} and body["code"] == "RESULT_NOT_AVAILABLE"
@@ -464,6 +501,182 @@ FROM (SELECT role, count(*) issued, count(consumed_at) consumed FROM trading_ana
         self.call("listExposureChangePairs", 400, "REQUEST_INVALID", metric=HOLDING)
         self.mark("pairs_have_the_values_worked_out_by_hand_page_by_page")
 
+    # -- evidence -------------------------------------------------------------------------------------------
+
+    def unit_evidence(self, unit, size):
+        """The whole evidence of a review unit, read a page of allocations at a time."""
+        whole, page = None, 0
+        while True:
+            response = self.call(EVIDENCE, unit=unit, query=f"?page={page}&size={size}")
+            require(not any(text in response.text for text in self.withheld), "EVIDENCE_SHOWS_A_WITHHELD_VALUE")
+            body = response.json()
+            require((body["page"], body["size"], body["total"]) == (page, size, 2)
+                    and len(body["items"]) == min(size, 2 - page * size), "EVIDENCE_PAGE")
+            items = body["items"]
+            around = {name: value for name, value in body.items() if name not in ("items", "page", "size")}
+            require(whole is None or {**whole, "items": None} == {**around, "items": None}, "EVIDENCE_AROUND_THE_PAGES")
+            whole = {**around, "items": (whole["items"] if whole else []) + items}
+            page += 1
+            if page * size >= body["total"]:
+                return whole
+
+    def all_evidence(self, labels, raw):
+        """The evidence of every unit, compared with the uploaded rows; raw is the state of each uploaded file."""
+        found = {unit: self.unit_evidence(unit, 100) for unit in labels}
+        wrong = [problem for unit, label in labels.items()
+                 for problem in fixture.evidence_differences(label, found[unit], self.uploaded, self.artifacts, raw)]
+        self.evidence.setdefault("evidenceDifferences", []).append(wrong)
+        require(wrong == [], "EVIDENCE_DIFFERS_FROM_THE_UPLOADED_ROWS")
+        return found
+
+    def drill_down(self, run, labels):
+        """Every trade of the result down to the CSV rows it came from."""
+        self.uploaded = self.import_files()
+        rows = {role: fixture.source_rows(content) for role, content in self.uploaded.items()}
+        stored = self.sql("SELECT string_agg(object_key, ',') FROM trading_source_artifacts;").split(",")
+        self.withheld = [value for row in rows["TRADE_HISTORY"] for name, value in row.cells.items()
+                         if name in fixture.WITHHELD] + stored
+        found = self.all_evidence(labels, {role: ("AVAILABLE", True) for role in self.uploaded})
+        retained = [row for evidence in found.values() for row in fixture.snapshots(evidence)]
+        outside = {row.number for name, row in fixture.rows_of(fixture.OUTSIDE, self.uploaded).items() if name != "POSITION"}
+        expected = [("TRADE_HISTORY", row.number) for row in rows["TRADE_HISTORY"] if row.number not in outside] + [
+            ("POSITION_HISTORY", row.number) for row in rows["POSITION_HISTORY"][:-1]]
+        require(sorted((row["artifactRole"], row["sourceRowNumber"]) for row in retained) == sorted(expected),
+                "EVIDENCE_ROWS_OF_THE_PERIOD")
+        aliases = [row[name] for row in retained for name in ("maskedTradeId", "maskedOrderId") if row[name]]
+        require(len(set(aliases)) == len(aliases) == 4 * len(labels), "MASKED_IDS_ARE_NOT_ONE_TO_ONE")
+        # Context defines one of the two hashes. Which one is sent is recorded, and it must be the same for every row.
+        by_number = {(role, row.number): row for role in rows for row in rows[role]}
+        kinds = {kind for row in retained for kind, value in fixture.row_hashes(
+            by_number[row["artifactRole"], row["sourceRowNumber"]], row["dialect"]).items() if value == row["sourceRowHash"]}
+        self.evidence["sourceRowHashOf"] = sorted(kinds)
+        require(len(kinds) == 1, "SOURCE_ROW_HASH_DEFINITION")
+        self.evidence["evidenceExample"] = found[self.identifiers["unit"]]
+        self.mark("evidence_leads_each_of_the_nine_trades_to_its_own_uploaded_rows")
+
+        for unit, evidence in found.items():
+            require(evidence["analysisRunId"] == run and evidence["reviewUnitId"] == unit
+                    and evidence["ledgerRevisionId"] == self.identifiers["revision"], "EVIDENCE_IDENTITY")
+            identifiers = [item["allocationId"] for item in evidence["items"]]
+            require(identifiers == sorted(identifiers), "EVIDENCE_ORDER")
+            require(self.unit_evidence(unit, 1) == evidence, "EVIDENCE_DEPENDS_ON_THE_PAGE_SIZE")
+        unit, evidence = next(iter(found.items()))
+        beyond = self.call(EVIDENCE, unit=unit, query="?page=2&size=1").json()
+        require(beyond == {**evidence, "items": [], "page": 2, "size": 1}, "EVIDENCE_BEYOND_THE_LAST_PAGE")
+        require(self.call(EVIDENCE, unit=unit).json() == {**evidence, "page": 0, "size": 20}, "EVIDENCE_DEFAULT_PAGE")
+        for query in ("?page=-1", "?size=101", "?metricId=" + REENTRY):
+            self.call(EVIDENCE, 400, "REQUEST_INVALID", unit=unit, query=query)
+        self.mark("evidence_pages_hold_whole_allocations_and_repeat_the_values_around_them")
+
+        roles = {unit: set() for unit in labels}
+        for metric in METRICS:
+            for role in ROLES:
+                listed = {item["id"] for item in self.pages("listReviewUnits", 20, filters=("metricId=" + metric,
+                                                                                         "membershipRole=" + role))}
+                for unit in listed:
+                    roles[unit].add((metric, role))
+                expected = fixture.MEMBERS.get((metric, role))
+                require(expected is None or {labels[unit] for unit in listed} == expected, f"MEMBERS_{metric}_{role}")
+        for unit, evidence in found.items():
+            members = evidence["memberships"]
+            require({(member["metricId"], member["role"]) for member in members} == roles[unit]
+                    and all((member["exclusionReason"] is not None) == (member["role"] == "EXCLUDED") for member in members
+                            if member["role"] in ("SUBJECT", "EXCLUDED")), "EVIDENCE_MEMBERSHIPS_" + labels[unit])
+        self.mark("evidence_names_every_role_the_filtered_lists_give_the_trade")
+        outside_unit = self.sql(f"SELECT review_unit_id FROM trading_ledger_review_units WHERE revision_id="
+                                f"'{self.identifiers['revision']}' AND NOT review_unit_id = "
+                                f"ANY(string_to_array('{','.join(labels)}', ','));")
+        self.call(EVIDENCE, 404, "RESOURCE_NOT_FOUND", unit=outside_unit)
+        self.mark("evidence_of_the_trade_outside_the_period_is_not_found")
+        return found
+
+    def raw_deletion(self, labels, before):
+        """The owner deletes the uploaded fills: what was kept of them stays, and says that the file is gone."""
+        artifact = self.artifacts["TRADE_HISTORY"]
+        locator = self.sql(f"SELECT object_key FROM trading_source_artifacts WHERE id={artifact};")
+        stored = self.go_raw / locator
+        require(locator and stored.is_file(), "UPLOADED_FILE_NOT_STORED")
+        request = self.public("DELETE", "/trading-source-artifacts/" + artifact, 202, key="fixture.raw-delete").json()
+        position = ("AVAILABLE", True)
+        pending = self.all_evidence(labels, {"TRADE_HISTORY": ("AVAILABLE", False), "POSITION_HISTORY": position})
+        require(stored.is_file(), "UPLOADED_FILE_GONE_BEFORE_THE_WORKER")
+        self.start_raw_deletion_worker()
+        deadline = time.monotonic() + 60
+        while request["state"] not in ("COMPLETED", "FAILED") and time.monotonic() < deadline:
+            time.sleep(0.25)
+            request = self.public("GET", "/trading-deletion-requests/" + request["id"], 200).json()
+        self.evidence["rawDeletion"] = {name: request[name] for name in ("state", "requestedScope", "objectPurgeStatus")}
+        require(request["state"] == "COMPLETED" and not stored.exists(), "UPLOADED_FILE_NOT_DELETED")
+        after = self.all_evidence(labels, {"TRADE_HISTORY": ("DELETED", False), "POSITION_HISTORY": position})
+        kept = [fixture.without_raw_state(found) for found in (before, pending, after)]
+        require(kept[0] == kept[1] == kept[2], "EVIDENCE_CHANGED_WITH_THE_RAW_FILE")
+        self.mark("evidence_survives_the_deletion_of_the_uploaded_file_and_says_it_is_gone")
+
+    def reads_during(self, name, change, refusal):
+        """Read one evidence page over and over while change commits: every answer is the whole page or the refusal, and
+        after change has returned only the refusal."""
+        import requests
+
+        path = self.path(EVIDENCE)
+        page = self.call(EVIDENCE).json()
+        headers = {"Cookie": "REFINVEST_ACCESS_TOKEN=" + self.browser_token(), "traceparent": TRACE_PARENT}
+        reads, stop = [[], []], threading.Event()
+
+        def read(mine):
+            with requests.Session() as session:
+                session.trust_env, session.verify = False, self.session.verify
+                while not stop.is_set():
+                    started = time.monotonic()
+                    try:
+                        response = session.get(self.core_origin + path, headers=headers, timeout=(3, 12))
+                        body = response.json()
+                        answer = "PAGE" if response.status_code == 200 and body == page else (
+                            f"{response.status_code} {body.get('code')}")
+                    except (requests.RequestException, ValueError) as error:
+                        answer = type(error).__name__
+                    mine.append((started, time.monotonic(), answer))
+
+        def wait(enough):
+            deadline = time.monotonic() + 30
+            while not enough() and time.monotonic() < deadline:
+                time.sleep(0.02)
+
+        readers = [threading.Thread(target=read, args=(mine,), daemon=True) for mine in reads]
+        for reader in readers:
+            reader.start()
+        try:
+            wait(lambda: all(len(mine) >= 3 for mine in reads))
+            began = time.monotonic()
+            change()
+            changed = time.monotonic()
+            wait(lambda: all(sum(started > changed for started, _, _ in mine) >= 3 for mine in reads))
+        finally:
+            stop.set()
+            for reader in readers:
+                reader.join(20)
+        every = [read for mine in reads for read in mine]
+        later = [answer for started, _, answer in every if started > changed]
+        self.evidence.setdefault("readsDuring", {})[name] = {
+            "answers": {answer: sum(a == answer for _, _, a in every) for answer in sorted({a for _, _, a in every})},
+            "overlapping": sum(started < changed and ended > began for started, ended, _ in every), "afterwards": len(later)}
+        require(not any(reader.is_alive() for reader in readers), "READER_NOT_STOPPED")
+        require({answer for _, _, answer in every} == {"PAGE", refusal}, "ANSWERS_DURING_" + name)
+        require(len(later) >= 6 and set(later) == {refusal}, "ANSWERS_AFTER_" + name)
+
+    def races(self):
+        block = "UPDATE auth_member_access SET allowed={},revision=revision+1 WHERE member_id=" + MEMBER + ";"
+        try:
+            self.reads_during("MEMBER_BLOCK", lambda: self.sql(block.format("FALSE")), "403 MEMBER_ACCESS_DENIED")
+        finally:
+            self.sql(block.format("TRUE"))
+        self.call(EVIDENCE)
+        self.mark("a_member_blocked_during_reads_gets_whole_pages_before_and_none_after")
+        self.reads_during("BOOK_DELETION", lambda: self.public(
+            "DELETE", "/trading-books/" + self.identifiers["book"], 202, key="fixture.book-delete"), "410 RESOURCE_DELETED")
+        for name in RESULT_READS:
+            self.call(name, 410, "RESOURCE_DELETED")
+        self.mark("a_book_deleted_during_reads_gives_whole_pages_before_and_none_after")
+
     def replays(self, run):
         before = self.analysis_rows()
         same = self.admit("fixture.analysis.first", analysis_config())
@@ -573,9 +786,12 @@ FROM (SELECT role, count(*) issued, count(consumed_at) consumed FROM trading_ana
         self.review(first)
         labels = self.units()
         self.pairs(run, labels)
+        evidence = self.drill_down(run, labels)
         self.replays(first)
         self.second_run(first)
         self.access()
+        self.raw_deletion(labels, evidence)
+        self.races()
         self.quiet()
 
     def cleanup(self):
