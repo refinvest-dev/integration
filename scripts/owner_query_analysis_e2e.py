@@ -13,7 +13,6 @@ import os
 from pathlib import Path
 import re
 import shutil
-import threading
 import time
 from typing import NamedTuple
 
@@ -22,6 +21,7 @@ from owner_query_import_validate_e2e import (
     BOOKS, KEY_VERSION, NODE, OTHER_MEMBER, RESULT_VERSION_PINS, SYMBOL,
 )
 from owner_query_normalization_worker_e2e import NormalizationWorkerAcceptance, worker_environment
+import owner_query_contract as contract
 import trading_analysis_fixture as fixture
 
 # The Worker allocates result IDs from its own node, so an ID tells which process made it.
@@ -83,31 +83,6 @@ def analysis_config(period=fixture.PERIOD, timezone="UTC"):
             "reversalTreatment": "SEPARATE", "reentryWindow": "PT30M",
             "baselinePolicy": "PRIOR_PERIOD_SAME_INSTRUMENT_DIRECTION", "metricMinimums": fixture.METRIC_MINIMUMS,
             "findingMinimums": fixture.FINDING_MINIMUMS}
-
-
-def json_schema(node):
-    """An OpenAPI 3.0 schema as JSON Schema, where null is a type of its own."""
-    if isinstance(node, list):
-        return [json_schema(item) for item in node]
-    if not isinstance(node, dict):
-        return node
-    converted = {name: json_schema(value) for name, value in node.items() if name != "nullable"}
-    return {"anyOf": [converted, {"type": "null"}]} if node.get("nullable") is True else converted
-
-
-def response_schemas(document):
-    """The success schema of each analysis operation in the public contract."""
-    components = json_schema(document["components"])
-    schemas = {}
-    for path in document["paths"].values():
-        for operation in path.values():
-            name = operation.get("operationId") if isinstance(operation, dict) else None
-            if name in OPERATIONS:
-                success = "202" if name == ADMIT else "200"
-                schema = operation["responses"][success]["content"]["application/json"]["schema"]
-                schemas[name] = {**json_schema(schema), "components": components}
-    require(set(schemas) == set(OPERATIONS), "CONTRACT_OPERATION_MISSING")
-    return schemas
 
 
 def finished(state):
@@ -187,22 +162,17 @@ COMMIT;""")
             "COMPUTE_CA_FILE": str(self.directory / "root-ca.pem"), "POLL_INTERVAL": "500ms"}
         self.core_settings.update({"trading-review.import-artifact-delete-proxy.enabled": True,
                                    "trading-review.book-delete-proxy.enabled": True})
-        self.schemas = self.contract_schemas()
+        self.schemas = contract.read_schemas(
+            self.args.context_path, {name: 202 if name == ADMIT else 200 for name in OPERATIONS})
         self.evidence.update(
             coreMode="ordinary-main-go-analysis",
             analyticsVersionSet="value of the fixed admission vector; not an approved set",
             analyticsVersionSetHash=self.version_set["versionSetHash"], maxTradesOfThisRun=MAX_TRADES)
         self.evidence.pop("resultVersionPin")
 
-    def contract_schemas(self):
-        import yaml
-
-        document = yaml.safe_load((self.args.context_path / "openapi/core-api.yaml").read_text(encoding="utf-8-sig"))
-        return response_schemas(document)
-
     def build(self):
         super().build()
-        for name in (Path(__file__).name, "trading_analysis_fixture.py", "owner_query_normalization_worker_e2e.py"):
+        for name in (Path(__file__).name, "owner_query_contract.py", "trading_analysis_fixture.py", "owner_query_normalization_worker_e2e.py"):
             self.evidence["harnessSources"][name] = hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
 
     # -- processes ------------------------------------------------------------------------------------------
@@ -261,10 +231,7 @@ COMMIT;""")
         return response
 
     def assert_contract(self, name, body):
-        from jsonschema import Draft202012Validator
-
-        problems = [f"{'/'.join(map(str, error.absolute_path))}: {error.validator}"
-                    for error in Draft202012Validator(self.schemas[name]).iter_errors(body)]
+        problems = contract.problems(self.schemas[name], body)
         self.evidence.setdefault("contractProblems", {}).setdefault(name, []).extend(problems[:5])
         require(problems == [], "RESPONSE_DIFFERS_FROM_CONTRACT_" + name)
 
@@ -606,66 +573,15 @@ FROM (SELECT role, count(*) issued, count(consumed_at) consumed FROM trading_ana
         require(kept[0] == kept[1] == kept[2], "EVIDENCE_CHANGED_WITH_THE_RAW_FILE")
         self.mark("evidence_survives_the_deletion_of_the_uploaded_file_and_says_it_is_gone")
 
-    def reads_during(self, name, change, refusal):
-        """Read one evidence page over and over while change commits: every answer is the whole page or the refusal, and
-        after change has returned only the refusal."""
-        import requests
-
-        path = self.path(EVIDENCE)
-        page = self.call(EVIDENCE).json()
-        headers = {"Cookie": "REFINVEST_ACCESS_TOKEN=" + self.browser_token(), "traceparent": TRACE_PARENT}
-        reads, stop = [[], []], threading.Event()
-
-        def read(mine):
-            with requests.Session() as session:
-                session.trust_env, session.verify = False, self.session.verify
-                while not stop.is_set():
-                    started = time.monotonic()
-                    try:
-                        response = session.get(self.core_origin + path, headers=headers, timeout=(3, 12))
-                        body = response.json()
-                        answer = "PAGE" if response.status_code == 200 and body == page else (
-                            f"{response.status_code} {body.get('code')}")
-                    except (requests.RequestException, ValueError) as error:
-                        answer = type(error).__name__
-                    mine.append((started, time.monotonic(), answer))
-
-        def wait(enough):
-            deadline = time.monotonic() + 30
-            while not enough() and time.monotonic() < deadline:
-                time.sleep(0.02)
-
-        readers = [threading.Thread(target=read, args=(mine,), daemon=True) for mine in reads]
-        for reader in readers:
-            reader.start()
-        try:
-            wait(lambda: all(len(mine) >= 3 for mine in reads))
-            began = time.monotonic()
-            change()
-            changed = time.monotonic()
-            wait(lambda: all(sum(started > changed for started, _, _ in mine) >= 3 for mine in reads))
-        finally:
-            stop.set()
-            for reader in readers:
-                reader.join(20)
-        every = [read for mine in reads for read in mine]
-        later = [answer for started, _, answer in every if started > changed]
-        self.evidence.setdefault("readsDuring", {})[name] = {
-            "answers": {answer: sum(a == answer for _, _, a in every) for answer in sorted({a for _, _, a in every})},
-            "overlapping": sum(started < changed and ended > began for started, ended, _ in every), "afterwards": len(later)}
-        require(not any(reader.is_alive() for reader in readers), "READER_NOT_STOPPED")
-        require({answer for _, _, answer in every} == {"PAGE", refusal}, "ANSWERS_DURING_" + name)
-        require(len(later) >= 6 and set(later) == {refusal}, "ANSWERS_AFTER_" + name)
-
     def races(self):
         block = "UPDATE auth_member_access SET allowed={},revision=revision+1 WHERE member_id=" + MEMBER + ";"
         try:
-            self.reads_during("MEMBER_BLOCK", lambda: self.sql(block.format("FALSE")), "403 MEMBER_ACCESS_DENIED")
+            self.reads_during("MEMBER_BLOCK", self.path(EVIDENCE), lambda: self.sql(block.format("FALSE")), "403 MEMBER_ACCESS_DENIED")
         finally:
             self.sql(block.format("TRUE"))
         self.call(EVIDENCE)
         self.mark("a_member_blocked_during_reads_gets_whole_pages_before_and_none_after")
-        self.reads_during("BOOK_DELETION", lambda: self.public(
+        self.reads_during("BOOK_DELETION", self.path(EVIDENCE), lambda: self.public(
             "DELETE", "/trading-books/" + self.identifiers["book"], 202, key="fixture.book-delete"), "410 RESOURCE_DELETED")
         for name in RESULT_READS:
             self.call(name, 410, "RESOURCE_DELETED")

@@ -515,7 +515,7 @@ def main():
     parser.add_argument("--result-version", choices=("V1", "V2"), default="V1")
     parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot",
                                                "book-list", "book-list-wire", "account-create", "book-create", "book-delete", "account-delete", "raw-delete", "import-session-delete",
-                                               "import-validate", "normalization-worker", "analysis", "import-create",
+                                               "import-validate", "normalization-worker", "analysis", "ledger-revision", "import-create",
                                                "import-session-get", "import-session-list", "account-book-cutover", "account-book-delete-cutover",
                                                "raw-recovery-cutover", "import-artifact-upload", "import-artifact-upload-faults",
                                                "import-artifact-commit-unknown"), default="main")
@@ -561,6 +561,9 @@ def main():
         elif args.core_mode == "analysis":
             from owner_query_analysis_e2e import AnalysisAcceptance
             run = AnalysisAcceptance(args)
+        elif args.core_mode == "ledger-revision":
+            from owner_query_ledger_revision_e2e import LedgerRevisionAcceptance
+            run = LedgerRevisionAcceptance(args)
         elif args.core_mode == "import-validate":
             from owner_query_import_validate_e2e import ImportValidateAcceptance
             run = ImportValidateAcceptance(args)

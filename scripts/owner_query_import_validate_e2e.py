@@ -17,6 +17,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from uuid import uuid4
 
@@ -342,6 +343,56 @@ COMMIT;""")
                     and body["traceId"] == TRACE_ID and body["retryable"] is (status in (502, 503, 504)),
                     "PUBLIC_ERROR_ENVELOPE_" + str(body.get("code")))
         return response
+
+    def reads_during(self, name, path, change, refusal):
+        """Read one public path over and over while change commits: every answer is the whole page or the refusal, and
+        after change has returned only the refusal."""
+        import requests
+
+        page = self.public("GET", path, 200).json()
+        headers = {"Cookie": "REFINVEST_ACCESS_TOKEN=" + self.browser_token(), "traceparent": TRACE_PARENT}
+        reads, stop = [[], []], threading.Event()
+
+        def read(mine):
+            with requests.Session() as session:
+                session.trust_env, session.verify = False, self.session.verify
+                while not stop.is_set():
+                    started = time.monotonic()
+                    try:
+                        response = session.get(self.core_origin + path, headers=headers, timeout=(3, 12))
+                        body = response.json()
+                        answer = "PAGE" if response.status_code == 200 and body == page else (
+                            f"{response.status_code} {body.get('code')}")
+                    except (requests.RequestException, ValueError) as error:
+                        answer = type(error).__name__
+                    mine.append((started, time.monotonic(), answer))
+
+        def wait(enough):
+            deadline = time.monotonic() + 30
+            while not enough() and time.monotonic() < deadline:
+                time.sleep(0.02)
+
+        readers = [threading.Thread(target=read, args=(mine,), daemon=True) for mine in reads]
+        for reader in readers:
+            reader.start()
+        try:
+            wait(lambda: all(len(mine) >= 3 for mine in reads))
+            began = time.monotonic()
+            change()
+            changed = time.monotonic()
+            wait(lambda: all(sum(started > changed for started, _, _ in mine) >= 3 for mine in reads))
+        finally:
+            stop.set()
+            for reader in readers:
+                reader.join(20)
+        every = [read for mine in reads for read in mine]
+        later = [answer for started, _, answer in every if started > changed]
+        self.evidence.setdefault("readsDuring", {})[name] = {
+            "answers": {answer: sum(a == answer for _, _, a in every) for answer in sorted({a for _, _, a in every})},
+            "overlapping": sum(started < changed and ended > began for started, ended, _ in every), "afterwards": len(later)}
+        require(not any(reader.is_alive() for reader in readers), "READER_NOT_STOPPED")
+        require({answer for _, _, answer in every} == {"PAGE", refusal}, "ANSWERS_DURING_" + name)
+        require(len(later) >= 6 and set(later) == {refusal}, "ANSWERS_AFTER_" + name)
 
     def import_files(self):
         fixtures = self.args.integration_path / "fixtures/trading-review/binance-usds-v1-raw-v3" / FIXTURE_NAME
