@@ -34,26 +34,27 @@ Compute의 식별 키는 고정한 합성 값이다. 이 값에서는 재진입 
 ## 결과
 
 **최신 main으로 시나리오 27개가 모두 통과한다.** 2026-12-28 로컬 Windows에서 실행했고 계약 검사도 같은 실행에서 통과했다.
-Context `68949b5`, Core `843e478`, Go `4958dbb`, Compute `4deca52`, Web `96fc27f`, integration `7d8d8d6`이다.
+Context `68949b5`, Core `843e478`, Go `4958dbb`, Compute `4deca52`, Web `96fc27f`, integration `e878957`이다. Context `68949b5`는 이 저장소의 `CONTEXT_REVISION`이고,
+행 hash의 정의는 그 뒤에 병합된 ADR-109를 따른다. OpenAPI는 두 revision이 같다.
 근거 조회 시나리오 7개를 더하기 전의 실행은 아래 표에 남긴다.
 
 | 실행 | 계약 검사 | 결과 |
 | --- | --- | --- |
-| 2026-12-28 최신 main, 근거 조회 포함 | 통과 | 시나리오 27개 통과 |
+| 2026-12-28 행 hash를 ADR-109 정의로만 받는 하네스 | 통과 | 시나리오 27개 통과 |
+| 2026-12-28 줄바꿈을 빼고 hash하도록 고친 Compute | 통과 | **거절** `EVIDENCE_DIFFERS_FROM_THE_UPLOADED_ROWS`. 27행 모두 `sourceRowHash`만 다름 |
+| 2026-12-28 최신 main, 근거 조회 포함. 두 정의를 모두 받던 하네스 | 통과 | 시나리오 27개 통과 |
 | 2026-12-27 Compute main `eb34100` ([compute-api#144](https://github.com/refinvest-dev/compute-api/pull/144) 병합 뒤) | 통과 | 시나리오 20개 통과 |
 | 2026-12-27 Compute main `61d7dd5` (병합 전) | 생략한 디버그 실행 | **실패** `METRIC_VALUES_ENTRY_WITHIN_WINDOW_AFTER_LOSS`. 재진입 3건이 0건으로 계산됨 |
 
-### 결정이 필요한 차이: `sourceRowHash`
+### 행 hash의 정의: `sourceRowHash`
 
-Context [데이터 수명 주기 5.2](https://github.com/refinvest-dev/context/blob/68949b5/docs/trading-review/TRADING_DATA_LIFECYCLE.md#52-source-row-hash)는
-이 값을 CSV 줄의 byte hash가 아니라 해석한 셀의 canonical JSON hash로 정의한다. 실제 응답은 줄바꿈까지 포함한 CSV 줄의
-SHA-256이다. Compute의
-[`parser.py:140`](https://github.com/refinvest-dev/compute-api/blob/4deca52/src/refinvest/trading_review/parser.py#L140)이 그렇게 계산하고
-Go와 Core는 받은 값을 그대로 전달한다.
+이 값은 CSV에서 그 행이 차지하는 byte를 줄바꿈까지 그대로 SHA-256한 값이다. Context
+[ADR-109](https://github.com/refinvest-dev/context/blob/8c7c05f00d4cddd7538d24d0c4764dea01ae859f/docs/DECISIONS.md)와
+[데이터 수명 주기 5.2](https://github.com/refinvest-dev/context/blob/8c7c05f00d4cddd7538d24d0c4764dea01ae859f/docs/trading-review/TRADING_DATA_LIFECYCLE.md#52-source-row-hash)가
+정했다. 시험은 업로드한 CSV에서 이 값을 직접 계산하며 다른 정의는 받지 않는다.
 
-이 시험은 어느 쪽이 맞는지 정하지 않는다. 두 정의를 모두 계산해 모든 행이 같은 하나의 정의와 일치하는지 검사하고, 어느 쪽이었는지를
-증적의 `sourceRowHashOf`에 남긴다. 이번 값은 `CSV_LINE`이다. **시험 통과를 이 계약을 지킨다는 뜻으로 읽지 않는다.**
-이미 저장된 행의 값이 걸려 있으므로 Context에서 먼저 정한다.
+그 전의 Context는 해석한 셀의 canonical JSON을 hash한다고 적었고, 실제 응답과 달랐다. 2026-12-28의 첫 실행은 두 정의를 모두 받고
+어느 쪽이었는지를 증적의 `sourceRowHashOf`에 `CSV_LINE`으로 남겼다. Compute의 계산은 처음부터 지금의 정의와 같아 바뀌지 않았다.
 
 ### 이 시험이 찾은 Compute 결함
 
@@ -90,7 +91,8 @@ JDK·Python·`psql` 래퍼를 썼다. 제품 코드는 이 때문에 바꾸지 �
 2026-12-28에는 통과 전에 멈춘 실행이 여러 번 있었다. 원인은 이 소켓 오류와, 하네스가 Book 삭제에 필요한 테이블 두 묶음을 설치하지 않은
 것이었다. 모두 고친 뒤 디버그 실행과 계약 검사를 포함한 실행이 통과했다.
 
-- [근거 조회를 포함한 통과 증적](../evidence/analysis-main/2026-12-28-service-e2e-evidence.json)
+- [행 hash를 ADR-109로만 받는 통과 증적](../evidence/analysis-main/2026-12-28-service-e2e-row-hash.json)
+- [근거 조회를 포함한 첫 통과 증적](../evidence/analysis-main/2026-12-28-service-e2e-evidence.json)
 - [2026-12-27 통과 증적](../evidence/analysis-main/2026-12-27-service-e2e-merged.json)
 - [병합 전의 실패와 결함 분석 증적](../evidence/analysis-main/2026-12-27-service-e2e.json). 당시 값을 그대로 둔다.
 
