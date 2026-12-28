@@ -16,7 +16,7 @@ The two grant variants have different URI/expiry, and the two runtime variants d
 
 ## Result V2
 
-`result-integrity-v2.json` pins result V2 ([ADR-107](../../docs/TRADING_REVIEW_ANALYSIS_RESULT_SIZE_POLICY.md)). Its expected result hash is `8ef0b0b6b18a4e8b49ab4b49307c895b6fc599c000a0727fcd26dec17e35ef7c`. The V1 result vector stays unchanged as a record; new Runs use V2 only.
+`result-integrity-v2.json` pins result V2 ([ADR-107](../../docs/trading-review/analysis/TRADING_REVIEW_ANALYSIS_RESULT_SIZE_POLICY.md)). Its expected result hash is `8ef0b0b6b18a4e8b49ab4b49307c895b6fc599c000a0727fcd26dec17e35ef7c`. The V1 result vector stays unchanged as a record; new Runs use V2 only.
 
 The sections come from the Compute engine at `f7f6332`, run in a separate copy whose output was changed to the V2 shape, on 11 synthetic trades. `inputHash` and `analysisConfigHash` are taken from `input-identity-v1.json` only to fill the digest manifest, so the sections are not the result of that input. The vector covers:
 
