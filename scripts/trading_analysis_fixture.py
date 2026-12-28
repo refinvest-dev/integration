@@ -10,7 +10,10 @@ import csv
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from fractions import Fraction
+import hashlib
 import io
+import json
+import re
 from typing import NamedTuple
 
 SEOUL = timezone(timedelta(hours=9))
@@ -90,6 +93,13 @@ PAIRS = {
                  "baselineRatio": Fraction(1, 2), "baselineDelta": Fraction(-200), "baselineReason": None},
 }
 
+# Who has these roles, worked out by hand from the same definitions. G opened after the window that follows F.
+MEMBERS = {
+    ("ENTRY_WITHIN_WINDOW_AFTER_LOSS", "SUBJECT"): {"B", "D", "F", "H"},
+    ("ENTRY_WITHIN_WINDOW_AFTER_LOSS", "RELATED_ENTRY"): {"C", "E", "I"},
+    ("INITIAL_EXPOSURE_CHANGE_AFTER_LOSS", "PRIOR_BASELINE"): {"A", "B", "C", "F", "G"},
+}
+
 # The least samples a Finding needs: met by the losses (4) and by both holding groups, missed by the three pairs.
 FINDING_MINIMUMS = {"reentryEligibleLosses": 4, "exposurePairs": 4, "holdingWins": 5, "holdingLosses": 4}
 METRIC_MINIMUMS = {"reentryEligibleLosses": 1, "exposurePairs": 2, "priorBaselineEpisodes": 3, "holdingWins": 2,
@@ -129,6 +139,33 @@ def import_files(symbol):
                                   "Max Open Interest", "Closed Vol.", "Closing PNL", "Opened", "Closed", "Status"],
                                  positions),
     }
+
+
+class SourceRow(NamedTuple):
+    number: int
+    cells: dict
+    line: bytes
+
+
+# What Context TRADING_DATA_LIFECYCLE.md 5.1 never keeps of a row as it was written.
+WITHHELD = {"Uid", "Trade ID", "Order ID"}
+
+
+def source_rows(content):
+    """The data rows of an uploaded file, counted from the first one after the header. No cell of ours has a newline."""
+    text = content.decode("utf-8-sig")
+    header, *rows = csv.reader(io.StringIO(text, newline=""))
+    lines = text.splitlines(keepends=True)[1:]
+    return [SourceRow(number, dict(zip(header, cells, strict=True)), line.encode("utf-8"))
+            for number, (cells, line) in enumerate(zip(rows, lines, strict=True), 1)]
+
+
+def row_hashes(row, dialect):
+    """The hash of a row by what was hashed: its decoded cells, as Context 5.2 defines it, or the line in the file."""
+    cells = [{"index": index, "header": header, "value": value} for index, (header, value) in enumerate(row.cells.items())]
+    canonical = json.dumps({"dialect": dialect, "cells": cells}, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return {"DECODED_CELLS": hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
+            "CSV_LINE": hashlib.sha256(row.line).hexdigest()}
 
 
 def exact(value):
@@ -175,3 +212,87 @@ def unit_differences(unit):
         "reconciliation": (unit["reconstructionStatus"], unit["reconciliationStatus"]) == ("COMPLETE", "EXACT"),
     }
     return [label + "." + name for name, ok in checks.items() if not ok]
+
+
+def rows_of(label, files):
+    """The CSV rows a trade came from: its opening fill, its closing fill and its position."""
+    number = list(TRADES).index(label)
+    fills, positions = source_rows(files["TRADE_HISTORY"]), source_rows(files["POSITION_HISTORY"])
+    return {"OPEN": fills[2 * number], "CLOSE": fills[2 * number + 1], "POSITION": positions[number]}
+
+
+def snapshot_differences(snapshot, row, role, artifact, raw):
+    """What a retained row says otherwise than the uploaded one; raw is its availability and whether it can be read again."""
+    names = [field["name"] for field in snapshot["allowlistedFields"]]
+    kept = {name: value for name, value in row.cells.items() if name not in WITHHELD}
+    fill = role == "TRADE_HISTORY"
+    alias = lambda name, prefix: (re.fullmatch(prefix + "_[A-Za-z0-9_-]+", snapshot[name] or "") is not None if fill
+                                  else snapshot[name] is None)
+    checks = {
+        "sourceRowNumber": snapshot["sourceRowNumber"] == row.number,
+        "allowlistedFields": sorted(names) == sorted(kept) and
+                             {field["name"]: field["value"] for field in snapshot["allowlistedFields"]} == kept,
+        "artifact": (snapshot["artifactId"], snapshot["artifactRole"]) == (artifact, role),
+        "raw": (snapshot["rawAvailability"], snapshot["rawReparseAvailable"]) == raw,
+        "evidenceKind": snapshot["evidenceKind"] == "RETAINED_SNAPSHOT",
+        "sourceRowHash": snapshot["sourceRowHash"] in row_hashes(row, snapshot["dialect"]).values(),
+        "maskedTradeId": alias("maskedTradeId", "tra"),
+        "maskedOrderId": alias("maskedOrderId", "ord"),
+    }
+    return [name for name, ok in checks.items() if not ok]
+
+
+def evidence_differences(label, evidence, files, artifacts, raw):
+    """What the whole evidence of a trade says otherwise than the rows that were uploaded for it."""
+    trade, rows, wrong = TRADES[label], rows_of(label, files), []
+    number = lambda holder, name: exact((holder or {}).get(name))
+    at = lambda text: datetime.fromisoformat(text.replace("Z", "+00:00")) if text else None
+    if sorted(item["allocation"]["action"] for item in evidence["items"]) != ["CLOSE", "OPEN"]:
+        return [label + ".actions"]
+    for item in evidence["items"]:
+        action, records, allocation = item["allocation"]["action"], item["records"], item["allocation"]
+        price, time, pnl = ((trade.entry, trade.opened, 0) if action == "OPEN" else
+                            (trade.exit, trade.closed, trade.closing_pnl))
+        checks = {
+            "recordTypes": [record["recordType"] for record in records] == ["EXECUTION", "FEE", "VENUE_REPORTED_PNL"],
+            "execution": allocation["tradingRecordId"] == records[0]["recordId"],
+            "occurredAt": {at(record["occurredAt"]) for record in records} == {instant(time)},
+            "price": number(records[0]["price"], "value") == price,
+            "quantity": number(allocation["allocatedQuantity"], "value") == trade.quantity,
+            "fee": number(allocation["allocatedFee"], "amount") == Fraction(FEE),
+            "reportedPnl": number(allocation["allocatedReportedPnl"], "amount") == Fraction(pnl),
+            # A fill and its fee and PnL are one row of the file.
+            "sourceRow": len(item["sourceEvidence"]) == 1 and {record["sourceEvidenceSnapshotId"] for record in records} ==
+                         {row["id"] for row in item["sourceEvidence"]},
+        }
+        wrong += [f"{label}.{action}.{name}" for name, ok in checks.items() if not ok]
+        wrong += [f"{label}.{action}.{name}" for row in item["sourceEvidence"] for name in snapshot_differences(
+            row, rows[action], "TRADE_HISTORY", artifacts["TRADE_HISTORY"], raw["TRADE_HISTORY"])]
+    if len(evidence["directEvidence"]) != 1:
+        return wrong + [label + ".directEvidence"]
+    record, row = evidence["directEvidence"][0]["tradingRecord"], evidence["directEvidence"][0]["sourceEvidence"]
+    checks = {
+        "recordType": record["recordType"] == "VENUE_POSITION_SUMMARY",
+        "openedAt": at(record["openedAt"]) == instant(trade.opened),
+        "closedAt": at(record["closedAt"]) == instant(trade.closed),
+        "sourceRow": record["sourceEvidenceSnapshotId"] == row["id"],
+    }
+    wrong += [f"{label}.POSITION.{name}" for name, ok in checks.items() if not ok]
+    return wrong + [f"{label}.POSITION.{name}" for name in snapshot_differences(
+        row, rows["POSITION"], "POSITION_HISTORY", artifacts["POSITION_HISTORY"], raw["POSITION_HISTORY"])]
+
+
+def snapshots(evidence):
+    """Every retained row in the evidence of a trade."""
+    return [row for item in evidence["items"] for row in item["sourceEvidence"]] + [
+        direct["sourceEvidence"] for direct in evidence["directEvidence"]]
+
+
+def without_raw_state(value):
+    """The same evidence without the two values that follow the uploaded file."""
+    if isinstance(value, list):
+        return [without_raw_state(item) for item in value]
+    if isinstance(value, dict):
+        return {name: without_raw_state(item) for name, item in value.items()
+                if name not in ("rawAvailability", "rawReparseAvailable")}
+    return value
