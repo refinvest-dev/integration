@@ -688,6 +688,9 @@ Go가 접수한 Run이 Go API의 원본 다운로드와 실제 Compute를 거쳐
 [분석 서비스 검증](docs/analysis-main-e2e.md)은 `-CoreMode analysis`로 거래 업로드부터 정규화 결과 V2, Core 분석 중계 8개, Go 분석 Worker, 실제 Compute 계산,
 결과 조회까지 확인한다. 지표·거래·pair를 손으로 계산한 값과 비교하며, 실행 결과와 확인하지 않은 범위는 문서에 적었다.
 
+[Import 재시도 서비스 검증](docs/import-retry-main-e2e.md)은 `-CoreMode import-retry`로 실제 Compute가 거절해 실패한 Session을 Core 중계와 Go 접수로 재시도하고,
+새 Run 하나만 발행되는지 확인한다.
+
 [장부 Revision 조회 서비스 검증](docs/ledger-revision-main-e2e.md)은 `-CoreMode ledger-revision`으로 업로드한 거래에서 발행된 Revision을 Core 중계와 Go API로 읽어
 원본·설정·저장된 행과 비교한다. 쪽 나누기, 권한, 약 95 MB인 목록, 회원 차단·Book 삭제와 겹친 조회를 확인한다.
 
