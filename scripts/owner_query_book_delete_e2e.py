@@ -4,7 +4,7 @@ from __future__ import annotations
 import time
 
 from owner_query_e2e import ACCOUNT, BOOK, MEMBER, AcceptanceFailure, private_write, require
-from owner_query_subtree_delete_e2e import ARTIFACT, COMPONENTS, NODE, OTHER_MEMBER, SubtreeDeletionAcceptance
+from owner_query_subtree_delete_e2e import ARTIFACT, COMPONENTS, NODE, OTHER_MEMBER, SubtreeDeletionAcceptance, same_instant
 
 
 class BookDeletionAcceptance(SubtreeDeletionAcceptance):
@@ -76,7 +76,7 @@ WHERE p.request_id={int(request_id)} AND p.owner_member_id={MEMBER} AND p.accoun
         self.mark("book_parent_relation_survives_primary_purge")
         self.mark("worker_calls_real_compute_and_core_reads_committed_terminal_state")
         replay = self.delete_subtree().json()
-        require(replay["id"] == request_id and replay["completedAt"] == receipt["completedAt"] and
+        require(replay["id"] == request_id and same_instant(replay["completedAt"], receipt["completedAt"]) and
                 replay["state"] == "COMPLETED", "BOOK_DELETE_REPLAY_CHANGED_RECEIPT")
         require(self.sql("SELECT count(*) FROM trading_deletion_requests;") == "1", "DELETE_REPLAY_INSERTED_REQUEST")
         self.mark("same_delete_key_replays_original_terminal_receipt")
