@@ -94,6 +94,9 @@ class ConnectionRetryTest(unittest.TestCase):
         from owner_query_e2e import windows_connection_failed
         failed = 'psql: error: connection to server at "127.0.0.1", port 1 failed: Bad address (0x0000271E/10014)'
         self.assertTrue(windows_connection_failed(2, failed))
+        self.assertTrue(windows_connection_failed(
+            2, 'psql: 오류: "127.0.0.1" 포트 1 서버에 접속 할 수 없음: Bad address (0x0000271E/10014)\n\t해당 호스트에'))
+        self.assertFalse(windows_connection_failed(2, failed.replace("psql: ", "psql:<stdin>:3: ")))
         self.assertFalse(windows_connection_failed(3, failed))
         self.assertFalse(windows_connection_failed(2, "psql:<stdin>:1: error: connection to server was lost"))
         self.assertFalse(windows_connection_failed(2, failed.replace("10014", "10061")))

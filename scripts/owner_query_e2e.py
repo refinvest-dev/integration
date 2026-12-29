@@ -38,9 +38,9 @@ class AcceptanceFailure(Exception):
 
 
 def windows_connection_failed(returncode, error):
-    """The failure PsqlConnectionRetry.ps1 retries: psql could not connect at first, so no SQL reached the server."""
-    return returncode == 2 and re.search(
-        r"psql: error: connection to server .*failed: Bad address.*10014", error, re.S) is not None
+    """psql could not connect at first, so no SQL reached the server. Its message is in the language of the computer,
+    but a failure of a running script starts with psql:<stdin> instead."""
+    return returncode == 2 and re.match(r"psql: [^\n]*\(0x0000271E/10014\)", error) is not None
 
 
 def require(condition, code):
@@ -156,7 +156,7 @@ class ServiceAcceptance:
             time.sleep(0.25)
         if result.returncode != 0:
             # Only what psql says about the connection: an SQL error may quote the statement.
-            connection = re.match(r"psql: error: connection to server[^\n]*", result.stderr)
+            connection = re.match(r"psql: [^\n]*", result.stderr) if result.returncode == 2 else None
             self.evidence["lastSqlFailure"] = {"exitCode": result.returncode, "connection": connection and connection[0][:300]}
         require(result.returncode == 0, "FIXTURE_SQL_FAILED")
         return result.stdout.strip()
