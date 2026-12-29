@@ -22,7 +22,10 @@ def response_schemas(document, successes):
         for operation in path.values():
             name = operation.get("operationId") if isinstance(operation, dict) else None
             if name in successes:
-                schema = operation["responses"][str(successes[name])]["content"]["application/json"]["schema"]
+                response = operation["responses"][str(successes[name])]
+                if "$ref" in response:
+                    response = document["components"]["responses"][response["$ref"].rsplit("/", 1)[-1]]
+                schema = response["content"]["application/json"]["schema"]
                 schemas[name] = {**json_schema(schema), "components": components}
     require(set(schemas) == set(successes), "CONTRACT_OPERATION_MISSING")
     return schemas
