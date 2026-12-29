@@ -1,0 +1,332 @@
+{
+  "result": "PASS",
+  "schema": "tnorm_3d9b7d6424cd",
+  "scenarios": {
+    "the_retry_relay_is_selected_by_its_own_setting_and_replaces_the_kotlin_controller": "PASS",
+    "a_received_session_is_refused_and_one_being_validated_is_returned_without_a_run": "PASS",
+    "a_full_compute_uses_up_the_attempts_and_both_sessions_fail_retryably": "PASS",
+    "csrf_foreign_absent_and_malformed_retries_admit_nothing": "PASS",
+    "a_blocked_member_and_a_revoked_retry_grant_are_403_and_admit_nothing": "PASS",
+    "internal_refusals_and_an_absent_go_api_are_502_without_a_kotlin_fallback": "PASS",
+    "concurrent_retries_with_two_keys_make_one_run_of_the_same_input": "PASS",
+    "the_go_worker_and_real_compute_publish_the_retried_run_and_only_that_run": "PASS",
+    "both_keys_replay_the_accepted_session_and_a_new_key_is_refused": "PASS",
+    "a_failed_session_without_its_raw_files_is_410_and_asks_for_another_upload": "PASS"
+  },
+  "startupAttempts": [
+    {
+      "service": "core-retry-unselected",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "core-retry-selected",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "compute-api",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-worker",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-without-service-credential",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-without-retry-permission",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-after-outage",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "compute-api",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-worker",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "processes": [
+    {
+      "name": "contract-sync",
+      "pid": 21524
+    },
+    {
+      "name": "core-retry-unselected-1",
+      "pid": 22332
+    },
+    {
+      "name": "core-retry-selected-2",
+      "pid": 8520
+    },
+    {
+      "name": "go-3",
+      "pid": 27072
+    },
+    {
+      "name": "compute-api-4",
+      "pid": 21952
+    },
+    {
+      "name": "go-worker-5",
+      "pid": 18932
+    },
+    {
+      "name": "go-without-service-credential-6",
+      "pid": 24340
+    },
+    {
+      "name": "go-without-retry-permission-7",
+      "pid": 24120
+    },
+    {
+      "name": "go-after-outage-8",
+      "pid": 27032
+    },
+    {
+      "name": "compute-api-9",
+      "pid": 13880
+    },
+    {
+      "name": "compute-worker-1",
+      "pid": 10960
+    },
+    {
+      "name": "go-worker-11",
+      "pid": 15484
+    }
+  ],
+  "phase": "SCENARIOS",
+  "contractSync": "PASS",
+  "migrationFiles": [
+    "V1__trading_account_book.sql",
+    "V2__trading_import_artifacts.sql",
+    "V3__trading_normalization_dispatch.sql",
+    "V4__trading_normalization_input_identity.sql",
+    "V5__trading_normalization_publication.sql",
+    "V6__trading_result_delivery_policy.sql",
+    "V7__trading_result_stage_order.sql",
+    "V8__trading_analytics_input_supplement.sql",
+    "V9__trading_normalization_result_pin.sql",
+    "V10__trading_normalization_transition.sql",
+    "V11__backtest_capacity_reservations.sql",
+    "V12__refresh_session_family_fence.sql",
+    "V13__trading_deletion_checkpoints.sql",
+    "V14__trading_deletion_execution_leases.sql",
+    "V15__trading_raw_retention_retry.sql",
+    "V16__trading_raw_policy_clocks.sql",
+    "V17__trading_deletion_count_snapshot.sql",
+    "V18__subscription_schema.sql",
+    "V19__authentication_schema.sql",
+    "V20__strategy_schema.sql",
+    "V21__backtest_schema.sql",
+    "V22__trading_evidence_record_rows.sql",
+    "V23__trading_ledger_member_record_index.sql"
+  ],
+  "computeMigrationFiles": [
+    "0001_create_compute_backtest_jobs.sql",
+    "0002_create_compute_dataset_snapshots.sql",
+    "0003_add_backtest_worker_runtime.sql",
+    "0004_add_snapshot_calendar_provenance.sql",
+    "0005_add_backtest_completed_results.sql",
+    "0006_add_backtest_idempotency.sql",
+    "0007_add_backtest_terminal_retention.sql",
+    "0008_add_snapshot_source_artifacts.sql",
+    "0009_create_binance_btcusdt_archive_revisions.sql",
+    "0010_create_trading_review_normalization_jobs.sql",
+    "0011_trading_review_grant_renewal.sql",
+    "0012_trading_normalization_input_identity.sql",
+    "0013_trading_normalization_result_integrity.sql",
+    "0014_lock_trading_normalization_result_integrity.sql",
+    "0015_pin_trading_result_delivery_policy.sql",
+    "0016_create_trading_analytics_jobs.sql",
+    "0017_pin_trading_normalization_result_pair.sql",
+    "0018_trading_normalization_runtime_deletion.sql",
+    "0019_trading_analytics_runtime_deletion.sql"
+  ],
+  "coreMode": "ordinary-main-go-import-retry",
+  "authorityHop": "Core Main -> Go Main -> local TLS observer -> Core Main",
+  "testInitializer": false,
+  "operationalActivation": false,
+  "pinCatalog": "synthetic release for the executable Compute VersionSet; not an approved release",
+  "versionSetHash": "57ba3901d9aa9cf9264ecefde6d5277d2310bcd0164760f08bcfee591971b2fd",
+  "coreNormalizationScheduler": "refinvest.trading-review.normalization.scheduler-enabled=false",
+  "goWorkerNonDefaultSettings": {
+    "INTERVAL": "500ms",
+    "POLL_INTERVAL": "500ms"
+  },
+  "resultVersionPin": {
+    "resultSchemaVersion": "TRADING_NORMALIZATION_RESULT_V1",
+    "resultHashSpecificationVersion": "TRADING_NORMALIZATION_RESULT_HASH_V1"
+  },
+  "goBinarySha256": "586b85215ab6b368b1607fcd3bef5c3a979e72035c2963c0a219f95156224ae9",
+  "harnessSourceSha256": "5569c0755feae750476a4104c17488f014d76780d81bfe2dca6d46953d65f41c",
+  "jvmTemporaryDirectoryIsolated": true,
+  "revisions": {
+    "context": "e992366ea31dddbeaa0d587490fd0c59721ec6a3",
+    "core": "5da1bede96311a9a43c346c2f2765ebe95a0d198",
+    "go": "b5c510441ecd6305a9261860e7b6faafe4c806ba",
+    "integration": "569d139aac7a32bed6384b330d1c55a34cc9ebd2",
+    "compute": "4deca52ce4abf038a39031413fe7c63a57e4d173",
+    "web": "a47f742c2bf57414b23ff5ab37c14103557267b2"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "go": false,
+    "integration": false,
+    "compute": false,
+    "web": false
+  },
+  "coreBootJarSha256": "f9cd4a70e71d18efbe076ea53b8ee25283b5b69614823e86384c0f7f2da9c259",
+  "harnessSources": {
+    "owner_query_e2e.py": "5569c0755feae750476a4104c17488f014d76780d81bfe2dca6d46953d65f41c",
+    "owner_query_main_e2e.py": "3ffd5629264b885c16219edb53a27a3340bd41b8518bcc29a62a1814f96441df",
+    "owner_query_authority_observer.py": "d41f28309e177fb4dce4762f4279bc3351a25facfb1a5d6a806383b85faf4c08",
+    "owner_query_import_validate_e2e.py": "e29c3bad8ae68929be7fb03cbe7d422843f12f4244ded01f678ec0ea24272511",
+    "book_normalization_deletion_e2e.py": "21ece18af395bd3286fa8acd64ee28023b61bd838bb41d3488e6d9fb5170e035",
+    "trading_normalization_runtime_config.py": "09791e9779098b21648867214395f2b5e54a0957e006ffdfcd51147dd65d8527",
+    "fixtures/RawFixtureKeystore.java": "a44d6c6b7cadea1ae9f3a6ffc759fd8d97363672d5e842b584bc04b2a014776d",
+    "fixtures/import-create-native.sql": "dedc336d58c8d1ccf0078acb66f4e6ed768910ff5b8cc4b7568c89fe0d2a112c",
+    "owner_query_normalization_worker_e2e.py": "536dba03e7a8f48646e0732120d2404c737891ab25f84d7517ea14b8061050f9",
+    "owner_query_import_retry_e2e.py": "69d9b65d24e9ef91e2c3a3b888f41bffe169d805b8c641f25b3eee8f84df57e5",
+    "owner_query_contract.py": "5e7905ec393f093f220f784a0463efd6af003c1d5ecb3b22ba6d34decb4e6e82"
+  },
+  "goWorkerBinarySha256": "128f6f33cb485061e8605d0a07473f073f175e6b1d9892d6c0fbb2bcb1049e51",
+  "beanSelections": [
+    {
+      "relay": true,
+      "compute": true,
+      "ImportValidateProxyController": 1,
+      "ImportValidateProxyHeadersFilter": 1,
+      "LegacyTradingImportValidateController": 0,
+      "TradingNormalizationDispatchScheduler": 0,
+      "ComputeDispatchScheduler": 1,
+      "ImportRetryProxyController": 0,
+      "ImportRetryProxyHeadersFilter": 0,
+      "LegacyTradingImportRetryController": 1
+    },
+    {
+      "relay": true,
+      "compute": true,
+      "ImportValidateProxyController": 1,
+      "ImportValidateProxyHeadersFilter": 1,
+      "LegacyTradingImportValidateController": 0,
+      "TradingNormalizationDispatchScheduler": 0,
+      "ComputeDispatchScheduler": 1,
+      "ImportRetryProxyController": 1,
+      "ImportRetryProxyHeadersFilter": 1,
+      "LegacyTradingImportRetryController": 0
+    }
+  ],
+  "contractProblems": [],
+  "firstFailures": [
+    {
+      "code": "TEMPORARY_DEPENDENCY_FAILURE",
+      "retryable": true,
+      "dispatchAttempts": 5
+    },
+    {
+      "code": "TEMPORARY_DEPENDENCY_FAILURE",
+      "retryable": true,
+      "dispatchAttempts": 5
+    }
+  ],
+  "concurrentAnswers": [
+    [
+      "fixture.retry.0",
+      202,
+      "VALIDATING"
+    ],
+    [
+      "fixture.retry.0",
+      202,
+      "VALIDATING"
+    ],
+    [
+      "fixture.retry.0",
+      202,
+      "VALIDATING"
+    ],
+    [
+      "fixture.retry.1",
+      202,
+      "VALIDATING"
+    ],
+    [
+      "fixture.retry.1",
+      202,
+      "VALIDATING"
+    ],
+    [
+      "fixture.retry.1",
+      202,
+      "VALIDATING"
+    ]
+  ],
+  "afterRetry": {
+    "session": "ACCEPTED",
+    "runs": [
+      "TERMINAL_FAILURE",
+      "PUBLISHED"
+    ],
+    "computeJobs": {
+      "failed": [],
+      "retried": [
+        {
+          "status": "COMPLETED",
+          "attempt_count": 1
+        }
+      ]
+    },
+    "grants": {
+      "POSITION_HISTORY": {
+        "issued": 6,
+        "consumed": 1
+      },
+      "TRADE_HISTORY": {
+        "issued": 6,
+        "consumed": 1
+      }
+    }
+  },
+  "goApiLogProblems": [],
+  "goWorkerLogProblems": [],
+  "coreLogProblems": [
+    "2026-12-29T15:06:33.800+09:00  WARN 8520 --- [refinvest] [           main] o.s.aop.framework.CglibAopProxy          : Public final method [public final kotlin.Pair com.refinvest.core.tradingreview.application.TradingAnalyticsInputBuilder.inputIdentity(com.refinvest.core.tradingreview.application.PreparedAnalyticsInput,java.lang.String,java.lang.String)] cannot get proxied via CGLIB, consider remov",
+    "2026-12-29T15:06:34.443+09:00  WARN 8520 --- [refinvest] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning"
+  ],
+  "observerStopped": true,
+  "ownedProcessesStopped": true,
+  "ownedSchemaRemoved": true,
+  "termination": "owned process termination; Windows forced exit is not graceful-drain evidence",
+  "ownedRawStorageAndKeysRemoved": [
+    "go-raw",
+    "core-raw",
+    "go-wrapping-key",
+    "core-wrapping-key",
+    "core-own.p12",
+    "core-shared.p12",
+    "grant-secret"
+  ],
+  "computeSchemaRemoved": true
+}
