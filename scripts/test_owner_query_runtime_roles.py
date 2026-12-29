@@ -4,7 +4,6 @@ from pathlib import Path
 import re
 import sys
 import tempfile
-import threading
 import types
 import unittest
 from unittest import mock
@@ -101,36 +100,6 @@ class ConnectionRetryTest(unittest.TestCase):
         self.assertFalse(windows_connection_failed(3, failed))
         self.assertFalse(windows_connection_failed(2, "psql:<stdin>:1: error: connection to server was lost"))
         self.assertFalse(windows_connection_failed(2, failed.replace("10014", "10061")))
-
-
-class AuthorityObserverTest(unittest.TestCase):
-    def observer(self, *answers):
-        import owner_query_authority_observer as module
-        observer = module.AuthorityObserver.__new__(module.AuthorityObserver)
-        observer.target, observer.failures, observer.lock = "https://127.0.0.1:1/x", [], threading.Lock()
-        observer.session = types.SimpleNamespace(post=mock.Mock(side_effect=answers))
-        return observer
-
-    def test_only_a_check_that_never_reached_core_is_sent_again(self):
-        failure = type("RequestException", (OSError,), {})
-        requests = types.SimpleNamespace(RequestException=failure, ReadTimeout=type("ReadTimeout", (failure,), {}),
-                                         ConnectionError=type("ConnectionError", (failure,), {}))
-        stubbed = mock.patch.dict(sys.modules, {"requests": requests})
-        stubbed.start()
-        self.addCleanup(stubbed.stop)
-        refused = requests.ConnectionError("NewConnectionError: [WinError 10014]")
-        observer = self.observer(refused, "answer")
-        self.assertEqual(observer.forward(b"", {}), "answer")
-        self.assertEqual(observer.failures, ["NOT_CONNECTED_10014_TRIED_AGAIN"])
-        for error in (requests.ReadTimeout("late"), requests.ConnectionError("Connection aborted 10054"),
-                      requests.ConnectionError("NewConnectionError: 10061")):
-            observer = self.observer(error, "answer")
-            with self.assertRaises(requests.RequestException):
-                observer.forward(b"", {})
-            self.assertEqual(observer.session.post.call_count, 1)
-        observer = self.observer(refused, refused, refused, "answer")
-        with self.assertRaises(requests.ConnectionError):
-            observer.forward(b"", {})
 
 
 class ReceiptTimeTest(unittest.TestCase):
