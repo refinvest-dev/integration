@@ -22,6 +22,7 @@ import time
 from urllib.parse import quote
 
 from core_migrations import core_migrations
+from owner_query_runtime_roles import RuntimeRoles
 from process_control import powershell_executable
 
 TRACE_ID = "12345678901234567890123456789012"
@@ -34,6 +35,12 @@ ISSUER = "https://owner-query.integration.invalid/delegation"
 
 class AcceptanceFailure(Exception):
     pass
+
+
+def windows_connection_failed(returncode, error):
+    """The failure PsqlConnectionRetry.ps1 retries: psql could not connect at first, so no SQL reached the server."""
+    return returncode == 2 and re.search(
+        r"psql: error: connection to server .*failed: Bad address.*10014", error, re.S) is not None
 
 
 def require(condition, code):
@@ -126,6 +133,7 @@ class ServiceAcceptance:
         self.evidence = {"result": "RUNNING", "schema": self.schema, "scenarios": {}, "startupAttempts": [], "processes": []}
         self.secrets = {self.values["POSTGRES_PASSWORD"]}
         self.schema_owned = False
+        self.runtime_roles = RuntimeRoles(self) if getattr(args, "restricted_roles", False) else None
         self.go_port = args.go_port or free_port()
         self.core_port = args.core_port or free_port()
         require(self.go_port != self.core_port, "PORT_COLLISION")
@@ -140,8 +148,11 @@ class ServiceAcceptance:
         env = dict(self.pg_env)
         if scoped:
             env["PGOPTIONS"] = "-c search_path=" + self.schema
-        result = subprocess.run([self.psql, "-X", "-w", "-v", "ON_ERROR_STOP=1", "-tA"], input=statement,
-                                env=env, capture_output=True, text=True, encoding="utf-8", timeout=40)
+        for _ in range(3):
+            result = subprocess.run([self.psql, "-X", "-w", "-v", "ON_ERROR_STOP=1", "-tA"], input=statement,
+                                    env=env, capture_output=True, text=True, encoding="utf-8", timeout=40)
+            if not windows_connection_failed(result.returncode, result.stderr):
+                break
         require(result.returncode == 0, "FIXTURE_SQL_FAILED")
         return result.stdout.strip()
 
@@ -277,6 +288,8 @@ INSERT INTO trading_books(id,account_id,owner_member_id,venue,display_name,produ
             self.evidence["sourceDirty"][name] = bool(changed.stdout.strip())
 
     def spawn(self, name, command, env):
+        if self.runtime_roles:
+            env = self.runtime_roles.environment(command, env)
         log = self.directory / (name + ".log")
         output = log.open("w", encoding="utf-8")
         self.logs.append((log, output))
@@ -489,6 +502,8 @@ INSERT INTO trading_books(id,account_id,owner_member_id,venue,display_name,produ
             require(self.sql("SELECT current_database();", scoped=False) == "refinvest_integration", "UNSAFE_CLEANUP_DATABASE")
             self.sql("DROP SCHEMA " + self.schema + " CASCADE;", scoped=False)
             self.evidence["ownedSchemaRemoved"] = True
+            if self.runtime_roles:
+                self.runtime_roles.drop()
         require(not stop_errors and self.evidence["ownedProcessesStopped"], "OWNED_PROCESS_CLEANUP_FAILED")
         for log, _ in self.logs:
             text = log.read_text(encoding="utf-8", errors="replace")
@@ -515,10 +530,12 @@ def main():
     parser.add_argument("--result-version", choices=("V1", "V2"), default="V1")
     parser.add_argument("--core-mode", choices=("main", "fixture", "fleet", "transport", "account-list", "account-list-snapshot",
                                                "book-list", "book-list-wire", "account-create", "book-create", "book-delete", "account-delete", "raw-delete", "import-session-delete",
-                                               "import-validate", "normalization-worker", "analysis", "ledger-revision", "import-retry", "import-create",
+                                               "import-validate", "normalization-worker", "analysis", "activation-rehearsal", "ledger-revision", "import-retry", "import-create",
                                                "import-session-get", "import-session-list", "account-book-cutover", "account-book-delete-cutover",
                                                "raw-recovery-cutover", "import-artifact-upload", "import-artifact-upload-faults",
                                                "import-artifact-commit-unknown"), default="main")
+    parser.add_argument("--restricted-roles", action="store_true",
+                        help="log the Go processes in with the runtime roles of the Go repository's candidate SQL")
     parser.add_argument("--core-jar", type=Path)
     parser.add_argument("--java", type=Path)
     parser.add_argument("--psql", type=Path)
@@ -561,6 +578,9 @@ def main():
         elif args.core_mode == "analysis":
             from owner_query_analysis_e2e import AnalysisAcceptance
             run = AnalysisAcceptance(args)
+        elif args.core_mode == "activation-rehearsal":
+            from owner_query_activation_rehearsal_e2e import ActivationRehearsal
+            run = ActivationRehearsal(args)
         elif args.core_mode == "ledger-revision":
             from owner_query_ledger_revision_e2e import LedgerRevisionAcceptance
             run = LedgerRevisionAcceptance(args)
