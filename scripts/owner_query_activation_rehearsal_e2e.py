@@ -12,6 +12,7 @@ from pathlib import Path
 import secrets
 import shutil
 import time
+from uuid import uuid4
 
 from core_migrations import core_migrations
 from owner_query_account_create_e2e import BODY as ACCOUNT_BODY
@@ -236,6 +237,27 @@ INSERT INTO trading_review_snowflake_nodes VALUES ({NODE},-1,0),({RESULT_NODE},-
         self.go_account = created
         self.mark("go_reads_what_core_created_and_creates_beside_it_as_the_restricted_role")
 
+    def upload_recovery(self):
+        """An upload that never finished: its expired candidate and both of its files go, and no other file does."""
+        scope, leaf = "a" * 64, str(uuid4())
+        paths = [self.go_raw / "objects" / scope / leaf, self.go_raw / "go-upload-staging" / f"{scope}-{leaf}"]
+        paths[0].parent.mkdir()
+        for path in paths:
+            path.write_bytes(b"synthetic")
+        kept = {path for path in (self.go_raw / "objects").rglob("*") if path.is_file()} - set(paths)
+        storage, port = self.go_config["importArtifactUploadSettings"]["storageId"], free_port()
+        self.sql("INSERT INTO trading_raw_upload_candidates (storage_id,object_key,artifact_id,owner_member_id,trading_book_id,"
+                 f"import_session_id,session_generation,expires_at,discard) VALUES ('{storage}','objects/{scope}/{leaf}',999,"
+                 f"{MEMBER},{BOOKS['separate']},999,0,now()-interval '1 hour',false);")
+        env = worker_environment(self.go_env, database_url=self.go_env["TRADING_REVIEW_DATABASE_URL"],
+                                 address=f"127.0.0.1:{port}", api_key=self.api_key, mode="raw-upload-recovery",
+                                 prefix="TRADING_REVIEW_RAW_RECOVERY_", connections=2,
+                                 settings={"ROOT": str(self.go_raw), "STORAGE_ID": storage, "INTERVAL": "750ms", "BATCH_SIZE": "1"})
+        self.start("go-raw-upload-recovery", [str(self.args.go_worker_binary)], env, f"http://127.0.0.1:{port}/readyz")
+        self.await_sql("SELECT count(*) FROM trading_raw_upload_candidates WHERE artifact_id=999;", "0", "CANDIDATE_LEFT", seconds=30)
+        require(not any(path.exists() for path in paths) and all(path.is_file() for path in kept), "RECOVERED_FILES")
+        self.mark("the_upload_recovery_worker_removes_an_expired_candidate_as_the_restricted_role")
+
     def deletion_worker(self, mode):
         prefix, port = DELETION_WORKERS[mode], free_port()
         settings = {**self.raw_worker_settings, "REVISION_ROOT": str(self.revisions), "ANALYSIS_INPUT_ROOT": str(self.input_root),
@@ -324,6 +346,7 @@ INSERT INTO trading_review_snowflake_nodes VALUES ({NODE},-1,0),({RESULT_NODE},-
         self.checkpoint("ACTIVATION")
         super().scenarios()
         self.account_and_book()
+        self.upload_recovery()
         self.deletions()
         self.checkpoint("RETURN")
         self.back()
