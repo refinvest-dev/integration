@@ -153,6 +153,11 @@ class ServiceAcceptance:
                                     env=env, capture_output=True, text=True, encoding="utf-8", timeout=40)
             if not windows_connection_failed(result.returncode, result.stderr):
                 break
+            time.sleep(0.25)
+        if result.returncode != 0:
+            # Only what psql says about the connection: an SQL error may quote the statement.
+            connection = re.match(r"psql: error: connection to server[^\n]*", result.stderr)
+            self.evidence["lastSqlFailure"] = {"exitCode": result.returncode, "connection": connection and connection[0][:300]}
         require(result.returncode == 0, "FIXTURE_SQL_FAILED")
         return result.stdout.strip()
 
