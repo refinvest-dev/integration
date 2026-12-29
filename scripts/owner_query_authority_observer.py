@@ -12,6 +12,12 @@ BODY_LIMIT = 8192
 RECORD_LIMIT = 2048
 
 
+def not_connected(error):
+    """Windows could not open the socket (10014), so Core received nothing of this check."""
+    import requests
+    return isinstance(error, requests.ConnectionError) and "NewConnectionError" in str(error) and "10014" in str(error)
+
+
 def checked_target(origin):
     parsed = urlsplit(origin)
     if (parsed.scheme != "https" or parsed.hostname != "127.0.0.1" or not parsed.port or
@@ -29,6 +35,7 @@ class AuthorityObserver:
         self.session.trust_env = False
         self.session.verify = str(ca)
         self.records = []
+        self.failures = []
         self.lock = threading.Lock()
         self.hold_next = False
         self.held = threading.Event()
@@ -66,8 +73,7 @@ class AuthorityObserver:
                 headers = {name: self.headers[name] for name in
                            ("Authorization", "Content-Type", "traceparent", "tracestate", "baggage") if name in self.headers}
                 try:
-                    with observer.session.post(observer.target, data=body, headers=headers,
-                                               timeout=(2, 6), allow_redirects=False, stream=True) as response:
+                    with observer.forward(body, headers) as response:
                         payload = response.raw.read(4097, decode_content=True)
                         if len(payload) > 4096:
                             self.send_error(502)
@@ -79,7 +85,9 @@ class AuthorityObserver:
                         self.send_header("Content-Length", str(len(payload)))
                         self.end_headers()
                         self.wfile.write(payload)
-                except (requests.RequestException, OSError):
+                except (requests.RequestException, OSError) as error:
+                    with observer.lock:
+                        observer.failures.append(type(error).__name__)
                     try:
                         self.send_error(502)
                     except OSError:
@@ -93,6 +101,19 @@ class AuthorityObserver:
         self.origin = "https://127.0.0.1:" + str(self.server.server_port)
         self.thread = threading.Thread(target=self.server.serve_forever, name="authority-observer")
         self.thread.start()
+
+    def forward(self, body, headers):
+        import requests
+
+        for attempt in range(3):
+            try:
+                return self.session.post(self.target, data=body, headers=headers, timeout=(2, 6),
+                                         allow_redirects=False, stream=True)
+            except requests.ConnectionError as error:
+                if attempt == 2 or not not_connected(error):
+                    raise
+                with self.lock:
+                    self.failures.append("NOT_CONNECTED_10014_TRIED_AGAIN")
 
     def arm(self):
         with self.lock:
