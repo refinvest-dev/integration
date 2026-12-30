@@ -691,6 +691,9 @@ Go가 접수한 Run이 Go API의 원본 다운로드와 실제 Compute를 거쳐
 [Import 재시도 서비스 검증](docs/import-retry-main-e2e.md)은 `-CoreMode import-retry`로 실제 Compute가 거절해 실패한 Session을 Core 중계와 Go 접수로 재시도하고,
 새 Run 하나만 발행되는지 확인한다.
 
+[운영 전환 순서 리허설](docs/activation-rehearsal-e2e.md)은 `-CoreMode activation-rehearsal`로 Core가 만든 schema에 Go를 순서대로 설치하고, 제한된 DB 역할로 전체 흐름을
+실행한 뒤 Core로 되돌린다. 다른 모드도 `-RestrictedRoles`로 Go를 제한된 역할로 실행할 수 있다. 시험용 DB만 쓴다.
+
 [장부 Revision 조회 서비스 검증](docs/ledger-revision-main-e2e.md)은 `-CoreMode ledger-revision`으로 업로드한 거래에서 발행된 Revision을 Core 중계와 Go API로 읽어
 원본·설정·저장된 행과 비교한다. 쪽 나누기, 권한, 약 95 MB인 목록, 회원 차단·Book 삭제와 겹친 조회를 확인한다.
 

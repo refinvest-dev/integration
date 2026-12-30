@@ -7,7 +7,7 @@ import time
 
 from book_normalization_deletion_e2e import RUN_ID, SESSION_ID
 from owner_query_e2e import ACCOUNT, BOOK, MEMBER, TRACE_PARENT, AcceptanceFailure, private_write, require
-from owner_query_subtree_delete_e2e import ARTIFACT, NODE, OTHER_MEMBER, SubtreeDeletionAcceptance
+from owner_query_subtree_delete_e2e import ARTIFACT, NODE, OTHER_MEMBER, SubtreeDeletionAcceptance, same_instant
 
 SIBLING_ARTIFACT = "9007199254741101"
 SIBLING_LOCATOR = "objects/00000000-0000-4000-8000-000000000203"
@@ -249,7 +249,7 @@ SELECT (SELECT retention_status FROM trading_source_artifacts WHERE id={ARTIFACT
 
         replay = self.public_delete().json()
         self.assert_receipt(replay, request_id, "COMPLETED")
-        require(replay["requestedAt"] == accepted["requestedAt"] and replay["completedAt"] == receipt["completedAt"],
+        require(replay["requestedAt"] == accepted["requestedAt"] and same_instant(replay["completedAt"], receipt["completedAt"]),
                 "RAW_TERMINAL_REPLAY_CHANGED_RECEIPT")
         later = self.public_delete(key="fixture.raw-delete.after-completion").json()
         self.assert_receipt(later, request_id, "COMPLETED")

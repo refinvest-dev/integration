@@ -1,6 +1,7 @@
 """Shared non-production subtree deletion fixture and service launch."""
 from __future__ import annotations
 
+from datetime import datetime
 from dataclasses import replace
 import hashlib
 import os
@@ -21,6 +22,11 @@ LOCATOR = "objects/00000000-0000-4000-8000-000000000201"
 STORAGE_ID = "00000000-0000-4000-8000-000000000210"
 OTHER_MEMBER = "9007199254740994"
 COMPONENTS = "COMPUTE_RUNTIME,DERIVED_RESULTS,PRIMARY_DATA,RAW_KEYS,RAW_OBJECTS,TEMPORARY_COPIES"
+
+
+def same_instant(go_replay, core_status):
+    """Go writes the replay and Core writes the status GET, so the same instant can differ in trailing zeros."""
+    return datetime.fromisoformat(go_replay) == datetime.fromisoformat(core_status)
 
 
 class SubtreeDeletionAcceptance(MainServiceAcceptance, BookNormalizationAcceptance):

@@ -152,8 +152,9 @@ class RawRecoveryCutoverAcceptance(MainServiceAcceptance):
         self.worker_role_owned = True
         self.sql(f"""
 GRANT USAGE ON SCHEMA {self.schema} TO {self.worker_role};
-GRANT SELECT (storage_id, object_key, expires_at, discard), UPDATE (expires_at, discard), DELETE
-    ON {JOURNAL} TO {self.worker_role};
+GRANT SELECT (storage_id, object_key, expires_at, discard, owner_member_id, trading_book_id, import_session_id),
+    UPDATE (expires_at, discard), DELETE ON {JOURNAL} TO {self.worker_role};
+GRANT SELECT (owner_member_id, target_type, target_id) ON trading_deleted_resources TO {self.worker_role};
 GRANT SELECT (id) ON {ARTIFACTS} TO {self.worker_role};
 """)
         host = self.pg_env["PGHOST"]

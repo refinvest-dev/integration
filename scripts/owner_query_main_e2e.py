@@ -231,6 +231,8 @@ class MainServiceAcceptance(ServiceAcceptance):
     def cleanup(self):
         try:
             if self.observer:
+                self.evidence["authorityObserver"] = {"checks": len(self.observations()), "connections": self.observer.accepted,
+                                                      "failures": list(self.observer.failures)}
                 self.observer.close()
                 self.evidence["observerStopped"] = True
         finally:

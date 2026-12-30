@@ -5,7 +5,7 @@ import time
 
 from book_normalization_deletion_e2e import SESSION_ID
 from owner_query_e2e import ACCOUNT, MEMBER, AcceptanceFailure, private_write, require
-from owner_query_subtree_delete_e2e import ARTIFACT, COMPONENTS, NODE, OTHER_MEMBER, SubtreeDeletionAcceptance
+from owner_query_subtree_delete_e2e import ARTIFACT, COMPONENTS, NODE, OTHER_MEMBER, SubtreeDeletionAcceptance, same_instant
 
 
 SECOND_BOOK = 303
@@ -129,7 +129,7 @@ SELECT NOT EXISTS (SELECT FROM trading_accounts WHERE id={ACCOUNT})
 
         replay = self.delete_subtree().json()
         self.assert_receipt(replay, request_id, "COMPLETED")
-        require(replay["requestedAt"] == accepted["requestedAt"] and replay["completedAt"] == receipt["completedAt"],
+        require(replay["requestedAt"] == accepted["requestedAt"] and same_instant(replay["completedAt"], receipt["completedAt"]),
                 "ACCOUNT_TERMINAL_REPLAY_CHANGED_RECEIPT")
         require(self.sql("SELECT count(*) FROM trading_deletion_requests;") == "1", "ACCOUNT_REPLAY_INSERTED_REQUEST")
         self.mark("same_key_returns_completed_receipt_after_account_purge")

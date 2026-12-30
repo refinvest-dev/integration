@@ -1,0 +1,2109 @@
+{
+  "result": "PASS",
+  "schema": "tnorm_f7d6ff928d99",
+  "scenarios": {
+    "core_flyway_builds_the_schema_as_a_role_that_is_not_superuser_and_serves_it": "PASS",
+    "core_stops_and_returns_every_database_connection_before_the_installation": "PASS",
+    "a_step_taken_too_early_fails_and_changes_nothing": "PASS",
+    "every_file_installs_in_its_own_transaction_and_existing_accounts_get_their_control": "PASS",
+    "a_file_applied_twice_is_refused_or_changes_nothing": "PASS",
+    "go_gets_two_roles_without_ownership_ddl_member_or_auth_tables": "PASS",
+    "core_without_the_nine_settings_serves_none_of_the_operations": "PASS",
+    "the_trades_are_imported_and_normalized_with_result_v1_and_v2": "PASS",
+    "missing_csrf_foreign_member_and_absent_revision_admit_nothing": "PASS",
+    "a_revision_of_normalization_result_v1_cannot_be_analysed": "PASS",
+    "a_period_with_more_trades_than_the_limit_is_refused_with_both_numbers": "PASS",
+    "core_relays_an_admission_and_go_creates_one_pending_run": "PASS",
+    "without_the_go_analysis_worker_the_run_waits_and_its_result_is_not_available": "PASS",
+    "the_go_analysis_worker_prepares_the_inputs_and_creates_one_compute_job": "PASS",
+    "compute_calculates_and_go_publishes_and_acknowledges_the_result": "PASS",
+    "review_and_the_three_metrics_have_the_values_worked_out_by_hand": "PASS",
+    "review_units_are_the_nine_trades_of_the_period_and_the_tenth_is_not_found": "PASS",
+    "pairs_have_the_values_worked_out_by_hand_page_by_page": "PASS",
+    "evidence_leads_each_of_the_nine_trades_to_its_own_uploaded_rows": "PASS",
+    "evidence_pages_hold_whole_allocations_and_repeat_the_values_around_them": "PASS",
+    "evidence_names_every_role_the_filtered_lists_give_the_trade": "PASS",
+    "evidence_of_the_trade_outside_the_period_is_not_found": "PASS",
+    "the_same_key_returns_the_run_and_another_request_with_it_conflicts": "PASS",
+    "a_new_key_with_the_same_analysis_joins_the_completed_run": "PASS",
+    "a_second_run_admitted_while_the_workers_run_completes_and_keeps_the_latest_analysis": "PASS",
+    "unauthenticated_reads_are_401_and_another_member_finds_nothing": "PASS",
+    "core_authority_is_decided_for_each_operation_alone": "PASS",
+    "go_caller_permission_is_decided_for_each_operation_alone": "PASS",
+    "an_absent_go_api_is_502_for_every_operation_and_all_recover": "PASS",
+    "evidence_survives_the_deletion_of_the_uploaded_file_and_says_it_is_gone": "PASS",
+    "a_member_blocked_during_reads_gets_whole_pages_before_and_none_after": "PASS",
+    "a_book_deleted_during_reads_gives_whole_pages_before_and_none_after": "PASS",
+    "workers_stay_ready_and_go_logs_hold_no_credential": "PASS",
+    "go_reads_what_core_created_and_creates_beside_it_as_the_restricted_role": "PASS",
+    "the_upload_recovery_worker_removes_an_expired_candidate_as_the_restricted_role": "PASS",
+    "the_deletion_workers_finish_a_book_and_an_account_with_real_results_as_the_restricted_role": "PASS",
+    "with_the_relays_off_and_the_roles_locked_core_reads_what_both_made": "PASS",
+    "after_core_wrote_alone_go_needs_the_control_backfill_before_it_writes_again": "PASS"
+  },
+  "startupAttempts": [
+    {
+      "service": "core-before",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "core-analysis-unselected",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "core-analysis-selected",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "compute-api",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-worker",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-normalization-v1",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-normalization-v2",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-analysis-worker",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-denies-even",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-denies-odd",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-after-outage",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-raw-deletion-worker",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "core-every-relay",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-raw-upload-recovery",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-book-deletion",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-account-deletion",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "core-after",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "go-again",
+      "attempt": 1,
+      "result": "READY"
+    },
+    {
+      "service": "core-again",
+      "attempt": 1,
+      "result": "READY"
+    }
+  ],
+  "processes": [
+    {
+      "name": "contract-sync",
+      "pid": 6808
+    },
+    {
+      "name": "core-before-1",
+      "pid": 18880
+    },
+    {
+      "name": "core-analysis-unselected-2",
+      "pid": 24976
+    },
+    {
+      "name": "go-3",
+      "pid": 26968
+    },
+    {
+      "name": "core-analysis-selected-4",
+      "pid": 14704
+    },
+    {
+      "name": "compute-api-5",
+      "pid": 21688
+    },
+    {
+      "name": "compute-worker-1",
+      "pid": 22132
+    },
+    {
+      "name": "go-worker-7",
+      "pid": 3500
+    },
+    {
+      "name": "go-normalization-v1-8",
+      "pid": 11960
+    },
+    {
+      "name": "go-normalization-v2-9",
+      "pid": 21736
+    },
+    {
+      "name": "go-analysis-worker-10",
+      "pid": 20264
+    },
+    {
+      "name": "compute-analytics-worker-1",
+      "pid": 18328
+    },
+    {
+      "name": "go-denies-even-12",
+      "pid": 11244
+    },
+    {
+      "name": "go-denies-odd-13",
+      "pid": 20596
+    },
+    {
+      "name": "go-after-outage-14",
+      "pid": 15240
+    },
+    {
+      "name": "go-raw-deletion-worker-15",
+      "pid": 1572
+    },
+    {
+      "name": "core-every-relay-16",
+      "pid": 5156
+    },
+    {
+      "name": "go-raw-upload-recovery-17",
+      "pid": 7572
+    },
+    {
+      "name": "go-book-deletion-18",
+      "pid": 4192
+    },
+    {
+      "name": "go-account-deletion-19",
+      "pid": 19688
+    },
+    {
+      "name": "core-after-20",
+      "pid": 9244
+    },
+    {
+      "name": "go-again-21",
+      "pid": 3136
+    },
+    {
+      "name": "core-again-22",
+      "pid": 18792
+    }
+  ],
+  "runtimeRoles": {
+    "sources": {
+      "api.sql": "6c4c5f17630c1c660b727f378bb839b8e383ac94f85ba7483e38cff2cd3b7262",
+      "worker.sql": "e009707587db341de4fdfa8b2a5f63346e93058c1d04a133db87718b960e0d35",
+      "api-member-locks.sql": "943115832c36a96c7a88ee0d085d53a0f274ab9d9bf14db0ec9519dbc0e4b647",
+      "check.sql": "343d9b9d7e97f4a239e860168df91115ccf2488ac7643b424bd4d3aac886efd9"
+    },
+    "startedAs": {
+      "api": 7,
+      "worker": 6
+    },
+    "notInThisSchema": [],
+    "findings": {
+      "api": [],
+      "worker": []
+    },
+    "removed": true
+  },
+  "phase": "RETURN",
+  "contractSync": "PASS",
+  "computeMigrationFiles": [
+    "0001_create_compute_backtest_jobs.sql",
+    "0002_create_compute_dataset_snapshots.sql",
+    "0003_add_backtest_worker_runtime.sql",
+    "0004_add_snapshot_calendar_provenance.sql",
+    "0005_add_backtest_completed_results.sql",
+    "0006_add_backtest_idempotency.sql",
+    "0007_add_backtest_terminal_retention.sql",
+    "0008_add_snapshot_source_artifacts.sql",
+    "0009_create_binance_btcusdt_archive_revisions.sql",
+    "0010_create_trading_review_normalization_jobs.sql",
+    "0011_trading_review_grant_renewal.sql",
+    "0012_trading_normalization_input_identity.sql",
+    "0013_trading_normalization_result_integrity.sql",
+    "0014_lock_trading_normalization_result_integrity.sql",
+    "0015_pin_trading_result_delivery_policy.sql",
+    "0016_create_trading_analytics_jobs.sql",
+    "0017_pin_trading_normalization_result_pair.sql",
+    "0018_trading_normalization_runtime_deletion.sql",
+    "0019_trading_analytics_runtime_deletion.sql"
+  ],
+  "coreMode": "activation-rehearsal",
+  "authorityHop": "Core Main -> Go Main -> local TLS observer -> Core Main",
+  "testInitializer": false,
+  "operationalActivation": false,
+  "pinCatalog": "synthetic release for the executable Compute VersionSet; not an approved release",
+  "versionSetHash": "57ba3901d9aa9cf9264ecefde6d5277d2310bcd0164760f08bcfee591971b2fd",
+  "coreNormalizationScheduler": "refinvest.trading-review.normalization.scheduler-enabled=false",
+  "goWorkerNonDefaultSettings": {
+    "INTERVAL": "500ms",
+    "POLL_INTERVAL": "500ms"
+  },
+  "analyticsVersionSet": "value of the fixed admission vector; not an approved set",
+  "analyticsVersionSetHash": "77d20915f6440914bc08e38b86649ca3e3eef9cb197c1f1086fe8d10d714672d",
+  "maxTradesOfThisRun": 9,
+  "operationalDatabase": "not touched",
+  "installation": {
+    "core": [
+      "V1__trading_account_book.sql",
+      "V2__trading_import_artifacts.sql",
+      "V3__trading_normalization_dispatch.sql",
+      "V4__trading_normalization_input_identity.sql",
+      "V5__trading_normalization_publication.sql",
+      "V6__trading_result_delivery_policy.sql",
+      "V7__trading_result_stage_order.sql",
+      "V8__trading_analytics_input_supplement.sql",
+      "V9__trading_normalization_result_pin.sql",
+      "V10__trading_normalization_transition.sql",
+      "V11__backtest_capacity_reservations.sql",
+      "V12__refresh_session_family_fence.sql",
+      "V13__trading_deletion_checkpoints.sql",
+      "V14__trading_deletion_execution_leases.sql",
+      "V15__trading_raw_retention_retry.sql",
+      "V16__trading_raw_policy_clocks.sql",
+      "V17__trading_deletion_count_snapshot.sql",
+      "V18__subscription_schema.sql",
+      "V19__authentication_schema.sql",
+      "V20__strategy_schema.sql",
+      "V21__backtest_schema.sql",
+      "V22__trading_evidence_record_rows.sql",
+      "V23__trading_ledger_member_record_index.sql"
+    ],
+    "auth": [
+      {
+        "file": "sql/member-authority-candidate.sql",
+        "sha256": "3f88a9a82ae24e7eb4355ea6ecf601f21f15af737a40d6977d360960c67405bd"
+      },
+      {
+        "file": "sql/member-authority-account-create-candidate.sql",
+        "sha256": "d17c0240fe5cd7509ae897092208e0d2f6f9ed45099e82ef93624a19acac098c"
+      },
+      {
+        "file": "sql/member-authority-book-create-candidate.sql",
+        "sha256": "64d9345b212ab9dadfdc1e1c2b7937bcf860a09f1f2afa26323a78cc8c8bfde7"
+      },
+      {
+        "file": "sql/member-authority-import-create-candidate.sql",
+        "sha256": "31ebbf1a5268ff25fc49abbc1c9182dd1a3f84fc6aaf9bc9c15d57792e3242c4"
+      },
+      {
+        "file": "sql/member-authority-import-artifact-upload-candidate.sql",
+        "sha256": "910e597c4279432aaa10d176b1e7f2cfaa3ea25f6ab211bc63376889e70d4d0d"
+      },
+      {
+        "file": "sql/member-authority-import-validate-candidate.sql",
+        "sha256": "9765da2600f3ecc25876abe9daac997acf7fae89f9e779d1783223e70140358c"
+      },
+      {
+        "file": "sql/member-authority-import-retry-candidate.sql",
+        "sha256": "b3ac822ddc830c42cb9622a29f90db70219858e2bc9d4ffdf13dc7d4847aa9ff"
+      },
+      {
+        "file": "sql/member-authority-analysis-admit-candidate.sql",
+        "sha256": "f5e3392ca90e14b59725cf8fbd8abfbdebb7c67bdd965576aa39cbeff327e07a"
+      },
+      {
+        "file": "sql/member-authority-source-artifact-delete-candidate.sql",
+        "sha256": "4c30a3c0f5177122a83b620594a6a4b126bebc2cb823673e01a8a8c83a381012"
+      },
+      {
+        "file": "sql/member-authority-book-delete-candidate.sql",
+        "sha256": "d4ccf4c0b0a3bef5a0128210b32041e25a51a6ced560b181ed92eca3019cfc4e"
+      },
+      {
+        "file": "sql/member-authority-account-delete-candidate.sql",
+        "sha256": "4f57df97d26552040ea5b582ee5bf0b46a8dd8492046be5a001f44f38dce64dc"
+      },
+      {
+        "file": "sql/member-authority-import-session-delete-candidate.sql",
+        "sha256": "e8d371138b16c074f95ca30e22855b8cc7fc454bb5df70d0bd8e9ba7042910e6"
+      }
+    ],
+    "go": [
+      {
+        "file": "tradingrecord/0001_raw_upload_candidates.sql",
+        "sha256": "cf2fd3409723fc8445f1c4d76db507b15ae62510c3acb54dfcb6c3da02f822be"
+      },
+      {
+        "file": "tradingrecord/0002_book_deletion_parents.sql",
+        "sha256": "0a9422941a6609820cde90f9133848d0647f9218e2d121077805dfb942252279"
+      },
+      {
+        "file": "tradingrecord/0003_account_controls.sql",
+        "sha256": "f080ee98dae17a7ce736c515276336035c65025aac4106d675e877d3d2eb7857"
+      },
+      {
+        "file": "tradingrecord/0004_account_deletion_worksets.sql",
+        "sha256": "79333ab341d3a54a1a4f6f117290a2542cc501b434f395bd4b79ffd6ddb8f780"
+      },
+      {
+        "file": "tradingrecord/0005_account_book_dependency_proofs.sql",
+        "sha256": "14a892839155455eb8a06cfc6e701ccea05449632ec63a122596663694607992"
+      },
+      {
+        "file": "tradingrecord/0006_account_internal_book_primary.sql",
+        "sha256": "70589b4ddb3c29ef9fc1674cc75aafce53ae2c09b3f58ae32d0e05176f162fe7"
+      },
+      {
+        "file": "tradingrecord/0007_account_deletion_retained_book_scope.sql",
+        "sha256": "dbb78379104ab725932d87b58c49535994b71630db608029e4132e5085f0e448"
+      },
+      {
+        "file": "tradingrecord/0008_raw_artifact_deletion_details.sql",
+        "sha256": "758225862e9fcc4d95784661a1ce4ef9f5592403d37134fc89055613a53191f0"
+      },
+      {
+        "file": "tradingrecord/0009_raw_deletion_normalization_inventory.sql",
+        "sha256": "f52c68b928fac7dda5028e2c40f6fa8ef3d0da6b1b6f4e0b42f15add4edacde6"
+      },
+      {
+        "file": "tradingrecord/0010_import_session_deletion.sql",
+        "sha256": "006614b4230aeb8bc100833b9398c767a6dcd3c04703e8ae839896906a1a5d8e"
+      },
+      {
+        "file": "tradingrecord/0011_run_identity_guard.sql",
+        "sha256": "5679b7d84a53898b90f20aeb2401f364c7b13095d70c8e7288d4259670c53c16"
+      },
+      {
+        "file": "tradingrecord/0012_latest_analysis_run.sql",
+        "sha256": "c5dbbbc7766e145da13113b8d1cf16046ccba2299db99b15b242b236335cff2a"
+      },
+      {
+        "file": "analysis/0001_account_deletion_inventory.sql",
+        "sha256": "a2d27b438f9023ba5ded6817966fcb9641c72c21884b5d448bf7f3c18adf5cd7"
+      },
+      {
+        "file": "analysis/0002_session_deletion_inventory.sql",
+        "sha256": "8be56a95bb78e061786cd5a135925b2e337719158aa27f9b92a133321dceaf1d"
+      },
+      {
+        "file": "analysis/0003_run_identities_book_deletion_inventory.sql",
+        "sha256": "a63560214aa499a34845cde46a207360471dba156028f6f17c54a1b55f313751"
+      },
+      {
+        "file": "analysis/0004_run_admission.sql",
+        "sha256": "9256e8bd99c8caaf070993988bf49523c8ecaea0779dc5cd61f333fc55e358ca"
+      },
+      {
+        "file": "analysis/0005_run_deletion.sql",
+        "sha256": "ab4d6c1c66da20e1b2b3fcc1806eefc60bd5895daf760e48938f615b7fd2ddda"
+      },
+      {
+        "file": "analysis/0006_run_list_index.sql",
+        "sha256": "d134f04d64b3fb969184f4b17664c79c7470507d6b043455beba66a479f17537"
+      },
+      {
+        "file": "analysis/0007_input_artifacts.sql",
+        "sha256": "1d8c497bc150beb62c1415d3794cbe3e580a7c4c4241c61dbdcd49f9ffe1ef3f"
+      },
+      {
+        "file": "analysis/0008_input_grants.sql",
+        "sha256": "4cbd0ab781ba933b66860bc05807fd86d0ceb494b512071412c53d44d8483ff2"
+      },
+      {
+        "file": "analysis/0009_dispatch_submission.sql",
+        "sha256": "245bb9c835015e11a4797cc0981f2e47ee51a1e44020878983ff3f6d6fc9bd88"
+      },
+      {
+        "file": "analysis/0010_run_runtime_deletion.sql",
+        "sha256": "c5299d2e7063ed451787cfa04964510271621d0589d82790e1006424f0eb3098"
+      },
+      {
+        "file": "analysis/0011_run_polling.sql",
+        "sha256": "0a33d210efdc9fa4520a19107d253545b23091d477c3786c1c5be5f122399513"
+      },
+      {
+        "file": "analysis/0012_result_storage.sql",
+        "sha256": "010b50694444f362e8ca39d121f531d8e34407cac5054e6cba9a44e784e2c7e5"
+      },
+      {
+        "file": "analysis/0013_run_cancellation_due.sql",
+        "sha256": "73b8e2a16127528bc9ef5fb746e684f5890de835eba451fb77da7278971b01cd"
+      },
+      {
+        "file": "analysis/0014_result_receipt.sql",
+        "sha256": "94b2356501b8c93cf0285ea9a919582a485c685f506d6857a227914243606c21"
+      },
+      {
+        "file": "analysis/0015_result_pairs.sql",
+        "sha256": "5800f60cd9f865327466360a45c04780daecc41bbda094af3ffbc79016dd696b"
+      },
+      {
+        "file": "book-deletion-inventory/reprocessing.sql",
+        "sha256": "8c7258b7e8cd843c95e2239fefb06fe6feefbae6540a5abde85df6cd63a57bec"
+      }
+    ],
+    "candidates": [
+      {
+        "file": "fixtures/trading-review-snowflake.sql",
+        "sha256": "4ab4001c1e589ed49e603f8cc754ae89ca2c86dcf1c5ef78ae9fe8ee0dfa5494"
+      },
+      {
+        "file": "fixtures/import-create-native.sql",
+        "sha256": "dedc336d58c8d1ccf0078acb66f4e6ed768910ff5b8cc4b7568c89fe0d2a112c"
+      }
+    ]
+  },
+  "goBinarySha256": "586b85215ab6b368b1607fcd3bef5c3a979e72035c2963c0a219f95156224ae9",
+  "harnessSourceSha256": "f659c63ca75afef10335299d73e0d194c70bad6a189e610db253b82a29d8a9e2",
+  "jvmTemporaryDirectoryIsolated": true,
+  "revisions": {
+    "context": "e992366ea31dddbeaa0d587490fd0c59721ec6a3",
+    "core": "f7721cbd7d575619fa1a208425b5f3c6cc858dae",
+    "go": "bff6844b950c73b042476f2a91deb306f5d65e90",
+    "integration": "8afceecde1f070c9ab788b53390e87bf4556f4cd",
+    "compute": "4deca52ce4abf038a39031413fe7c63a57e4d173",
+    "web": "a47f742c2bf57414b23ff5ab37c14103557267b2"
+  },
+  "sourceDirty": {
+    "context": false,
+    "core": false,
+    "go": false,
+    "integration": false,
+    "compute": false,
+    "web": false
+  },
+  "coreBootJarSha256": "f9cd4a70e71d18efbe076ea53b8ee25283b5b69614823e86384c0f7f2da9c259",
+  "harnessSources": {
+    "owner_query_e2e.py": "f659c63ca75afef10335299d73e0d194c70bad6a189e610db253b82a29d8a9e2",
+    "owner_query_main_e2e.py": "85b4d637aab073fb493a6a7cd4a70fdb5d591542d848b9cb9f160c75bbc0c635",
+    "owner_query_authority_observer.py": "f1574688465254c969e9af5bd5aa9b2ed99cbdbeadedf83790a84ff17e4606a4",
+    "owner_query_import_validate_e2e.py": "e29c3bad8ae68929be7fb03cbe7d422843f12f4244ded01f678ec0ea24272511",
+    "book_normalization_deletion_e2e.py": "21ece18af395bd3286fa8acd64ee28023b61bd838bb41d3488e6d9fb5170e035",
+    "trading_normalization_runtime_config.py": "09791e9779098b21648867214395f2b5e54a0957e006ffdfcd51147dd65d8527",
+    "fixtures/RawFixtureKeystore.java": "a44d6c6b7cadea1ae9f3a6ffc759fd8d97363672d5e842b584bc04b2a014776d",
+    "fixtures/import-create-native.sql": "dedc336d58c8d1ccf0078acb66f4e6ed768910ff5b8cc4b7568c89fe0d2a112c",
+    "owner_query_normalization_worker_e2e.py": "536dba03e7a8f48646e0732120d2404c737891ab25f84d7517ea14b8061050f9",
+    "owner_query_analysis_e2e.py": "ec963da675c66dd1417597f8b0b29ce9b02711a5a7c86e6a5dba68a295ceb17c",
+    "owner_query_contract.py": "5e7905ec393f093f220f784a0463efd6af003c1d5ecb3b22ba6d34decb4e6e82",
+    "trading_analysis_fixture.py": "3aac923a2da3eb64ea74966e2d77859eda897eeb1f402718da9fea80cd0b54ad",
+    "owner_query_activation_rehearsal_e2e.py": "cd683964b36d30eb84048d57a4897fc2b77bf00233cec2ff2bac89031cb5d4ea",
+    "owner_query_runtime_roles.py": "d0c12326228d7f26ea38dd636d6ff5993c7eb203056e79ef66edd0c87d5f8bd2",
+    "trading_deletion_migrations.py": "0d066927484e249bf295efbba077f3735d5fbaf6a6b843664b57bedc45441ffb",
+    "fixtures/trading-review-snowflake.sql": "4ab4001c1e589ed49e603f8cc754ae89ca2c86dcf1c5ef78ae9fe8ee0dfa5494"
+  },
+  "goWorkerBinarySha256": "128f6f33cb485061e8605d0a07473f073f175e6b1d9892d6c0fbb2bcb1049e51",
+  "lastSqlFailure": {
+    "exitCode": 3,
+    "connection": null
+  },
+  "beanSelections": [
+    {
+      "relay": true,
+      "compute": true,
+      "ImportValidateProxyController": 1,
+      "ImportValidateProxyHeadersFilter": 1,
+      "LegacyTradingImportValidateController": 0,
+      "TradingNormalizationDispatchScheduler": 0,
+      "ComputeDispatchScheduler": 1,
+      "AnalysisProxyHeadersFilter": 0,
+      "AnalysisAdmitProxyController": 0,
+      "AnalysisRunReadProxyController": 0,
+      "AnalysisRunsListProxyController": 0,
+      "AnalysisReviewReadProxyController": 0,
+      "AnalysisMetricReadProxyController": 0,
+      "AnalysisMetricPairsListProxyController": 0,
+      "AnalysisReviewUnitsListProxyController": 0,
+      "AnalysisReviewUnitReadProxyController": 0,
+      "AnalysisReviewUnitEvidenceReadProxyController": 0
+    },
+    {
+      "relay": true,
+      "compute": true,
+      "ImportValidateProxyController": 1,
+      "ImportValidateProxyHeadersFilter": 1,
+      "LegacyTradingImportValidateController": 0,
+      "TradingNormalizationDispatchScheduler": 0,
+      "ComputeDispatchScheduler": 1,
+      "AnalysisProxyHeadersFilter": 1,
+      "AnalysisAdmitProxyController": 1,
+      "AnalysisRunReadProxyController": 1,
+      "AnalysisRunsListProxyController": 1,
+      "AnalysisReviewReadProxyController": 1,
+      "AnalysisMetricReadProxyController": 1,
+      "AnalysisMetricPairsListProxyController": 1,
+      "AnalysisReviewUnitsListProxyController": 1,
+      "AnalysisReviewUnitReadProxyController": 1,
+      "AnalysisReviewUnitEvidenceReadProxyController": 1
+    }
+  ],
+  "processed": {
+    "pending": {
+      "conclusion": "PROCESSED",
+      "final": {
+        "session": "ACCEPTED",
+        "sessionFailure": null,
+        "revision": true,
+        "run": "PUBLISHED",
+        "runAttempt": 1,
+        "runFailure": null,
+        "computeJob": true,
+        "dispatch": "PUBLISHED",
+        "dispatchAttempts": 8,
+        "dispatchFailure": null,
+        "ack": "ACKNOWLEDGED"
+      },
+      "timeline": [
+        {
+          "afterMs": 219,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "DISPATCH_PENDING",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": false,
+          "dispatch": "PENDING",
+          "dispatchAttempts": 0,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 688,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "DISPATCH_PENDING",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": false,
+          "dispatch": "PENDING",
+          "dispatchAttempts": 1,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 1156,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 1,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 1625,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 2,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 2547,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 3,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 3063,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 4,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 3610,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 5,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 4625,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 6,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 5125,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 7,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 5735,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 8,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 6250,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "RESULT_READY",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "RESULT_READY",
+          "dispatchAttempts": 8,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 7266,
+          "session": "ACCEPTED",
+          "sessionFailure": null,
+          "revision": true,
+          "run": "PUBLISHED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "PUBLISHED",
+          "dispatchAttempts": 8,
+          "dispatchFailure": null,
+          "ack": "PENDING"
+        },
+        {
+          "afterMs": 7735,
+          "session": "ACCEPTED",
+          "sessionFailure": null,
+          "revision": true,
+          "run": "PUBLISHED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "PUBLISHED",
+          "dispatchAttempts": 8,
+          "dispatchFailure": null,
+          "ack": "ACKNOWLEDGED"
+        }
+      ],
+      "audit": [
+        [
+          "VALIDATION_ADMITTED",
+          null
+        ],
+        [
+          "COMPUTE_SUBMITTED",
+          null
+        ],
+        [
+          "RESULT_READY",
+          null
+        ],
+        [
+          "LEDGER_PUBLISHED",
+          null
+        ]
+      ],
+      "computeJobs": [
+        {
+          "status": "COMPLETED",
+          "attempt_count": 1
+        }
+      ],
+      "coreLogProblems": [
+        "2026-12-30T12:46:35.903+09:00  WARN 14704 --- [refinvest] [           main] o.s.aop.framework.CglibAopProxy          : Public final method [public final kotlin.Pair com.refinvest.core.tradingreview.application.TradingAnalyticsInputBuilder.inputIdentity(com.refinvest.core.tradingreview.application.PreparedAnalyticsInput,java.lang.String,java.lang.String)] cannot get proxied via CGLIB, consider remo",
+        "2026-12-30T12:46:39.484+09:00  WARN 14704 --- [refinvest] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning"
+      ],
+      "grants": {
+        "POSITION_HISTORY": {
+          "issued": 1,
+          "consumed": 1
+        },
+        "TRADE_HISTORY": {
+          "issued": 1,
+          "consumed": 1
+        }
+      },
+      "computeAcknowledgements": [
+        {
+          "disposition": "PERSISTED",
+          "acknowledged": true
+        }
+      ],
+      "tradingRecords": 70,
+      "computeResultPairs": [
+        [
+          "TRADING_NORMALIZATION_RESULT_V1",
+          "TRADING_NORMALIZATION_RESULT_HASH_V1"
+        ]
+      ],
+      "publishedResult": {
+        "run": [
+          "TRADING_NORMALIZATION_RESULT_V1",
+          "TRADING_NORMALIZATION_RESULT_HASH_V1"
+        ],
+        "dispatches": [
+          [
+            "TRADING_NORMALIZATION_RESULT_V1",
+            "TRADING_NORMALIZATION_RESULT_HASH_V1"
+          ]
+        ],
+        "revision": [
+          "TRADING_NORMALIZATION_RESULT_V1",
+          "TRADING_NORMALIZATION_RESULT_HASH_V1"
+        ],
+        "declaredReviewUnits": 10,
+        "reviewUnits": 10,
+        "supplementRows": 0,
+        "reviewUnitsWithoutSupplement": 10,
+        "supplementSections": 0
+      }
+    },
+    "live": {
+      "conclusion": "PROCESSED",
+      "final": {
+        "session": "ACCEPTED",
+        "sessionFailure": null,
+        "revision": true,
+        "run": "PUBLISHED",
+        "runAttempt": 1,
+        "runFailure": null,
+        "computeJob": true,
+        "dispatch": "PUBLISHED",
+        "dispatchAttempts": 9,
+        "dispatchFailure": null,
+        "ack": "ACKNOWLEDGED"
+      },
+      "timeline": [
+        {
+          "afterMs": 297,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "DISPATCH_PENDING",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": false,
+          "dispatch": "PENDING",
+          "dispatchAttempts": 1,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 735,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 1,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 1703,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 3,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 2750,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 4,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 3547,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 5,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 4063,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 6,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 5360,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 7,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 5766,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "SUBMITTED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "SUBMITTED",
+          "dispatchAttempts": 8,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 6719,
+          "session": "VALIDATING",
+          "sessionFailure": null,
+          "revision": false,
+          "run": "RESULT_READY",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "RESULT_READY",
+          "dispatchAttempts": 9,
+          "dispatchFailure": null,
+          "ack": null
+        },
+        {
+          "afterMs": 8828,
+          "session": "ACCEPTED",
+          "sessionFailure": null,
+          "revision": true,
+          "run": "PUBLISHED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "PUBLISHED",
+          "dispatchAttempts": 9,
+          "dispatchFailure": null,
+          "ack": "PENDING"
+        },
+        {
+          "afterMs": 9781,
+          "session": "ACCEPTED",
+          "sessionFailure": null,
+          "revision": true,
+          "run": "PUBLISHED",
+          "runAttempt": 1,
+          "runFailure": null,
+          "computeJob": true,
+          "dispatch": "PUBLISHED",
+          "dispatchAttempts": 9,
+          "dispatchFailure": null,
+          "ack": "ACKNOWLEDGED"
+        }
+      ],
+      "audit": [
+        [
+          "VALIDATION_ADMITTED",
+          null
+        ],
+        [
+          "COMPUTE_SUBMITTED",
+          null
+        ],
+        [
+          "RESULT_READY",
+          null
+        ],
+        [
+          "LEDGER_PUBLISHED",
+          null
+        ]
+      ],
+      "computeJobs": [
+        {
+          "status": "COMPLETED",
+          "attempt_count": 1
+        }
+      ],
+      "coreLogProblems": [
+        "2026-12-30T12:46:35.903+09:00  WARN 14704 --- [refinvest] [           main] o.s.aop.framework.CglibAopProxy          : Public final method [public final kotlin.Pair com.refinvest.core.tradingreview.application.TradingAnalyticsInputBuilder.inputIdentity(com.refinvest.core.tradingreview.application.PreparedAnalyticsInput,java.lang.String,java.lang.String)] cannot get proxied via CGLIB, consider remo",
+        "2026-12-30T12:46:39.484+09:00  WARN 14704 --- [refinvest] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning"
+      ],
+      "grants": {
+        "POSITION_HISTORY": {
+          "issued": 1,
+          "consumed": 1
+        },
+        "TRADE_HISTORY": {
+          "issued": 1,
+          "consumed": 1
+        }
+      },
+      "computeAcknowledgements": [
+        {
+          "disposition": "PERSISTED",
+          "acknowledged": true
+        }
+      ],
+      "tradingRecords": 70,
+      "computeResultPairs": [
+        [
+          "TRADING_NORMALIZATION_RESULT_V2",
+          "TRADING_NORMALIZATION_RESULT_HASH_V2"
+        ]
+      ],
+      "publishedResult": {
+        "run": [
+          "TRADING_NORMALIZATION_RESULT_V2",
+          "TRADING_NORMALIZATION_RESULT_HASH_V2"
+        ],
+        "dispatches": [
+          [
+            "TRADING_NORMALIZATION_RESULT_V2",
+            "TRADING_NORMALIZATION_RESULT_HASH_V2"
+          ]
+        ],
+        "revision": [
+          "TRADING_NORMALIZATION_RESULT_V2",
+          "TRADING_NORMALIZATION_RESULT_HASH_V2"
+        ],
+        "declaredReviewUnits": 10,
+        "reviewUnits": 10,
+        "supplementRows": 10,
+        "reviewUnitsWithoutSupplement": 0,
+        "supplementSections": 1
+      }
+    }
+  },
+  "contractProblems": {
+    "runTradingAnalysis": [],
+    "pollTradingAnalysisStatus": [],
+    "getTradingReview": [],
+    "getBehaviorMetric": [],
+    "listReviewUnits": [],
+    "getReviewUnit": [],
+    "listExposureChangePairs": [],
+    "getReviewUnitEvidence": [],
+    "listTradingAnalysisRuns": []
+  },
+  "submitted": {
+    "state": {
+      "run": "RUNNING",
+      "stage": "DISPATCHING",
+      "failure": null,
+      "dispatch": "SUBMITTED",
+      "lastFailure": null,
+      "inputsBound": 1,
+      "job": true,
+      "result": null,
+      "ack": null
+    },
+    "timeline": [
+      {
+        "afterMs": 359,
+        "run": "PENDING",
+        "stage": "DISPATCHING",
+        "failure": null,
+        "dispatch": "CREATE_UNKNOWN",
+        "lastFailure": null,
+        "inputsBound": 1,
+        "job": false,
+        "result": null,
+        "ack": null
+      },
+      {
+        "afterMs": 875,
+        "run": "RUNNING",
+        "stage": "DISPATCHING",
+        "failure": null,
+        "dispatch": "SUBMITTED",
+        "lastFailure": null,
+        "inputsBound": 1,
+        "job": true,
+        "result": null,
+        "ack": null
+      }
+    ],
+    "job": [
+      {
+        "status": "PENDING",
+        "attempts": 1,
+        "resultHash": null,
+        "payloadSha256": null,
+        "acknowledged": false
+      }
+    ],
+    "publicStatus": "RUNNING",
+    "publicStage": "DISPATCHING"
+  },
+  "completed": {
+    "first": {
+      "state": {
+        "run": "COMPLETED",
+        "stage": "TERMINAL",
+        "failure": null,
+        "dispatch": "PUBLISHED",
+        "lastFailure": null,
+        "inputsBound": 1,
+        "job": true,
+        "result": "PUBLISHED",
+        "ack": "ACKED"
+      },
+      "timeline": [
+        {
+          "afterMs": 266,
+          "run": "RUNNING",
+          "stage": "DISPATCHING",
+          "failure": null,
+          "dispatch": "SUBMITTED",
+          "lastFailure": null,
+          "inputsBound": 1,
+          "job": true,
+          "result": null,
+          "ack": null
+        },
+        {
+          "afterMs": 4375,
+          "run": "RUNNING",
+          "stage": "PERSISTING_RESULT",
+          "failure": null,
+          "dispatch": "RESULT_READY",
+          "lastFailure": null,
+          "inputsBound": 1,
+          "job": true,
+          "result": null,
+          "ack": null
+        },
+        {
+          "afterMs": 5985,
+          "run": "COMPLETED",
+          "stage": "TERMINAL",
+          "failure": null,
+          "dispatch": "PUBLISHED",
+          "lastFailure": null,
+          "inputsBound": 1,
+          "job": true,
+          "result": "PUBLISHED",
+          "ack": "PENDING"
+        },
+        {
+          "afterMs": 6391,
+          "run": "COMPLETED",
+          "stage": "TERMINAL",
+          "failure": null,
+          "dispatch": "PUBLISHED",
+          "lastFailure": null,
+          "inputsBound": 1,
+          "job": true,
+          "result": "PUBLISHED",
+          "ack": "ACKED"
+        }
+      ],
+      "job": [
+        {
+          "status": "COMPLETED",
+          "attempts": 1,
+          "resultHash": "29d9f3cda7ef06dead4b86cb6cda90ddc3b1d6375f903024dfe1227b7a2375aa",
+          "payloadSha256": "d0d7154e6268f603fdd38573577ce93c587ff22c64a3f95159fe6662d9e2005f",
+          "acknowledged": true
+        }
+      ],
+      "inputGrants": {
+        "ledgerRevisionContent": {
+          "issued": 1,
+          "consumed": 1
+        },
+        "reconciliationManifest": {
+          "issued": 1,
+          "consumed": 1
+        }
+      },
+      "stored": {
+        "result_id": "396509731608485888",
+        "status": "PUBLISHED",
+        "payload_sha256": "d0d7154e6268f603fdd38573577ce93c587ff22c64a3f95159fe6662d9e2005f",
+        "result_hash": "29d9f3cda7ef06dead4b86cb6cda90ddc3b1d6375f903024dfe1227b7a2375aa",
+        "evidence_hash": "ab548d9393a21fdc2d431c746dd032829a0781d821a1f98ea86e4720a561e397"
+      }
+    },
+    "second": {
+      "state": {
+        "run": "COMPLETED",
+        "stage": "TERMINAL",
+        "failure": null,
+        "dispatch": "PUBLISHED",
+        "lastFailure": null,
+        "inputsBound": 1,
+        "job": true,
+        "result": "PUBLISHED",
+        "ack": "ACKED"
+      },
+      "timeline": [
+        {
+          "afterMs": 219,
+          "run": "PENDING",
+          "stage": "QUEUED",
+          "failure": null,
+          "dispatch": "PENDING",
+          "lastFailure": null,
+          "inputsBound": 0,
+          "job": false,
+          "result": null,
+          "ack": null
+        },
+        {
+          "afterMs": 640,
+          "run": "PENDING",
+          "stage": "QUEUED",
+          "failure": null,
+          "dispatch": "SUBMIT_READY",
+          "lastFailure": null,
+          "inputsBound": 1,
+          "job": false,
+          "result": null,
+          "ack": null
+        },
+        {
+          "afterMs": 2219,
+          "run": "RUNNING",
+          "stage": "DISPATCHING",
+          "failure": null,
+          "dispatch": "SUBMITTED",
+          "lastFailure": null,
+          "inputsBound": 1,
+          "job": true,
+          "result": null,
+          "ack": null
+        },
+        {
+          "afterMs": 5578,
+          "run": "RUNNING",
+          "stage": "PERSISTING_RESULT",
+          "failure": null,
+          "dispatch": "RESULT_READY",
+          "lastFailure": null,
+          "inputsBound": 1,
+          "job": true,
+          "result": null,
+          "ack": null
+        },
+        {
+          "afterMs": 6515,
+          "run": "RUNNING",
+          "stage": "PERSISTING_RESULT",
+          "failure": null,
+          "dispatch": "RESULT_READY",
+          "lastFailure": null,
+          "inputsBound": 1,
+          "job": true,
+          "result": "STAGING",
+          "ack": null
+        },
+        {
+          "afterMs": 7000,
+          "run": "RUNNING",
+          "stage": "PERSISTING_RESULT",
+          "failure": null,
+          "dispatch": "RESULT_READY",
+          "lastFailure": null,
+          "inputsBound": 1,
+          "job": true,
+          "result": "SEALED",
+          "ack": null
+        },
+        {
+          "afterMs": 7437,
+          "run": "COMPLETED",
+          "stage": "TERMINAL",
+          "failure": null,
+          "dispatch": "PUBLISHED",
+          "lastFailure": null,
+          "inputsBound": 1,
+          "job": true,
+          "result": "PUBLISHED",
+          "ack": "PENDING"
+        },
+        {
+          "afterMs": 8172,
+          "run": "COMPLETED",
+          "stage": "TERMINAL",
+          "failure": null,
+          "dispatch": "PUBLISHED",
+          "lastFailure": null,
+          "inputsBound": 1,
+          "job": true,
+          "result": "PUBLISHED",
+          "ack": "ACKED"
+        }
+      ],
+      "job": [
+        {
+          "status": "COMPLETED",
+          "attempts": 1,
+          "resultHash": "060891a31bd7fd7b08c52acb62c5750d14f1be28dd0cd720ffc591a1293d92f4",
+          "payloadSha256": "66a70ea4ab7ed924762095f1fb4a58b99092cb3e8f583ff83690e7248ea2a550",
+          "acknowledged": true
+        }
+      ],
+      "inputGrants": {
+        "ledgerRevisionContent": {
+          "issued": 1,
+          "consumed": 1
+        },
+        "reconciliationManifest": {
+          "issued": 1,
+          "consumed": 1
+        }
+      },
+      "stored": {
+        "result_id": "396509822754906112",
+        "status": "PUBLISHED",
+        "payload_sha256": "66a70ea4ab7ed924762095f1fb4a58b99092cb3e8f583ff83690e7248ea2a550",
+        "result_hash": "060891a31bd7fd7b08c52acb62c5750d14f1be28dd0cd720ffc591a1293d92f4",
+        "evidence_hash": "ab548d9393a21fdc2d431c746dd032829a0781d821a1f98ea86e4720a561e397"
+      }
+    }
+  },
+  "metrics": {
+    "ENTRY_WITHIN_WINDOW_AFTER_LOSS": {
+      "differentInstrumentRelatedEntryCount": 0,
+      "differentSymbolCount": 0,
+      "elapsedTimeDistribution": {
+        "count": 3,
+        "maximum": {
+          "denominator": "1",
+          "numerator": "900000000"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "520000000"
+        },
+        "median": {
+          "denominator": "1",
+          "numerator": "600000000"
+        },
+        "minimum": {
+          "denominator": "1",
+          "numerator": "60000000"
+        },
+        "p25": {
+          "denominator": "1",
+          "numerator": "60000000"
+        },
+        "p75": {
+          "denominator": "1",
+          "numerator": "900000000"
+        }
+      },
+      "eligibleLossCount": 4,
+      "entryWithinWindowRate": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "lossWithEntryCount": 3,
+      "relatedEntryCount": 3,
+      "sameInstrumentRelatedEntryCount": 3,
+      "sameSymbolCount": 3
+    },
+    "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS": {
+      "absoluteDeltaByCurrency": [
+        {
+          "currency": "USDT",
+          "distribution": {
+            "count": 3,
+            "maximum": {
+              "denominator": "1",
+              "numerator": "200"
+            },
+            "mean": {
+              "denominator": "3",
+              "numerator": "-400"
+            },
+            "median": {
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "minimum": {
+              "denominator": "1",
+              "numerator": "-600"
+            },
+            "p25": {
+              "denominator": "1",
+              "numerator": "-600"
+            },
+            "p75": {
+              "denominator": "1",
+              "numerator": "200"
+            }
+          }
+        }
+      ],
+      "decreasedCount": 1,
+      "equalCount": 1,
+      "increasedCount": 1,
+      "medianNextEntryVsLossEpisodeRatio": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "pairCount": 3,
+      "percentageDeltaDistribution": {
+        "count": 3,
+        "maximum": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "12",
+          "numerator": "-1"
+        },
+        "median": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "minimum": {
+          "denominator": "4",
+          "numerator": "-3"
+        },
+        "p25": {
+          "denominator": "4",
+          "numerator": "-3"
+        },
+        "p75": {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      },
+      "ratioDistribution": {
+        "count": 3,
+        "maximum": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "12",
+          "numerator": "11"
+        },
+        "median": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "minimum": {
+          "denominator": "4",
+          "numerator": "1"
+        },
+        "p25": {
+          "denominator": "4",
+          "numerator": "1"
+        },
+        "p75": {
+          "denominator": "2",
+          "numerator": "3"
+        }
+      }
+    },
+    "WIN_LOSS_HOLDING_DURATION_DIFFERENCE": {
+      "breakevenCount": 0,
+      "lossCount": 4,
+      "lossDistribution": {
+        "count": 4,
+        "maximum": {
+          "denominator": "1",
+          "numerator": "3000000000"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "1950000000"
+        },
+        "median": {
+          "denominator": "1",
+          "numerator": "1800000000"
+        },
+        "minimum": {
+          "denominator": "1",
+          "numerator": "1200000000"
+        },
+        "p25": {
+          "denominator": "1",
+          "numerator": "1200000000"
+        },
+        "p75": {
+          "denominator": "1",
+          "numerator": "1800000000"
+        }
+      },
+      "medianDifferenceMicroseconds": {
+        "denominator": "1",
+        "numerator": "1200000000"
+      },
+      "medianRatio": {
+        "denominator": "1",
+        "numerator": "3"
+      },
+      "medianRatioReason": null,
+      "unavailableCount": 0,
+      "winCount": 5,
+      "winDistribution": {
+        "count": 5,
+        "maximum": {
+          "denominator": "1",
+          "numerator": "1800000000"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "960000000"
+        },
+        "median": {
+          "denominator": "1",
+          "numerator": "600000000"
+        },
+        "minimum": {
+          "denominator": "1",
+          "numerator": "600000000"
+        },
+        "p25": {
+          "denominator": "1",
+          "numerator": "600000000"
+        },
+        "p75": {
+          "denominator": "1",
+          "numerator": "1200000000"
+        }
+      }
+    }
+  },
+  "metricDifferences": {
+    "ENTRY_WITHIN_WINDOW_AFTER_LOSS": [],
+    "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS": [],
+    "WIN_LOSS_HOLDING_DURATION_DIFFERENCE": []
+  },
+  "reviewUnitDifferences": [],
+  "firstStoredAllocation": {
+    "I": "CLOSE",
+    "G": "CLOSE",
+    "F": "OPEN",
+    "D": "CLOSE",
+    "E": "CLOSE",
+    "B": "OPEN",
+    "C": "CLOSE",
+    "A": "OPEN",
+    "H": "CLOSE"
+  },
+  "pairs": {
+    "D/E": {
+      "absoluteDelta": "0",
+      "baselineDelta": null,
+      "baselineEpisodeCount": 0,
+      "baselineMedian": null,
+      "baselineRatio": null,
+      "baselineReason": "INSUFFICIENT_PRIOR_BASELINE",
+      "currency": "USDT",
+      "entryId": "episode_9dad856e2a1cd2f236976befb49953daf6692561d65509d99f263c3c9e23b017",
+      "entryNotional": "300",
+      "lossId": "episode_778866dcc5a6a9aa3d4903ab586583bdf91ee7d3574018716dc8fdf91f1bf50f",
+      "lossNotional": "300",
+      "percentageDelta": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "ratio": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "sameDirection": true,
+      "sameInstrument": true
+    },
+    "B/C": {
+      "absoluteDelta": "200",
+      "baselineDelta": null,
+      "baselineEpisodeCount": 1,
+      "baselineMedian": null,
+      "baselineRatio": null,
+      "baselineReason": "INSUFFICIENT_PRIOR_BASELINE",
+      "currency": "USDT",
+      "entryId": "episode_ce990e9a4dfd0a57fb7b9808828b0f65dfc42e4a4de60cc1a34adb581031b886",
+      "entryNotional": "600",
+      "lossId": "episode_b88a7f039e25e6da07643652fb45575953c60913cd282e7dbc992fc02e623818",
+      "lossNotional": "400",
+      "percentageDelta": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "ratio": {
+        "denominator": "2",
+        "numerator": "3"
+      },
+      "sameDirection": true,
+      "sameInstrument": true
+    },
+    "H/I": {
+      "absoluteDelta": "-600",
+      "baselineDelta": {
+        "denominator": "1",
+        "numerator": "-200"
+      },
+      "baselineEpisodeCount": 5,
+      "baselineMedian": {
+        "denominator": "1",
+        "numerator": "400"
+      },
+      "baselineRatio": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "baselineReason": null,
+      "currency": "USDT",
+      "entryId": "episode_1b2d98bb7f9c3fe00ae86c90f30042f619fabd04c9af8ef4b7680e5718d62b28",
+      "entryNotional": "200",
+      "lossId": "episode_e1ba217b4f8fd20f0027602c67f1022fa0b912e15dac77d428f5c5f5c41772e0",
+      "lossNotional": "800",
+      "percentageDelta": {
+        "denominator": "4",
+        "numerator": "-3"
+      },
+      "ratio": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "sameDirection": true,
+      "sameInstrument": true
+    }
+  },
+  "pairDifferences": {
+    "B/C": [],
+    "D/E": [],
+    "H/I": []
+  },
+  "evidenceDifferences": [
+    [],
+    [],
+    []
+  ],
+  "evidenceExample": {
+    "analysisRunId": "396509621608665088",
+    "reviewUnitId": "episode_1b2d98bb7f9c3fe00ae86c90f30042f619fabd04c9af8ef4b7680e5718d62b28",
+    "ledgerRevisionId": "bbd3fdb3-301c-407e-9e00-8ab838f70479",
+    "evidenceSchemaVersion": "TRADING_REVIEW_EVIDENCE_V1",
+    "memberships": [
+      {
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "role": "COMPARISON",
+        "exclusionReason": null
+      },
+      {
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "role": "EXCLUDED",
+        "exclusionReason": "OUTCOME_NOT_LOSS"
+      },
+      {
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "role": "RELATED_ENTRY",
+        "exclusionReason": null
+      },
+      {
+        "metricId": "ENTRY_WITHIN_WINDOW_AFTER_LOSS",
+        "role": "RELATION_CANDIDATE",
+        "exclusionReason": null
+      },
+      {
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "role": "COMPARISON",
+        "exclusionReason": null
+      },
+      {
+        "metricId": "INITIAL_EXPOSURE_CHANGE_AFTER_LOSS",
+        "role": "EXCLUDED",
+        "exclusionReason": "OUTCOME_NOT_LOSS"
+      },
+      {
+        "metricId": "WIN_LOSS_HOLDING_DURATION_DIFFERENCE",
+        "role": "SUBJECT",
+        "exclusionReason": null
+      }
+    ],
+    "directEvidence": [
+      {
+        "tradingRecord": {
+          "recordId": "position_summary_ef884d1f496c112c25e4fc1ee0890aca75534636af0ebac5fa7e4a69a6701bbd",
+          "recordType": "VENUE_POSITION_SUMMARY",
+          "occurredAt": null,
+          "openedAt": "2026-01-02T07:31:00Z",
+          "closedAt": "2026-01-02T07:41:00Z",
+          "price": null,
+          "sourceEvidenceSnapshotId": "source_evidence_7067206afa6e5f3a81f3f453b7b2f67a9ca1bf45d20c36be171cd069a6fc93dd"
+        },
+        "sourceEvidence": {
+          "id": "source_evidence_7067206afa6e5f3a81f3f453b7b2f67a9ca1bf45d20c36be171cd069a6fc93dd",
+          "artifactId": "396509557557448704",
+          "artifactRole": "POSITION_HISTORY",
+          "sourceRowNumber": 9,
+          "sourceRowHash": "6172388f26cecbb9b9d2969aa7ef33b8f8d6076c070221732088df848c924c24",
+          "dialect": "BINANCE_USDS_POSITION_HISTORY_V1",
+          "evidenceKind": "RETAINED_SNAPSHOT",
+          "rawAvailability": "AVAILABLE",
+          "rawReparseAvailable": true,
+          "maskingPolicyVersion": "SOURCE_EVIDENCE_MASK_V1",
+          "maskedTradeId": null,
+          "maskedOrderId": null,
+          "allowlistedFields": [
+            {
+              "name": "Avg. Close Price",
+              "value": "101.00"
+            },
+            {
+              "name": "Closed",
+              "value": "2026-01-02 16:41:00"
+            },
+            {
+              "name": "Closed Vol.",
+              "value": "2"
+            },
+            {
+              "name": "Closing PNL",
+              "value": "2.00"
+            },
+            {
+              "name": "Entry Price",
+              "value": "100.00"
+            },
+            {
+              "name": "Margin Mode",
+              "value": "Isolated"
+            },
+            {
+              "name": "Max Open Interest",
+              "value": "2"
+            },
+            {
+              "name": "Opened",
+              "value": "2026-01-02 16:31:00"
+            },
+            {
+              "name": "Position Side",
+              "value": "Long"
+            },
+            {
+              "name": "Status",
+              "value": "Closed"
+            },
+            {
+              "name": "Symbol",
+              "value": "RV3F38_SYNTH_A"
+            }
+          ],
+          "capturedAt": "2026-12-30T03:47:31.396286Z"
+        }
+      }
+    ],
+    "total": 2,
+    "items": [
+      {
+        "allocationId": "allocation_21a43d8b5aa766b2e02c52a17ee1c02b07cd390548eae62d43719d59e3ca0d4c",
+        "allocation": {
+          "tradingRecordId": "execution_bf84275d104f6ce8eab0b681c4a3ddda006fd43f7e9665b6c62e1b88bf6b373d",
+          "action": "CLOSE",
+          "allocatedQuantity": {
+            "value": "2",
+            "sourceScale": 0
+          },
+          "allocatedFee": {
+            "amount": "0.1",
+            "currency": "USDT",
+            "sourceScale": 2
+          },
+          "allocatedReportedPnl": {
+            "amount": "2",
+            "currency": "USDT",
+            "sourceScale": 2
+          }
+        },
+        "records": [
+          {
+            "recordId": "execution_bf84275d104f6ce8eab0b681c4a3ddda006fd43f7e9665b6c62e1b88bf6b373d",
+            "recordType": "EXECUTION",
+            "occurredAt": "2026-01-02T07:41:00Z",
+            "openedAt": null,
+            "closedAt": null,
+            "price": {
+              "value": "101",
+              "sourceScale": 2
+            },
+            "sourceEvidenceSnapshotId": "source_evidence_6d37eceb9ac1bfde2702789351325d1087c82b7f179da06fa7d38f1fe71accaa"
+          },
+          {
+            "recordId": "fee_bab93ed471c76fbe77a48b0163a6d8fae9d7e798b704b80481748a004d17975c",
+            "recordType": "FEE",
+            "occurredAt": "2026-01-02T07:41:00Z",
+            "openedAt": null,
+            "closedAt": null,
+            "price": null,
+            "sourceEvidenceSnapshotId": "source_evidence_6d37eceb9ac1bfde2702789351325d1087c82b7f179da06fa7d38f1fe71accaa"
+          },
+          {
+            "recordId": "pnl_077a0d2c3249a8df6aeba109aec915091d4f3f3430fc7240955ee6995f1e58d9",
+            "recordType": "VENUE_REPORTED_PNL",
+            "occurredAt": "2026-01-02T07:41:00Z",
+            "openedAt": null,
+            "closedAt": null,
+            "price": null,
+            "sourceEvidenceSnapshotId": "source_evidence_6d37eceb9ac1bfde2702789351325d1087c82b7f179da06fa7d38f1fe71accaa"
+          }
+        ],
+        "sourceEvidence": [
+          {
+            "id": "source_evidence_6d37eceb9ac1bfde2702789351325d1087c82b7f179da06fa7d38f1fe71accaa",
+            "artifactId": "396509557020577792",
+            "artifactRole": "TRADE_HISTORY",
+            "sourceRowNumber": 18,
+            "sourceRowHash": "efe256628e2a5f601f7ea6d4fbc8b13b1c1be9daae05b9a20870a2651995871c",
+            "dialect": "BINANCE_USDS_TRADE_HISTORY_V1",
+            "evidenceKind": "RETAINED_SNAPSHOT",
+            "rawAvailability": "AVAILABLE",
+            "rawReparseAvailable": true,
+            "maskingPolicyVersion": "SOURCE_EVIDENCE_MASK_V1",
+            "maskedTradeId": "tra_81e0f54c31111b052d94579d",
+            "maskedOrderId": "ord_ebdb86786f9dc6f70b36488f",
+            "allowlistedFields": [
+              {
+                "name": "Amount",
+                "value": "202.00"
+              },
+              {
+                "name": "Buyer",
+                "value": "false"
+              },
+              {
+                "name": "Fee",
+                "value": "0.10USDT"
+              },
+              {
+                "name": "Maker",
+                "value": "false"
+              },
+              {
+                "name": "Price",
+                "value": "101.00"
+              },
+              {
+                "name": "Quantity",
+                "value": "2"
+              },
+              {
+                "name": "Realized Profit",
+                "value": "2.00"
+              },
+              {
+                "name": "Side",
+                "value": "SELL"
+              },
+              {
+                "name": "Symbol",
+                "value": "RV3F38_SYNTH_A"
+              },
+              {
+                "name": "Time",
+                "value": "2026-01-02 16:41:00"
+              }
+            ],
+            "capturedAt": "2026-12-30T03:47:31.396286Z"
+          }
+        ]
+      },
+      {
+        "allocationId": "allocation_a3ea83f565d257f55bc281445ce563bbeb282365c7a0d6f09c417d438ada3db8",
+        "allocation": {
+          "tradingRecordId": "execution_624c8be12301f1433110aa09f1c904c5c9a5beca829eb53c2fe0e0c4b4970373",
+          "action": "OPEN",
+          "allocatedQuantity": {
+            "value": "2",
+            "sourceScale": 0
+          },
+          "allocatedFee": {
+            "amount": "0.1",
+            "currency": "USDT",
+            "sourceScale": 2
+          },
+          "allocatedReportedPnl": {
+            "amount": "0",
+            "currency": "USDT",
+            "sourceScale": 0
+          }
+        },
+        "records": [
+          {
+            "recordId": "execution_624c8be12301f1433110aa09f1c904c5c9a5beca829eb53c2fe0e0c4b4970373",
+            "recordType": "EXECUTION",
+            "occurredAt": "2026-01-02T07:31:00Z",
+            "openedAt": null,
+            "closedAt": null,
+            "price": {
+              "value": "100",
+              "sourceScale": 2
+            },
+            "sourceEvidenceSnapshotId": "source_evidence_471493c55848a4be40f26197491e54cdc91dad9e0231019f6f5fccb1e9d05af2"
+          },
+          {
+            "recordId": "fee_e2d5337f2f3d016eaac3f9c8b3f345bfdecce633efb529ba0e91f07970c1fc7b",
+            "recordType": "FEE",
+            "occurredAt": "2026-01-02T07:31:00Z",
+            "openedAt": null,
+            "closedAt": null,
+            "price": null,
+            "sourceEvidenceSnapshotId": "source_evidence_471493c55848a4be40f26197491e54cdc91dad9e0231019f6f5fccb1e9d05af2"
+          },
+          {
+            "recordId": "pnl_65c4493d4df4c5af5f8a00aa6a9602f9cf6aba1709eebe5eb3f48b25a9dfe8c3",
+            "recordType": "VENUE_REPORTED_PNL",
+            "occurredAt": "2026-01-02T07:31:00Z",
+            "openedAt": null,
+            "closedAt": null,
+            "price": null,
+            "sourceEvidenceSnapshotId": "source_evidence_471493c55848a4be40f26197491e54cdc91dad9e0231019f6f5fccb1e9d05af2"
+          }
+        ],
+        "sourceEvidence": [
+          {
+            "id": "source_evidence_471493c55848a4be40f26197491e54cdc91dad9e0231019f6f5fccb1e9d05af2",
+            "artifactId": "396509557020577792",
+            "artifactRole": "TRADE_HISTORY",
+            "sourceRowNumber": 17,
+            "sourceRowHash": "5f843b12cabb3842fff4e868a87a8662fd5aa2c5732b5d9be0e7c8e08425f48f",
+            "dialect": "BINANCE_USDS_TRADE_HISTORY_V1",
+            "evidenceKind": "RETAINED_SNAPSHOT",
+            "rawAvailability": "AVAILABLE",
+            "rawReparseAvailable": true,
+            "maskingPolicyVersion": "SOURCE_EVIDENCE_MASK_V1",
+            "maskedTradeId": "tra_7cfda4190499315f97fc1010",
+            "maskedOrderId": "ord_007fd5d6e872a7453f8a357b",
+            "allowlistedFields": [
+              {
+                "name": "Amount",
+                "value": "200.00"
+              },
+              {
+                "name": "Buyer",
+                "value": "true"
+              },
+              {
+                "name": "Fee",
+                "value": "0.10USDT"
+              },
+              {
+                "name": "Maker",
+                "value": "false"
+              },
+              {
+                "name": "Price",
+                "value": "100.00"
+              },
+              {
+                "name": "Quantity",
+                "value": "2"
+              },
+              {
+                "name": "Realized Profit",
+                "value": "0"
+              },
+              {
+                "name": "Side",
+                "value": "BUY"
+              },
+              {
+                "name": "Symbol",
+                "value": "RV3F38_SYNTH_A"
+              },
+              {
+                "name": "Time",
+                "value": "2026-01-02 16:31:00"
+              }
+            ],
+            "capturedAt": "2026-12-30T03:47:31.396286Z"
+          }
+        ]
+      }
+    ]
+  },
+  "rawDeletion": {
+    "state": "COMPLETED",
+    "requestedScope": "RAW_ONLY",
+    "objectPurgeStatus": "COMPLETED"
+  },
+  "readsDuring": {
+    "MEMBER_BLOCK": {
+      "answers": {
+        "403 MEMBER_ACCESS_DENIED": 10,
+        "PAGE": 25
+      },
+      "overlapping": 11,
+      "afterwards": 8
+    },
+    "BOOK_DELETION": {
+      "answers": {
+        "410 RESOURCE_DELETED": 11,
+        "PAGE": 22
+      },
+      "overlapping": 17,
+      "afterwards": 9
+    }
+  },
+  "goAnalysisWorkerLogProblems": [],
+  "goApiLogProblems": [],
+  "coreLogProblems": [
+    "2026-12-30T12:46:35.903+09:00  WARN 14704 --- [refinvest] [           main] o.s.aop.framework.CglibAopProxy          : Public final method [public final kotlin.Pair com.refinvest.core.tradingreview.application.TradingAnalyticsInputBuilder.inputIdentity(com.refinvest.core.tradingreview.application.PreparedAnalyticsInput,java.lang.String,java.lang.String)] cannot get proxied via CGLIB, consider remo",
+    "2026-12-30T12:46:39.484+09:00  WARN 14704 --- [refinvest] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning"
+  ],
+  "authorityHops": 253,
+  "deletions": [
+    {
+      "requestedScope": "BOOK_SUBTREE",
+      "state": "COMPLETED"
+    },
+    {
+      "requestedScope": "ACCOUNT_SUBTREE",
+      "state": "COMPLETED"
+    }
+  ],
+  "bookUnderAnAccountWithoutControl": "PUBLIC_STATUS_503_EXPECTED_201",
+  "authorityObserver": {
+    "checks": 262,
+    "connections": 8,
+    "failures": []
+  },
+  "observerStopped": true,
+  "ownedProcessesStopped": true,
+  "ownedSchemaRemoved": true,
+  "termination": "owned process termination; Windows forced exit is not graceful-drain evidence",
+  "ownedRawStorageAndKeysRemoved": [
+    "go-raw",
+    "core-raw",
+    "go-wrapping-key",
+    "core-wrapping-key",
+    "core-own.p12",
+    "core-shared.p12",
+    "grant-secret",
+    "analysis-input",
+    "analysis-input-key",
+    "analysis-grant-secret"
+  ],
+  "computeSchemaRemoved": true,
+  "ownerRoleRemoved": true
+}
