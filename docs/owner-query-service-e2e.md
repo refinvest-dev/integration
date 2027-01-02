@@ -128,7 +128,7 @@ Web을 포함한 계약 동기화를 선행한 뒤 격리 PostgreSQL에서 다�
 2. 응답 유실을 한 번 주입한다. 공개 오류를 받은 시점에 중계기 POST가 한 번뿐이고 PostgreSQL에 Session과 매핑이 한 건씩 있는지 확인한다.
 3. 새 유효 인증으로 같은 키와 입력을 반복한다. 중계 기록의 키와 입력이 일치하고 공개 `201` 본문의 SHA-256이 Go 응답과 같은지, 원 Session ID와 현재 상태를 돌려받는지 확인한다.
 
-스키마에는 파생 pin 메타데이터와 Snowflake 노드의 합성 fixture를 추가한다. 승인된 배포 pin, 운영 데이터 이력과 기존 키의 재호출은 각 대상에서 별도로 수용한다.
+스키마의 pin 표와 Snowflake 표는 Go checkout의 `migrations`가 만들고, 하네스는 합성 node 행만 넣는다. 승인된 배포 pin, 운영 데이터 이력과 기존 키의 재호출은 각 대상에서 별도로 수용한다.
 
 ## ImportSession 단건 GET
 

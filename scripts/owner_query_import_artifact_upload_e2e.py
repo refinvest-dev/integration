@@ -107,12 +107,12 @@ class ImportArtifactUploadAcceptance(MainServiceAcceptance):
         super().initialize()
         fence = self.args.core_path / "auth/adapter/persistence/src/main/resources/sql/member-authority-import-artifact-upload-candidate.sql"
         journal = self.args.go_path / "migrations/tradingrecord/0001_raw_upload_candidates.sql"
-        snowflake = Path(__file__).with_name("fixtures") / "trading-review-snowflake.sql"
+        nodes = self.args.go_path / "migrations/platform/0001_snowflake_nodes.sql"
         self.sql(f"""
 BEGIN;
 {fence.read_text(encoding="utf-8-sig")}
 {journal.read_text(encoding="utf-8-sig")}
-{snowflake.read_text(encoding="utf-8")}
+{nodes.read_text(encoding="utf-8-sig")}
 INSERT INTO trading_review_snowflake_nodes VALUES ({NODE},-1,0);
 UPDATE auth_authority_callers SET import_artifact_upload_allowed=TRUE,revision=revision+1 WHERE caller_id='core-api';
 INSERT INTO trading_books(id,account_id,owner_member_id,venue,display_name,product_family,position_mode,settlement_asset,

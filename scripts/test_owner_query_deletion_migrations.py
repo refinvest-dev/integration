@@ -12,13 +12,14 @@ from trading_deletion_migrations import ACCOUNT_CONTROLS, REPROCESSING, deletion
 
 SCRIPTS = Path(__file__).resolve().parent
 GO = SCRIPTS.parent.parent / "trading-review-api/trading-review-api"
-RECORD = ("0001_upload.sql", "0002_parents.sql", ACCOUNT_CONTROLS, "0004_worksets.sql")
+RECORD = ("0001_upload.sql", "0002_parents.sql", ACCOUNT_CONTROLS,
+          *(f"{version:04}_later.sql" for version in range(4, 14)), REPROCESSING)
 ANALYSIS = ("0001_account.sql", "0002_session.sql")
 
 
-def checkout(root, record=RECORD, analysis=ANALYSIS, candidate=True):
+def checkout(root, record=RECORD, analysis=ANALYSIS):
     names = [*("migrations/tradingrecord/" + name for name in record), *("migrations/analysis/" + name for name in analysis)]
-    for name in names + [REPROCESSING] * candidate:
+    for name in names:
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("-- synthetic", encoding="utf-8")
@@ -26,13 +27,12 @@ def checkout(root, record=RECORD, analysis=ANALYSIS, candidate=True):
 
 
 class DeletionMigrationsTest(unittest.TestCase):
-    def test_record_precedes_analysis_and_the_candidate_and_leaves_the_account_controls_out(self):
+    def test_record_precedes_analysis_and_leaves_the_account_controls_out(self):
         with tempfile.TemporaryDirectory() as directory:
             root = checkout(Path(directory))
             self.assertEqual([
-                "migrations/tradingrecord/0001_upload.sql", "migrations/tradingrecord/0002_parents.sql",
-                "migrations/tradingrecord/0004_worksets.sql", "migrations/analysis/0001_account.sql",
-                "migrations/analysis/0002_session.sql", REPROCESSING,
+                *("migrations/tradingrecord/" + name for name in RECORD if name != ACCOUNT_CONTROLS),
+                "migrations/analysis/0001_account.sql", "migrations/analysis/0002_session.sql",
             ], relative_names(root, deletion_migrations(root)))
 
     def test_a_moved_renamed_or_removed_file_is_rejected(self):
@@ -42,8 +42,8 @@ class DeletionMigrationsTest(unittest.TestCase):
             "duplicate": dict(analysis=(*ANALYSIS, "0002_other.sql")),
             "invalid": dict(analysis=(*ANALYSIS, "run-guard.sql")),
             "no analysis": dict(analysis=()),
-            "no account controls": dict(record=(*RECORD[:2], "0003_other.sql")),
-            "no candidate": dict(candidate=False),
+            "no account controls": dict(record=(*RECORD[:2], "0003_other.sql", *RECORD[3:])),
+            "no reprocessing inventory": dict(record=RECORD[:-1]),
         }
         for case, change in cases.items():
             with self.subTest(case=case), tempfile.TemporaryDirectory() as directory:
@@ -64,7 +64,7 @@ class DeletionMigrationsTest(unittest.TestCase):
             from owner_query_import_session_delete_e2e import ImportSessionDeletionAcceptance
             from owner_query_raw_artifact_delete_e2e import RawArtifactDeletionAcceptance
 
-            root = checkout(Path(directory) / "go", candidate=False)
+            root = checkout(Path(directory) / "go", record=RECORD[:-1])
             output = Path(directory) / "output"
             for harness in (BookNormalizationAcceptance, BookDeletionAcceptance, AccountDeletionAcceptance,
                             RawArtifactDeletionAcceptance, ImportSessionDeletionAcceptance,
@@ -78,7 +78,7 @@ class DeletionMigrationsTest(unittest.TestCase):
         if not GO.is_dir():
             self.skipTest("no Go checkout beside this repository")
         self.assertTrue(deletion_migrations(GO))
-        named = re.compile(r"\b(?:migrations/)?((?:tradingrecord|analysis)/[0-9]{4}_[a-z0-9_]+\.sql)\b")
+        named = re.compile(r"\b(?:migrations/)?((?:tradingrecord|analysis|platform)/[0-9]{4}_[a-z0-9_]+\.sql)\b")
         for script in SCRIPTS.glob("*.py"):
             if script == Path(__file__).resolve():
                 continue

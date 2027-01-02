@@ -34,14 +34,10 @@ class SubtreeDeletionAcceptance(MainServiceAcceptance, BookNormalizationAcceptan
 
     def initialize(self):
         super().initialize()
+        nodes = self.args.go_path / "migrations/platform/0001_snowflake_nodes.sql"
         self.sql(f"""
 BEGIN;
-CREATE TABLE trading_review_snowflake_nodes (
-  node_id smallint PRIMARY KEY CHECK(node_id BETWEEN 0 AND 1023),
-  last_millisecond bigint NOT NULL CHECK(last_millisecond BETWEEN -1 AND 2199023255551),
-  sequence integer NOT NULL CHECK(sequence BETWEEN 0 AND 4095),
-  CHECK(last_millisecond >= 0 OR sequence=0)
-);
+{nodes.read_text(encoding="utf-8-sig")}
 INSERT INTO trading_review_snowflake_nodes VALUES ({NODE},-1,0);
 INSERT INTO trading_source_artifacts (
     id,import_session_id,artifact_role,content_type,byte_size,content_sha256,dialect_candidate,

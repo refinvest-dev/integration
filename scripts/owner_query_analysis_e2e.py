@@ -115,8 +115,8 @@ class AnalysisAcceptance(NormalizationWorkerAcceptance):
                  go / "tradingrecord/0008_raw_artifact_deletion_details.sql",
                  go / "tradingrecord/0009_raw_deletion_normalization_inventory.sql",
                  go / "tradingrecord/0010_import_session_deletion.sql",
-                 # Not a migration of Go yet: the deletion of a Book also lists the runs of a later reprocessing.
-                 self.args.go_path / "engineering/sql/book-deletion-inventory/reprocessing.sql"]
+                 # The deletion of a Book also lists the runs of a later reprocessing.
+                 go / "tradingrecord/0014_reprocessing_deletion_inventory.sql"]
         columns = ",".join(f"{operation.column}=TRUE" for operation in OPERATIONS.values())
         self.sql("BEGIN;\n" + "\n".join(path.read_text(encoding="utf-8-sig") for path in files) + f"""
 INSERT INTO trading_review_snowflake_nodes VALUES ({RESULT_NODE},-1,0);

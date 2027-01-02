@@ -38,7 +38,8 @@ Go `bff6844`와 integration `8afceec`는 실행할 때 아직 병합 전이었�
 ## 리허설 순서
 
 1. **Core만 실행.** 빈 schema를 superuser가 아닌 소유자 역할로 만들고 Core의 Flyway가 V1~V23을 적용한다. 기존 Core 경로로 Account와 Book을 만든다.
-2. **설치.** Core를 종료해 DB 연결이 없는 것을 확인하고, 소유자 역할로 Auth SQL 12개, Go SQL, 시험용 후보 SQL을 파일마다 Tx 하나로 적용한다.
+2. **설치.** Core를 종료해 DB 연결이 없는 것을 확인하고, 소유자 역할로 Auth SQL 12개와 Go SQL을 파일마다 Tx 하나로 적용한다.
+   위의 2026-12-30 실행은 ID 발급·Import pin 표를 이 저장소의 시험용 SQL로, 재처리 삭제 표를 Go의 후보 SQL로 만들었다. 지금은 모두 Go의 migration을 쓴다.
 3. **역할.** Go의 `api.sql`·`worker.sql`·`api-member-locks.sql`을 고치지 않고 그대로 실행하고 `check.sql`이 0행인지 확인한다.
 4. **활성화.** [Analysis 서비스 검증](analysis-main-e2e.md)의 전체 흐름을 이 schema에서 다시 실행한다. Import, 정규화, 발행, 분석, 근거 조회, 원본 삭제, Book 삭제 접수다.
    이어서 모든 중계를 켜고 Core가 만든 Account·Book을 Go로 읽고 새로 만든 뒤, 업로드 복구 Worker로 만료된 후보 하나를 정리하고 삭제 Worker로 Book과 Account 삭제를 끝낸다.
