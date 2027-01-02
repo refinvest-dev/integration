@@ -120,15 +120,17 @@ class ActivationRehearsalTest(unittest.TestCase):
         self.assertIn('"activation-rehearsal"', re.search(r"--core-mode.*?default=", entry, re.S).group(0))
         self.assertIn('args.core_mode == "activation-rehearsal"', entry)
 
-    def test_record_then_analysis_then_reprocessing_with_every_file_once(self):
+    def test_record_then_analysis_then_platform_with_every_file_once(self):
         stubs = {} if importlib.util.find_spec("psycopg") else {"psycopg": types.SimpleNamespace(connect=None, sql=None)}
         with mock.patch.dict(sys.modules, stubs):
             from owner_query_activation_rehearsal_e2e import installation
         with tempfile.TemporaryDirectory() as folder:
             go = Path(folder)
-            names = ["migrations/tradingrecord/" + name for name in ("0001_a.sql", "0002_b.sql", "0003_account_controls.sql", "0004_d.sql")]
-            names += ["migrations/analysis/0001_x.sql", "migrations/analysis/0002_y.sql",
-                      "engineering/sql/book-deletion-inventory/reprocessing.sql"]
+            names = ["migrations/tradingrecord/" + name for name in ("0001_a.sql", "0002_b.sql", "0003_account_controls.sql",
+                                                                    *(f"{version:04}_d.sql" for version in range(4, 14)),
+                                                                    "0014_reprocessing_deletion_inventory.sql")]
+            names += [*("migrations/analysis/" + name for name in ("0001_x.sql", "0002_y.sql")),
+                      "migrations/platform/0001_snowflake_nodes.sql"]
             for name in names:
                 (go / name).parent.mkdir(parents=True, exist_ok=True)
                 (go / name).touch()
@@ -136,7 +138,7 @@ class ActivationRehearsalTest(unittest.TestCase):
             self.assertEqual([path.relative_to(go).as_posix() for path in plan["go"]], names)
         self.assertEqual(plan["auth"][0].name, "member-authority-candidate.sql")
         self.assertEqual(len(plan["auth"]), 12)
-        self.assertEqual(list(plan), ["auth", "go", "candidates"])
+        self.assertEqual(list(plan), ["auth", "go"])
 
 
 if __name__ == "__main__":

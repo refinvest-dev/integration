@@ -114,11 +114,11 @@ class ImportValidateAcceptance(MainServiceAcceptance):
     def initialize(self):
         super().initialize()
         auth = self.args.core_path / "auth/adapter/persistence/src/main/resources/sql"
-        fixtures = Path(__file__).with_name("fixtures")
+        go = self.args.go_path / "migrations"
         files = [auth / f"member-authority-{name}-candidate.sql"
                  for name in ("import-create", "import-artifact-upload", "import-validate")]
-        files += [self.args.go_path / "migrations/tradingrecord/0001_raw_upload_candidates.sql",
-                  fixtures / "trading-review-snowflake.sql", fixtures / "import-create-native.sql"]
+        files += [go / "tradingrecord/0001_raw_upload_candidates.sql", go / "tradingrecord/0013_import_pin_origins.sql",
+                  go / "platform/0001_snowflake_nodes.sql"]
         books = ",".join(f"({book},{ACCOUNT},{MEMBER},'BINANCE','synthetic {name}','LINEAR_PERPETUAL','ONE_WAY',"
                          "'USDT','UTC','ACTIVE',now(),now())" for name, book in BOOKS.items() if book != BOOK)
         self.sql("BEGIN;\n" + "\n".join(path.read_text(encoding="utf-8-sig") for path in files) + f"""
@@ -721,8 +721,7 @@ WHERE s.id={session_id};"""))
     def build(self):
         super().build()
         for name in (Path(__file__).name, "book_normalization_deletion_e2e.py",
-                     "trading_normalization_runtime_config.py", "fixtures/RawFixtureKeystore.java",
-                     "fixtures/import-create-native.sql"):
+                     "trading_normalization_runtime_config.py", "fixtures/RawFixtureKeystore.java"):
             self.evidence["harnessSources"][name] = hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
 
     def cleanup(self):

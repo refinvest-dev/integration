@@ -3,8 +3,8 @@ import re
 
 
 ACCOUNT_CONTROLS = "0003_account_controls.sql"
-# Not a migration of Go yet: the deletions also list the runs of a later reprocessing.
-REPROCESSING = "engineering/sql/book-deletion-inventory/reprocessing.sql"
+# The deletions also list the runs of a later reprocessing. A Go checkout without this file is too old for them.
+REPROCESSING = "0014_reprocessing_deletion_inventory.sql"
 
 
 def numbered(directory):
@@ -26,16 +26,13 @@ def numbered(directory):
 def deletion_migrations(go_path):
     """Everything but the Account controls, which the shared fixture installs before any deletion table.
 
-    The Record module comes first: its Run guard precedes the Run catalogs of Analysis and of the reprocessing.
+    The Record module comes first: its Run guard precedes the Run catalogs of Analysis.
     """
     record = numbered(go_path / "migrations/tradingrecord")
-    if ACCOUNT_CONTROLS not in [path.name for path in record]:
-        raise ValueError("Go migration is missing: " + ACCOUNT_CONTROLS)
-    files = [path for path in record if path.name != ACCOUNT_CONTROLS]
-    files += [*numbered(go_path / "migrations/analysis"), go_path / REPROCESSING]
-    if not files[-1].is_file():
-        raise ValueError("Go candidate SQL is missing: " + REPROCESSING)
-    return files
+    for name in (ACCOUNT_CONTROLS, REPROCESSING):
+        if name not in [path.name for path in record]:
+            raise ValueError("Go migration is missing: " + name)
+    return [*(path for path in record if path.name != ACCOUNT_CONTROLS), *numbered(go_path / "migrations/analysis")]
 
 
 def relative_names(go_path, files):

@@ -89,9 +89,10 @@ class LedgerRevisionAcceptance(NormalizationWorkerAcceptance):
     def initialize(self):
         super().initialize()
         auth = self.args.core_path / "auth/adapter/persistence/src/main/resources/sql"
-        # The upload candidates are there already, for the import.
+        # The upload candidates and the pins are there already, for the import.
+        installed = ("0001_raw_upload_candidates.sql", "0013_import_pin_origins.sql")
         files = [auth / "member-authority-book-delete-candidate.sql", *(
-            path for path in deletion_migrations(self.args.go_path) if path.name != "0001_raw_upload_candidates.sql")]
+            path for path in deletion_migrations(self.args.go_path) if path.name not in installed)]
         columns = ",".join(f"{operation.column}=TRUE" for operation in OPERATIONS.values())
         self.sql("BEGIN;\n" + "\n".join(path.read_text(encoding="utf-8-sig") for path in files) + f"""
 UPDATE auth_authority_callers SET {columns},book_delete_allowed=TRUE,revision=revision+1 WHERE caller_id='core-api';

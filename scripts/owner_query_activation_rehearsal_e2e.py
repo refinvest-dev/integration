@@ -24,7 +24,6 @@ from owner_query_normalization_worker_e2e import worker_environment
 from owner_query_runtime_roles import RuntimeRoles
 from trading_deletion_migrations import deletion_migrations
 
-FIXTURES = Path(__file__).with_name("fixtures")
 MEMBER_LOCKS = ("account-create", "book-create", "import-create", "import-artifact-upload", "import-validate",
                 "import-retry", "analysis-admit", "source-artifact-delete", "book-delete", "account-delete",
                 "import-session-delete")
@@ -49,9 +48,7 @@ def installation(go_path, core_path):
     return {
         "auth": [auth / "member-authority-candidate.sql",
                  *(auth / f"member-authority-{name}-candidate.sql" for name in MEMBER_LOCKS)],
-        "go": go,
-        # Go has no migration for these two yet.
-        "candidates": [FIXTURES / "trading-review-snowflake.sql", FIXTURES / "import-create-native.sql"],
+        "go": [*go, go_path / "migrations/platform/0001_snowflake_nodes.sql"],
     }
 
 
@@ -91,7 +88,7 @@ class ActivationRehearsal(AnalysisAcceptance):
     def build(self):
         super().build()
         for name in (Path(__file__).name, "owner_query_analysis_e2e.py", "owner_query_runtime_roles.py",
-                     "trading_deletion_migrations.py", "fixtures/trading-review-snowflake.sql"):
+                     "trading_deletion_migrations.py"):
             self.evidence["harnessSources"][name] = hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
 
     def as_owner(self, text, variables=""):

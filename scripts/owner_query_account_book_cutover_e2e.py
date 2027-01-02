@@ -88,6 +88,7 @@ class AccountBookCutoverAcceptance(MainServiceAcceptance):
 
         authority = self.args.core_path / "auth/adapter/persistence/src/main/resources/sql"
         sources = [authority / f"member-authority-{resource}-create-candidate.sql" for resource in ("account", "book")]
+        sources.append(self.args.go_path / "migrations/platform/0001_snowflake_nodes.sql")
         sql = "\n".join(source.read_text(encoding="utf-8-sig") for source in [*sources, FIXTURE])
         self.sql(f"""
 BEGIN;

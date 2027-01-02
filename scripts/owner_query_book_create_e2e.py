@@ -17,16 +17,12 @@ class BookCreateAcceptance(MainServiceAcceptance):
     def initialize(self):
         super().initialize()
         source = self.args.core_path / "auth/adapter/persistence/src/main/resources/sql/member-authority-book-create-candidate.sql"
+        nodes = self.args.go_path / "migrations/platform/0001_snowflake_nodes.sql"
         self.sql(f"""
 BEGIN;
 {source.read_text(encoding="utf-8-sig")}
 UPDATE auth_authority_callers SET book_create_allowed=TRUE,revision=revision+1 WHERE caller_id='core-api';
-CREATE TABLE trading_review_snowflake_nodes(
-  node_id smallint PRIMARY KEY CHECK(node_id BETWEEN 0 AND 1023),
-  last_millisecond bigint NOT NULL CHECK(last_millisecond BETWEEN -1 AND 2199023255551),
-  sequence integer NOT NULL CHECK(sequence BETWEEN 0 AND 4095),
-  CHECK(last_millisecond >= 0 OR sequence=0)
-);
+{nodes.read_text(encoding="utf-8-sig")}
 INSERT INTO trading_review_snowflake_nodes VALUES({NODE},-1,0);
 COMMIT;
 """)
